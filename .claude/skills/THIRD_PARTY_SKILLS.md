@@ -16,3 +16,11 @@ HyperFrames notları:
 
 Not: iart-ai paketindeki `threejs-animation`, CloudAI-X paketindeki aynı isimli skill ile çakışmasın diye
 `webgl-threejs-animation` olarak yeniden adlandırıldı (klasör adı ve SKILL.md içindeki `name` alanı).
+
+## kur.sh ile eklenenler (2026-12-06)
+
+| Skill klasörleri | Kaynak | Commit | Lisans | Alındığı tarih |
+|---|---|---|---|---|
+| kinetic-typography | https://github.com/iart-ai/kinetic-typography-skills | 2b79c81230c6647a344844f9ed53b6fa07f3f1f9 | MIT | 2026-12-06 |
+| short-form-video caption-animation countdown-video lower-thirds | https://github.com/iart-ai/tiktok-video-skills | 88e7152fc2710fa16852d013959cfd988a8adc8b | MIT | 2026-12-06 |
+| chart-animation animated-infographic presentation-video | https://github.com/iart-ai/data-animation-skills | 6570c0c4fbc9daa8d7ac1f1163a890352344206b | MIT | 2026-12-06 |
