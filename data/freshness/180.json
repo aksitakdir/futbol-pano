@@ -1,0 +1,158 @@
+{
+  "article_id": 180,
+  "slug": "the-best-young-players-in-the-bundesliga-right-now",
+  "title": "The Best Young Players in the Bundesliga Right Now",
+  "date": "2026-12-05",
+  "taken_at": "2026-12-05T06:25:34.432Z",
+  "verified_as_of": "2026-12-05",
+  "seasons": [
+    "26/27",
+    "2026"
+  ],
+  "players": [
+    {
+      "name": "Antonio Nusa",
+      "from": "brief",
+      "id": null,
+      "error": "ambiguous",
+      "candidates": [
+        "Nancy Guadalupe Antonio López (#51829596)",
+        "Bill Leeroy Antonio (#55602631)",
+        "Michail Gregory Antonio (#3030013)",
+        "Antonio Mesa Sánchez (#47617192)",
+        "Antonio Francisco Navas Vargas (#16890342)",
+        "Antonio Gil (#91258335)",
+        "Antonio Adán Garrido (#4501)",
+        "Antonio Narciso (#14563087)",
+        "João Antônio Rodrigues Gomes (#74024895)",
+        "Juan Antonio Sánchez Curiel (#29244194)"
+      ]
+    },
+    {
+      "name": "Maurice Krattenmacher",
+      "from": "brief",
+      "id": 55089524,
+      "hl_name": "Maurice Krattenmacher",
+      "birth_date": "2005-08-11",
+      "profile_club": "SV 07 Elversberg",
+      "club": "SV 07 Elversberg",
+      "rows": [
+        { "season": "26/27", "club": "SV 07 Elversberg", "league": "Bundesliga", "type": "national league", "apps": 11, "starts": 5, "minutes": 540, "goals": 4, "assists": 1 },
+        { "season": "26/27", "club": "SV 07 Elversberg", "league": "DFB-Pokal", "type": "national cup", "apps": 1, "starts": 0, "minutes": 26, "goals": 0, "assists": 0 }
+      ]
+    },
+    {
+      "name": "Saïd El Mala",
+      "from": "brief",
+      "id": 69602064,
+      "hl_name": "Said El Mala",
+      "birth_date": "2006-08-26",
+      "profile_club": "1.FC Köln",
+      "club": "1.FC Köln",
+      "rows": [
+        { "season": "26/27", "club": "1.FC Köln", "league": "Bundesliga", "type": "national league", "apps": 10, "starts": 9, "minutes": 756, "goals": 5, "assists": 1 },
+        { "season": "26/27", "club": "1.FC Köln", "league": "DFB-Pokal", "type": "national cup", "apps": 3, "starts": 3, "minutes": 260, "goals": 3, "assists": 1 }
+      ]
+    },
+    {
+      "name": "Ibrahim Maza",
+      "from": "brief",
+      "id": 61274661,
+      "hl_name": "Ibrahim Maza",
+      "birth_date": "2005-11-24",
+      "profile_club": "Bayer 04 Leverkusen",
+      "club": "Bayer 04 Leverkusen",
+      "rows": [
+        { "season": "26/27", "club": "Bayer 04 Leverkusen", "league": "Bundesliga", "type": "national league", "apps": 10, "starts": 10, "minutes": 866, "goals": 3, "assists": 3 },
+        { "season": "26/27", "club": "Bayer 04 Leverkusen", "league": "DFB-Pokal", "type": "national cup", "apps": 3, "starts": 2, "minutes": 243, "goals": 1, "assists": 1 },
+        { "season": "26/27", "club": "Bayer 04 Leverkusen", "league": "UEFA Europa League", "type": "international competition", "apps": 4, "starts": 3, "minutes": 258, "goals": 1, "assists": 0 }
+      ]
+    },
+    {
+      "name": "Afonso Moreira",
+      "from": "brief",
+      "id": 55607622,
+      "hl_name": "Afonso Bastardo Moreira",
+      "birth_date": "2005-03-19",
+      "profile_club": "Bayer 04 Leverkusen",
+      "club": "Bayer 04 Leverkusen",
+      "rows": [
+        { "season": "26/27", "club": "Bayer 04 Leverkusen", "league": "Bundesliga", "type": "national league", "apps": 11, "starts": 10, "minutes": 832, "goals": 2, "assists": 2 },
+        { "season": "26/27", "club": "Bayer 04 Leverkusen", "league": "DFB-Pokal", "type": "national cup", "apps": 3, "starts": 3, "minutes": 225, "goals": 0, "assists": 1 },
+        { "season": "26/27", "club": "Bayer 04 Leverkusen", "league": "UEFA Europa League", "type": "international competition", "apps": 4, "starts": 1, "minutes": 155, "goals": 0, "assists": 1 }
+      ]
+    },
+    {
+      "name": "Joane Gadou",
+      "from": "brief",
+      "id": 65883769,
+      "hl_name": "Kouakou Joane Gadou",
+      "birth_date": "2007-01-17",
+      "profile_club": "Borussia Dortmund",
+      "club": "Borussia Dortmund",
+      "rows": [
+        { "season": "26/27", "club": "Borussia Dortmund", "league": "Bundesliga", "type": "national league", "apps": 11, "starts": 10, "minutes": 803, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "Borussia Dortmund", "league": "DFB-Pokal", "type": "national cup", "apps": 2, "starts": 1, "minutes": 96, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "Borussia Dortmund", "league": "Franz-Beckenbauer-Supercup", "type": "national cup", "apps": 1, "starts": 1, "minutes": 90, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "Borussia Dortmund", "league": "UEFA Champions League", "type": "international competition", "apps": 5, "starts": 3, "minutes": 302, "goals": 0, "assists": 1 }
+      ]
+    },
+    {
+      "name": "Finn Jeltsch",
+      "from": "brief",
+      "id": 63552328,
+      "hl_name": "Finn Jeltsch",
+      "birth_date": "2006-07-17",
+      "profile_club": "VfB Stuttgart",
+      "club": "VfB Stuttgart",
+      "rows": [
+        { "season": "26/27", "club": "VfB Stuttgart", "league": "Bundesliga", "type": "national league", "apps": 10, "starts": 7, "minutes": 698, "goals": 0, "assists": 1 },
+        { "season": "26/27", "club": "VfB Stuttgart", "league": "DFB-Pokal", "type": "national cup", "apps": 2, "starts": 2, "minutes": 171, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "VfB Stuttgart", "league": "UEFA Champions League", "type": "international competition", "apps": 3, "starts": 3, "minutes": 232, "goals": 0, "assists": 0 }
+      ]
+    },
+    {
+      "name": "Mikey Moore",
+      "from": "brief",
+      "id": 61291244,
+      "hl_name": "Mikey Steven Danny Moore",
+      "birth_date": "2007-08-11",
+      "profile_club": "1.FC Köln",
+      "club": "1.FC Köln",
+      "rows": [
+        { "season": "26/27", "club": "1.FC Köln", "league": "Bundesliga", "type": "national league", "apps": 10, "starts": 7, "minutes": 652, "goals": 1, "assists": 2 },
+        { "season": "26/27", "club": "Tottenham Hotspur", "league": "Premier League", "type": "national league", "apps": 2, "starts": 1, "minutes": 90, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "Tottenham Hotspur U21", "league": "Premier League 2", "type": "national league", "apps": 0, "starts": 0, "minutes": 0, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "1.FC Köln", "league": "DFB-Pokal", "type": "national cup", "apps": 2, "starts": 2, "minutes": 162, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "Tottenham Hotspur", "league": "EFL Cup", "type": "national cup", "apps": 1, "starts": 1, "minutes": 90, "goals": 1, "assists": 1 }
+      ]
+    },
+    {
+      "name": "Christian Kofane",
+      "from": "brief",
+      "id": 81352649,
+      "hl_name": "Christian Michel Kofane",
+      "birth_date": "2006-07-26",
+      "profile_club": "Bayer 04 Leverkusen",
+      "club": "Bayer 04 Leverkusen",
+      "rows": [
+        { "season": "26/27", "club": "Bayer 04 Leverkusen", "league": "Bundesliga", "type": "national league", "apps": 6, "starts": 1, "minutes": 159, "goals": 2, "assists": 0 },
+        { "season": "26/27", "club": "Bayer 04 Leverkusen", "league": "DFB-Pokal", "type": "national cup", "apps": 2, "starts": 0, "minutes": 40, "goals": 2, "assists": 0 },
+        { "season": "26/27", "club": "Bayer 04 Leverkusen", "league": "UEFA Europa League", "type": "international competition", "apps": 2, "starts": 0, "minutes": 47, "goals": 0, "assists": 0 }
+      ]
+    },
+    {
+      "name": "Jahmai Simpson-Pusey",
+      "from": "brief",
+      "id": 65149770,
+      "hl_name": "Jahmai Simpson-Pusey",
+      "birth_date": "2005-11-04",
+      "profile_club": "1.FC Köln",
+      "club": "1.FC Köln",
+      "rows": [
+        { "season": "26/27", "club": "1.FC Köln", "league": "Bundesliga", "type": "national league", "apps": 11, "starts": 11, "minutes": 990, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "1.FC Köln", "league": "DFB-Pokal", "type": "national cup", "apps": 3, "starts": 3, "minutes": 270, "goals": 0, "assists": 0 }
+      ]
+    }
+  ]
+}

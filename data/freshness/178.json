@@ -1,0 +1,27 @@
+{
+  "article_id": 178,
+  "slug": "gilberto-mora-mexico-s-number-10-at-18-and-a-74-in-fc-27",
+  "title": "Gilberto Mora: Mexico's Number 10 at 18, and a 74 in FC 27",
+  "date": "2026-11-28",
+  "taken_at": "2026-11-28T08:04:50.431Z",
+  "verified_as_of": "2026-11-28",
+  "seasons": [
+    "26/27",
+    "2026"
+  ],
+  "players": [
+    {
+      "name": "Gilberto Mora",
+      "from": "brief",
+      "id": 77699559,
+      "hl_name": "Gilberto Rafael Mora Zambrano",
+      "birth_date": "2008-10-14",
+      "profile_club": "Club Tijuana",
+      "club": "Club Tijuana",
+      "rows": [
+        { "season": "26/27", "club": "Club Tijuana", "league": "Liga MX Apertura", "type": "national league", "apps": 11, "starts": 8, "minutes": 725, "goals": 6, "assists": 1 },
+        { "season": "2026", "club": "Club Tijuana", "league": "Leagues Cup", "type": "international competition", "apps": 2, "starts": 2, "minutes": 170, "goals": 0, "assists": 0 }
+      ]
+    }
+  ]
+}

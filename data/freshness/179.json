@@ -1,0 +1,146 @@
+{
+  "article_id": 179,
+  "slug": "morocco-s-best-young-players-right-now",
+  "title": "Morocco's Best Young Players Right Now",
+  "date": "2026-12-05",
+  "taken_at": "2026-12-05T05:48:42.574Z",
+  "verified_as_of": "2026-12-05",
+  "seasons": [
+    "26/27",
+    "2026"
+  ],
+  "players": [
+    {
+      "name": "Ayyoub Bouaddi",
+      "from": "brief",
+      "id": 70628922,
+      "hl_name": "Ayyoub Bouaddi",
+      "birth_date": "2007-10-02",
+      "profile_club": "Manchester City",
+      "club": "Manchester City",
+      "rows": [
+        { "season": "26/27", "club": "Manchester City", "league": "Premier League", "type": "national league", "apps": 8, "starts": 5, "minutes": 442, "goals": 0, "assists": 1 },
+        { "season": "26/27", "club": "LOSC Lille", "league": "Ligue 1", "type": "national league", "apps": 0, "starts": 0, "minutes": 0, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "Manchester City", "league": "EFL Cup", "type": "national cup", "apps": 2, "starts": 2, "minutes": 135, "goals": 0, "assists": 1 },
+        { "season": "26/27", "club": "Manchester City", "league": "UEFA Champions League", "type": "international competition", "apps": 4, "starts": 2, "minutes": 217, "goals": 1, "assists": 1 }
+      ]
+    },
+    {
+      "name": "Ayoub Oufkir",
+      "from": "brief",
+      "id": 71611344,
+      "hl_name": "Ayoub Oufkir",
+      "birth_date": "2006-01-04",
+      "profile_club": "AZ Alkmaar",
+      "club": "AZ Alkmaar",
+      "rows": [
+        { "season": "26/27", "club": "AZ Alkmaar", "league": "Eredivisie", "type": "national league", "apps": 13, "starts": 5, "minutes": 515, "goals": 3, "assists": 1 },
+        { "season": "26/27", "club": "AZ Alkmaar U21", "league": "Keuken Kampioen Divisie", "type": "national league", "apps": 3, "starts": 3, "minutes": 266, "goals": 3, "assists": 0 },
+        { "season": "26/27", "club": "AZ Alkmaar", "league": "Johan Cruijff Schaal", "type": "national cup", "apps": 0, "starts": 0, "minutes": 0, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "AZ Alkmaar", "league": "UEFA Europa League", "type": "international competition", "apps": 5, "starts": 3, "minutes": 202, "goals": 2, "assists": 0 }
+      ]
+    },
+    {
+      "name": "Yassir Zabiri",
+      "from": "brief",
+      "id": 73593415,
+      "hl_name": "Mohamed Yassir Zabiri",
+      "birth_date": "2005-02-23",
+      "profile_club": "Racing Santander",
+      "club": "Racing Santander",
+      "rows": [
+        { "season": "26/27", "club": "Racing Santander", "league": "LaLiga", "type": "national league", "apps": 14, "starts": 11, "minutes": 980, "goals": 12, "assists": 1 },
+        { "season": "26/27", "club": "Racing Santander", "league": "Copa del Rey", "type": "national cup", "apps": 0, "starts": 0, "minutes": 0, "goals": 0, "assists": 0 }
+      ]
+    },
+    {
+      "name": "Gessime Yassine",
+      "from": "brief",
+      "id": 59496738,
+      "hl_name": "Gessime Yassine",
+      "birth_date": "2005-11-22",
+      "profile_club": "RC Strasbourg Alsace",
+      "club": "RC Strasbourg Alsace",
+      "rows": [
+        { "season": "26/27", "club": "RC Strasbourg Alsace", "league": "Ligue 1", "type": "national league", "apps": 12, "starts": 12, "minutes": 976, "goals": 4, "assists": 5 }
+      ]
+    },
+    {
+      "name": "Abdellah Ouazane",
+      "from": "brief",
+      "id": 83070841,
+      "hl_name": "Abdellah Ouazane",
+      "birth_date": null,
+      "profile_club": null,
+      "club": "",
+      "rows": []
+    },
+    {
+      "name": "Samir El Mourabet",
+      "from": "brief",
+      "id": 66884545,
+      "hl_name": "Samir El Mourabet",
+      "birth_date": "2005-10-06",
+      "profile_club": "RC Strasbourg Alsace",
+      "club": "RC Strasbourg Alsace",
+      "rows": [
+        { "season": "26/27", "club": "RC Strasbourg Alsace", "league": "Ligue 1", "type": "national league", "apps": 10, "starts": 6, "minutes": 537, "goals": 1, "assists": 0 }
+      ]
+    },
+    {
+      "name": "Abdelhamid Aït Boudlal",
+      "from": "brief",
+      "id": 67270784,
+      "hl_name": "Abdelhamid Aït Boudlal",
+      "birth_date": "2006-04-16",
+      "profile_club": "Stade Rennais FC",
+      "club": "Stade Rennais FC",
+      "rows": [
+        { "season": "26/27", "club": "Stade Rennais FC", "league": "Ligue 1", "type": "national league", "apps": 7, "starts": 7, "minutes": 630, "goals": 0, "assists": 1 },
+        { "season": "26/27", "club": "Stade Rennais FC", "league": "UEFA Europa League", "type": "international competition", "apps": 4, "starts": 3, "minutes": 272, "goals": 1, "assists": 0 }
+      ]
+    },
+    {
+      "name": "Chemsdine Talbi",
+      "from": "brief",
+      "id": 54202253,
+      "hl_name": "Chemsdine Talbi",
+      "birth_date": "2005-05-09",
+      "profile_club": "Sunderland AFC",
+      "club": "Sunderland AFC",
+      "rows": [
+        { "season": "26/27", "club": "Sunderland AFC", "league": "Premier League", "type": "national league", "apps": 7, "starts": 4, "minutes": 403, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "Sunderland AFC", "league": "EFL Cup", "type": "national cup", "apps": 2, "starts": 2, "minutes": 166, "goals": 2, "assists": 0 },
+        { "season": "26/27", "club": "Sunderland AFC", "league": "UEFA Europa League", "type": "international competition", "apps": 1, "starts": 0, "minutes": 25, "goals": 0, "assists": 0 }
+      ]
+    },
+    {
+      "name": "Othmane Maamma",
+      "from": "brief",
+      "id": 64385020,
+      "hl_name": "Othmane Maamma",
+      "birth_date": "2005-10-06",
+      "profile_club": "Watford FC",
+      "club": "Watford FC",
+      "rows": [
+        { "season": "26/27", "club": "Watford FC", "league": "Championship", "type": "national league", "apps": 15, "starts": 8, "minutes": 755, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "Watford FC", "league": "EFL Cup", "type": "national cup", "apps": 2, "starts": 1, "minutes": 101, "goals": 0, "assists": 0 }
+      ]
+    },
+    {
+      "name": "Ali Maamar",
+      "from": "brief",
+      "id": 64620241,
+      "hl_name": "Ali Maamar",
+      "birth_date": "2005-03-23",
+      "profile_club": "RSC Anderlecht",
+      "club": "RSC Anderlecht",
+      "rows": [
+        { "season": "26/27", "club": "RSC Anderlecht", "league": "Jupiler Pro League", "type": "national league", "apps": 13, "starts": 12, "minutes": 1105, "goals": 0, "assists": 2 },
+        { "season": "26/27", "club": "RSC Anderlecht", "league": "Croky Cup", "type": "national cup", "apps": 1, "starts": 1, "minutes": 59, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "RSC Anderlecht", "league": "UEFA Europa League", "type": "international competition", "apps": 3, "starts": 3, "minutes": 247, "goals": 0, "assists": 1 },
+        { "season": "26/27", "club": "RSC Anderlecht", "league": "UEFA Europa League Qualifying", "type": "international competition", "apps": 6, "starts": 6, "minutes": 497, "goals": 0, "assists": 1 }
+      ]
+    }
+  ]
+}

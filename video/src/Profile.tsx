@@ -160,7 +160,7 @@ export const Profile: React.FC<ProfileProps> = (props) => {
       ))}
       {props.contrast ? <Sequence {...seq("contrast")}><Brand tag={tag} /><Contrast contrast={props.contrast} /></Sequence> : null}
       {props.quote ? <Sequence {...seq("quote")}><Brand /><Quote quote={props.quote} turn={props.turn} /></Sequence> : null}
-      <Sequence {...seq("close")}><Close url={props.url} cover={props.cover} kicker={props.kicker} blur={props.coverBlur} /></Sequence>
+      <Sequence {...seq("close")}><Close url={props.url} cover={props.cover} kicker={props.kicker} blur={props.coverBlur} x={props.coverX} /></Sequence>
       <Captions cues={props.captions} left={safe.x} right={safe.x + safe.rail} bottom={safe.bottom + 16} size={42} />
       <Grain />
     </AbsoluteFill>

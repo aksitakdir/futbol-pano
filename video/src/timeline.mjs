@@ -7,8 +7,8 @@
  * starts `lead` seconds into the scene and the cut comes `tail` seconds after it ends.
  */
 export const FPS = 30;
-export const BASE = { hook: 100, item: 66, stat: 80, contrast: 210, quote: 120, ballot: 140, close: 110 };
-const LEAD = { hook: 0.5, item: 0.2, stat: 0.25, contrast: 0.35, quote: 0.35, ballot: 0.35, close: 0.35 };
+export const BASE = { hook: 100, item: 66, stat: 80, contrast: 210, quote: 120, ballot: 140, close: 110, card: 120, shapes: 150, misses: 150, verdict: 150 };
+const LEAD = { hook: 0.5, item: 0.2, stat: 0.25, contrast: 0.35, quote: 0.35, ballot: 0.35, close: 0.35, card: 0.2, shapes: 0.35, misses: 0.35, verdict: 0.35 };
 const TAIL = 0.35;
 
 const pad = (i) => String(i).padStart(2, "0");
@@ -16,15 +16,23 @@ const pad = (i) => String(i).padStart(2, "0");
 /**
  * The scenes a video has, in order. Rundown: hook, one per ranked item, quote,
  * ballot, close. Profile: hook, one per stat box, the comparison, quote, close.
- * @param {{ items?: unknown[]; stats?: unknown[]; contrast?: unknown; quote?: string | null; ballot?: unknown[] }} p
+ * Rundown in "roster" mode (src/Roster.tsx): hook, the shapes, one card per player in
+ * the article's order (kind "card", ids item-NN like the countdown's), where the card
+ * misses, quote, the verdict, close. A video without shapes/misses/verdict keeps
+ * exactly the scenes it had.
+ * @param {{ mode?: string; items?: unknown[]; stats?: unknown[]; contrast?: unknown; quote?: string | null; ballot?: unknown[]; shapes?: unknown[]; misses?: unknown[]; verdict?: unknown }} p
  */
 export function scenesOf(p) {
   const scenes = [["hook", "hook"]];
-  for (let i = 0; i < (p.items?.length ?? 0); i++) scenes.push([`item-${pad(i)}`, "item"]);
+  if (p.shapes?.length) scenes.push(["shapes", "shapes"]);
+  const item = p.mode === "roster" ? "card" : "item";
+  for (let i = 0; i < (p.items?.length ?? 0); i++) scenes.push([`item-${pad(i)}`, item]);
   for (let i = 0; i < (p.stats?.length ?? 0); i++) scenes.push([`stat-${pad(i)}`, "stat"]);
+  if (p.misses?.length) scenes.push(["misses", "misses"]);
   if (p.contrast) scenes.push(["contrast", "contrast"]);
   if (p.quote) scenes.push(["quote", "quote"]);
   if (p.ballot?.length) scenes.push(["ballot", "ballot"]);
+  if (p.verdict) scenes.push(["verdict", "verdict"]);
   scenes.push(["close", "close"]);
   return scenes;
 }

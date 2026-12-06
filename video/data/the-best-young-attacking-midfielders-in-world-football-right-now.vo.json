@@ -1,0 +1,112 @@
+{
+  "approved": "owner approved ElevenLabs spend in chat, 28 Nov 2026 ('elevenlabsden alabilirsin')",
+  "note": "No. 10s roster reel (article #160). Every figure from the live article, as of 25 Nov 2026. The card, misses and verdict scenes show FIGURES AS OF 25 NOVEMBER 2026, and Mora's rate is also dated aloud. Uzun's line says his 78 overall before his 81 shooting, so the caption never sits against the card's 78 unexplained. Lines avoid totals that move this weekend where they can. No other player's name is spoken over a portrait scene (hook, Batrakov, Mora, Maza, verdict, close). Karl's line is the article's 'a ten who also plays off the right', not 'central in his latest start': per Highlightly's team sheet he started on the edge of Bayern's attacking three at Hamburg on 28 Nov. Re-check King (Fulham v Bournemouth, 29 Nov) and Mora (Roma v Monza, 29 Nov) before voicing.",
+  "voice": "nPczCjzI2devNBz1zQrb",
+  "lines": {
+    "hook": "The number ten isn't dead. Here are the best young ones, picked by team sheet, not by card.",
+    "shapes": "Alone behind the striker, one of a pair, or drifting in from the wing.",
+    "items": [
+      "Our first deep cut: Francis Onyeka, on loan from Leverkusen.",
+      "Aleksey Batrakov: four Champions League goals in five starts, and no EA FC twenty-seven card.",
+      "Josh King, Fulham: eleven Premier League games, eleven starts.",
+      "Rodrigo Mora, Roma: five Serie A goals in four hundred and eighty-three minutes.",
+      "Lennart Karl: a right midfielder to EA. To Bayern, a ten who also plays off the right.",
+      "Can Uzun: seventy-eight overall, and eighty-one for shooting, the highest shooting number on this list.",
+      "Ibrahim Maza: the middle or the wing, and at eighty, the highest card on this list.",
+      "Wael Mohya: one of Gladbach's two tens, at seventeen.",
+      "Niko Tsakiris: the only one already in the playoffs.",
+      "And the second deep cut: Wallace Yan, the striker Bragantino made a ten."
+    ],
+    "misses": "Where the game misses: Karl carded on the right, and no card for Batrakov or Yan.",
+    "quote": "A card is a label. A team sheet is a job description.",
+    "verdict": "On this autumn's evidence: Rodrigo Mora. A Serie A goal roughly every ninety-seven minutes, as of the twenty-fifth of November.",
+    "close": "Who's the best young ten you've seen? The full list is on scoutgamer.com."
+  },
+  "written": {
+    "number ten": "No. 10",
+    "the twenty-fifth of November": "25 November",
+    "2 tens": "two tens"
+  },
+  "clips": [
+    {
+      "scene": "hook",
+      "file": "out/the-best-young-attacking-midfielders-in-world-football-right-now/vo/hook.mp3",
+      "seconds": 5.251
+    },
+    {
+      "scene": "shapes",
+      "file": "out/the-best-young-attacking-midfielders-in-world-football-right-now/vo/shapes.mp3",
+      "seconds": 4.415
+    },
+    {
+      "scene": "item-00",
+      "file": "out/the-best-young-attacking-midfielders-in-world-football-right-now/vo/item-00.mp3",
+      "seconds": 3.422
+    },
+    {
+      "scene": "item-01",
+      "file": "out/the-best-young-attacking-midfielders-in-world-football-right-now/vo/item-01.mp3",
+      "seconds": 5.982
+    },
+    {
+      "scene": "item-02",
+      "file": "out/the-best-young-attacking-midfielders-in-world-football-right-now/vo/item-02.mp3",
+      "seconds": 3.709
+    },
+    {
+      "scene": "item-03",
+      "file": "out/the-best-young-attacking-midfielders-in-world-football-right-now/vo/item-03.mp3",
+      "seconds": 4.833
+    },
+    {
+      "scene": "item-04",
+      "file": "out/the-best-young-attacking-midfielders-in-world-football-right-now/vo/item-04.mp3",
+      "seconds": 5.616
+    },
+    {
+      "scene": "item-05",
+      "file": "out/the-best-young-attacking-midfielders-in-world-football-right-now/vo/item-05.mp3",
+      "seconds": 6.217
+    },
+    {
+      "scene": "item-06",
+      "file": "out/the-best-young-attacking-midfielders-in-world-football-right-now/vo/item-06.mp3",
+      "seconds": 4.598
+    },
+    {
+      "scene": "item-07",
+      "file": "out/the-best-young-attacking-midfielders-in-world-football-right-now/vo/item-07.mp3",
+      "seconds": 3.239
+    },
+    {
+      "scene": "item-08",
+      "file": "out/the-best-young-attacking-midfielders-in-world-football-right-now/vo/item-08.mp3",
+      "seconds": 3.109
+    },
+    {
+      "scene": "item-09",
+      "file": "out/the-best-young-attacking-midfielders-in-world-football-right-now/vo/item-09.mp3",
+      "seconds": 5.146
+    },
+    {
+      "scene": "misses",
+      "file": "out/the-best-young-attacking-midfielders-in-world-football-right-now/vo/misses.mp3",
+      "seconds": 5.146
+    },
+    {
+      "scene": "quote",
+      "file": "out/the-best-young-attacking-midfielders-in-world-football-right-now/vo/quote.mp3",
+      "seconds": 3.161
+    },
+    {
+      "scene": "verdict",
+      "file": "out/the-best-young-attacking-midfielders-in-world-football-right-now/vo/verdict.mp3",
+      "seconds": 8.02
+    },
+    {
+      "scene": "close",
+      "file": "out/the-best-young-attacking-midfielders-in-world-football-right-now/vo/close.mp3",
+      "seconds": 4.78
+    }
+  ]
+}

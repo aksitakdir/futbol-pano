@@ -13,7 +13,7 @@
 
 /** A cue holds at most this many characters: two short lines on a phone. */
 const MAX = 46;
-/** A boundary moves onto a pause whose middle lies within this many seconds of it. */
+/** A boundary moves onto a pause whose middle lies within this many seconds of it; a longer pause wins over a slightly nearer, shorter one (a 0.12 s gap is often just the closure of "t g" inside a phrase). */
 const SNAP = 0.8;
 /** How long a cue stays up after the last word of its clip. */
 const HOLD = 0.3;
@@ -59,16 +59,17 @@ export function written(text, extra = {}) {
 const pad = (i) => String(i).padStart(2, "0");
 
 /**
- * The spoken line for each scene, keyed like the timeline (hook, item-00 …, stat-00 …,
- * contrast, quote, ballot, close), the same order scripts/voiceover.mjs reads them in.
- * @param {{ hook?: string; items?: string[]; stats?: string[]; contrast?: string; quote?: string; ballot?: string; close?: string }} lines
+ * The spoken line for each scene, keyed like the timeline (hook, shapes, item-00 …,
+ * stat-00 …, misses, contrast, quote, ballot, verdict, close), the same order
+ * scripts/voiceover.mjs reads them in.
+ * @param {{ hook?: string; shapes?: string; items?: string[]; stats?: string[]; misses?: string; contrast?: string; quote?: string; ballot?: string; verdict?: string; close?: string }} lines
  */
 export function linesByScene(lines) {
   return Object.fromEntries([
-    ["hook", lines.hook],
+    ["hook", lines.hook], ["shapes", lines.shapes],
     ...(lines.items ?? []).map((t, i) => [`item-${pad(i)}`, t]),
     ...(lines.stats ?? []).map((t, i) => [`stat-${pad(i)}`, t]),
-    ["contrast", lines.contrast], ["quote", lines.quote], ["ballot", lines.ballot], ["close", lines.close],
+    ["misses", lines.misses], ["contrast", lines.contrast], ["quote", lines.quote], ["ballot", lines.ballot], ["verdict", lines.verdict], ["close", lines.close],
   ].filter(([, t]) => t));
 }
 
@@ -130,7 +131,7 @@ export function chunk(line, extra = {}) {
 }
 
 /** Words that lead into what follows, so they belong at the start of a cue, not its end: "the", "of", and a modal or auxiliary waiting for its verb ("should / have been"), and a number or ordinal waiting for its noun ("eight in ten / games", "first / three league wins"). Bare only, so a sentence-final "was." stays. */
-const LEAD_WORDS = /^(the|a|an|of|on|in|at|to|for|by|with|from|into|among|about|over|after|before|between|without|through|per|and|or|but|his|her|their|its|than|as|aged|whether|should|would|could|will|can|must|might|may|shall|has|have|had|be|been|not)$/i;
+const LEAD_WORDS = /^(the|a|an|all|of|on|in|at|to|for|by|with|from|into|among|about|over|after|before|between|without|through|per|and|or|but|his|her|their|its|than|as|aged|whether|should|would|could|will|can|must|might|may|shall|has|have|had|be|been|not)$/i;
 /** A number or ordinal leads into its noun ("ten / games", "first / three league wins"), but not into a preposition ("has eight / in ten"). */
 const NUMBER_WORDS = /^(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|first|second|third|fourth|fifth|last|next)$/i;
 const leadsOn = (word, next) => LEAD_WORDS.test(word) || (NUMBER_WORDS.test(word) && !LEAD_WORDS.test(next.split(" ")[0]));
@@ -173,9 +174,11 @@ export function buildCues({ lines, timeline, clips, fps, speech = {}, onScreen =
       const left = weights.slice(i).reduce((a, b) => a + b, 0);
       let at = bounds.at(-1) + ((s.end - bounds.at(-1)) * weights[i]) / left;
       const near = free
-        .map((p, k) => ({ k, mid: (p.start + p.end) / 2 }))
+        .map((p, k) => ({ k, mid: (p.start + p.end) / 2, len: p.end - p.start }))
         .filter((p) => Math.abs(p.mid - at) <= SNAP && p.mid > bounds.at(-1))
-        .sort((a, b) => Math.abs(a.mid - at) - Math.abs(b.mid - at))[0];
+        // A pause's length counts against its distance: the 0.33 s comma after "Gil Vicente,"
+        // beats the 0.12 s stop closure inside "at Gil" that sat slightly nearer (Varela, 18 Nov).
+        .sort((a, b) => (Math.abs(a.mid - at) - a.len) - (Math.abs(b.mid - at) - b.len))[0];
       if (near) { at = near.mid; free.splice(near.k, 1); }
       bounds.push(Math.max(at, bounds.at(-1) + MIN_CUE));
     }

@@ -1,0 +1,233 @@
+{
+  "template": "Rundown",
+  "slug": "the-best-young-attacking-midfielders-in-world-football-right-now",
+  "url": "scoutgamer.com/lists/the-best-young-attacking-midfielders-in-world-football-right-now",
+  "cover": "https://bfjpatsihrzlknrpghvm.supabase.co/storage/v1/object/public/content-images/1795853182874-sdk0gu.jpg",
+  "kicker": "The Best Young Attacking Midfielders in World Football Right Now",
+  "subtitle": "",
+  "asOf": "25 November 2026",
+  "quote": "A card is a label. A team sheet is a job description.",
+  "turn": "THE READ",
+  "source": "The Best Young Attacking Midfielders in World Football Right Now — scoutgamer.com, figures as stated in the article",
+  "edition": "27",
+  "mode": "roster",
+  "countLabel": "PLAYERS",
+  "shapes": [
+    {
+      "key": "4-2-3-1",
+      "phrase": "alone behind the striker in a 4-2-3-1"
+    },
+    {
+      "key": "3-4-2-1",
+      "phrase": "as one of a pair in a 3-4-2-1"
+    },
+    {
+      "key": "wing",
+      "phrase": "drifting in from the wing"
+    }
+  ],
+  "items": [
+    {
+      "name": "Francis Onyeka",
+      "club": "SV Elversberg",
+      "age": "19",
+      "rating": 70,
+      "noCard": false,
+      "cardNote": null,
+      "real": "a promoted side's ten at 19, three straight Bundesliga starts",
+      "shape": "4-2-3-1",
+      "shapeFrom": "own section",
+      "side": null
+    },
+    {
+      "name": "Aleksey Batrakov",
+      "club": "Galatasaray",
+      "age": "21",
+      "rating": null,
+      "noCard": true,
+      "cardNote": null,
+      "real": "Galatasaray's ten, four Champions League goals in five starts",
+      "shape": "4-2-3-1",
+      "shapeFrom": "own section",
+      "side": null
+    },
+    {
+      "name": "Josh King",
+      "club": "Fulham",
+      "age": "19",
+      "rating": 74,
+      "noCard": false,
+      "cardNote": null,
+      "real": "a Premier League starter at the ten at 19",
+      "shape": "4-2-3-1",
+      "shapeFrom": "own section",
+      "side": null
+    },
+    {
+      "name": "Rodrigo Mora",
+      "club": "AS Roma",
+      "age": "19",
+      "rating": 77,
+      "noCard": false,
+      "cardNote": null,
+      "real": "a Serie A goal roughly every 97 minutes at 19",
+      "shape": "3-4-2-1",
+      "shapeFrom": "own section",
+      "side": null
+    },
+    {
+      "name": "Lennart Karl",
+      "club": "Bayern München",
+      "age": "18",
+      "rating": 77,
+      "noCard": false,
+      "cardNote": "carded RM",
+      "real": "a ten who also plays off the right, at 18",
+      "shape": "wing",
+      "shapeFrom": "own section",
+      "side": "right",
+      "realNote": "Hand-set 28 Nov 2026: the article's Read line ('central ten in his latest league start') went stale when he started on the right of Bayern's three at Hamburg on 28 Nov; this is the article's own section wording. A from-article rebuild brings the stale line back until the article is patched."
+    },
+    {
+      "name": "Can Uzun",
+      "club": "Eintracht Frankfurt",
+      "age": "21",
+      "rating": 78,
+      "noCard": false,
+      "cardNote": null,
+      "real": "Frankfurt's ten when fit, and a Turkey international",
+      "shape": "4-2-3-1",
+      "shapeFrom": "own section",
+      "side": null
+    },
+    {
+      "name": "Ibrahim Maza",
+      "club": "Bayer Leverkusen",
+      "age": "21",
+      "rating": 80,
+      "noCard": false,
+      "cardNote": null,
+      "real": "a Bundesliga regular who plays the ten and the wing",
+      "shape": "wing",
+      "shapeFrom": "own section",
+      "side": "left"
+    },
+    {
+      "name": "Wael Mohya",
+      "club": "Borussia Mönchengladbach",
+      "age": "17",
+      "rating": 71,
+      "noCard": false,
+      "cardNote": null,
+      "real": "a Bundesliga starter at 17, his last four league starts as one of two tens",
+      "shape": "3-4-2-1",
+      "shapeFrom": "own section",
+      "side": null
+    },
+    {
+      "name": "Niko Tsakiris",
+      "club": "San Jose Earthquakes",
+      "age": "21",
+      "rating": 71,
+      "noCard": false,
+      "cardNote": null,
+      "real": "an MLS starter at the ten, in the playoffs at 21",
+      "shape": "4-2-3-1",
+      "shapeFrom": "verdict callout",
+      "side": null
+    },
+    {
+      "name": "Wallace Yan",
+      "club": "Red Bull Bragantino",
+      "age": "21",
+      "rating": null,
+      "noCard": true,
+      "cardNote": null,
+      "real": "a converted striker starting as Bragantino's ten at 21",
+      "shape": "4-2-3-1",
+      "shapeFrom": "own section",
+      "side": null
+    }
+  ],
+  "misses": [
+    {
+      "name": "Lennart Karl",
+      "note": "carded RM"
+    },
+    {
+      "name": "Aleksey Batrakov",
+      "note": null
+    },
+    {
+      "name": "Wallace Yan",
+      "note": null
+    }
+  ],
+  "verdict": {
+    "eyebrow": "On this autumn's evidence",
+    "name": "Rodrigo Mora"
+  },
+  "ballot": [],
+  "when": "",
+  "likeness": {
+    "Rodrigo Mora": {
+      "cover": true,
+      "src": "players/the-best-young-attacking-midfielders-in-world-football-right-now/rodrigo-mora.jpg",
+      "url": "https://bfjpatsihrzlknrpghvm.supabase.co/storage/v1/object/public/content-images/1795853182874-sdk0gu.jpg",
+      "width": 1456,
+      "height": 816,
+      "face": {
+        "x": 0.38,
+        "y": 0.15,
+        "w": 0.23,
+        "h": 0.64
+      },
+      "head": {
+        "x": 0.37,
+        "y": 0,
+        "w": 0.39,
+        "h": 0.79
+      },
+      "marked": "hand"
+    },
+    "Aleksey Batrakov": {
+      "src": "players/the-best-young-attacking-midfielders-in-world-football-right-now/aleksey-batrakov.jpg",
+      "url": "https://bfjpatsihrzlknrpghvm.supabase.co/storage/v1/object/public/content-images/1795853183883-tu7hz7.jpg",
+      "width": 1456,
+      "height": 816,
+      "face": {
+        "x": 0.255,
+        "y": 0.21,
+        "w": 0.225,
+        "h": 0.51
+      },
+      "head": {
+        "x": 0.25,
+        "y": 0.085,
+        "w": 0.335,
+        "h": 0.635
+      },
+      "marked": "hand"
+    },
+    "Ibrahim Maza": {
+      "src": "players/the-best-young-attacking-midfielders-in-world-football-right-now/ibrahim-maza.jpg",
+      "url": "https://bfjpatsihrzlknrpghvm.supabase.co/storage/v1/object/public/content-images/1795853184343-7x31y2.jpg",
+      "width": 1456,
+      "height": 816,
+      "face": {
+        "x": 0.425,
+        "y": 0.15,
+        "w": 0.105,
+        "h": 0.2
+      },
+      "head": {
+        "x": 0.4,
+        "y": 0.075,
+        "w": 0.14,
+        "h": 0.28
+      },
+      "marked": "hand"
+    }
+  },
+  "likenessNote": "owner-made Midjourney illustrations of the named adult players, captioned \"Illustration: AI-generated\" in the article; the owner asked for a video of this article with these images, faces visible, in chat on 28 November 2026. Face boxes marked by hand: Vision misses Batrakov (painted profile), cuts Mora at the chin and Maza at the hairline."
+}

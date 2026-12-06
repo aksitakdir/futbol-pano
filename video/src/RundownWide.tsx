@@ -7,6 +7,7 @@ import { Captions } from "./Captions";
 import { keepTogether, rankCaption, section, shortLabel, whenParts } from "./labels";
 import type { RundownItem, RundownProps } from "./Rundown";
 import { timeline } from "./timeline.mjs";
+import { RosterWide } from "./RosterWide";
 
 /**
  * The Rundown at 16:9 (1920×1080), for X. Same data, same timeline, same voice-over
@@ -214,6 +215,7 @@ export const Close: React.FC<{ when?: string; url: string; cover?: string | null
 };
 
 export const RundownWide: React.FC<RundownProps> = (props) => {
+  if (props.mode === "roster") return <RosterWide {...props} />;
   const scenes = timeline(props);
   const at = (scene: string) => scenes.find((t) => t.scene === scene)!;
   const seq = (scene: string) => ({ from: at(scene).from, durationInFrames: at(scene).frames });

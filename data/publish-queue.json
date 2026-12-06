@@ -17,6 +17,82 @@
       "category": "lists",
       "date": "2026-11-20",
       "added": "2026-11-16",
+      "status": "done",
+      "published_at": "2026-11-23T17:45:11.685Z"
+    },
+    {
+      "article_id": 160,
+      "slug": "the-best-young-attacking-midfielders-in-world-football-right-now",
+      "title": "The Best Young Attacking Midfielders in World Football Right Now",
+      "category": "lists",
+      "date": "2026-11-27",
+      "added": "2026-11-25",
+      "status": "done",
+      "published_at": "2026-11-28T08:20:09.018Z",
+      "note": "published by the owner from the admin (manual), 28 Nov"
+    },
+    {
+      "article_id": 178,
+      "slug": "gilberto-mora-mexico-s-number-10-at-18-and-a-74-in-fc-27",
+      "title": "Gilberto Mora: Mexico's Number 10 at 18, and a 74 in FC 27",
+      "category": "radar",
+      "date": "2026-11-28",
+      "added": "2026-11-28",
+      "status": "done",
+      "published_at": "2026-11-28T15:32:20.478Z"
+    },
+    {
+      "article_id": 161,
+      "slug": "the-netherlands-best-young-footballers-six-of-the-ten-are-still-at-home",
+      "title": "The Netherlands' Best Young Footballers: Six of the Ten Are Still at Home",
+      "category": "lists",
+      "date": "2026-12-08",
+      "added": "2026-12-05",
+      "status": "queued"
+    },
+    {
+      "article_id": 179,
+      "slug": "morocco-s-best-young-players-right-now",
+      "title": "Morocco's Best Young Players Right Now",
+      "category": "lists",
+      "date": "2026-12-11",
+      "added": "2026-12-05",
+      "status": "queued"
+    },
+    {
+      "article_id": 180,
+      "slug": "the-best-young-players-in-the-bundesliga-right-now",
+      "title": "The Best Young Players in the Bundesliga Right Now",
+      "category": "lists",
+      "date": "2026-12-16",
+      "added": "2026-12-05",
+      "status": "queued"
+    },
+    {
+      "article_id": 181,
+      "slug": "fifa-22-wonderkids-five-years-on",
+      "title": "FIFA 22's Highest-Potential Teenagers, Five Years On: 16 Became Regulars, Two Hit Their Number",
+      "category": "lists",
+      "date": "2026-12-23",
+      "added": "2026-12-05",
+      "status": "queued"
+    },
+    {
+      "article_id": 182,
+      "slug": "born-in-january-birth-month-football",
+      "title": "Born in January, or September in England: Birth Month Still Shapes Who Makes It in Football",
+      "category": "tactics-lab",
+      "date": "2026-12-29",
+      "added": "2026-12-05",
+      "status": "queued"
+    },
+    {
+      "article_id": 184,
+      "slug": "every-2026-young-player-award-and-the-fc-27-card-behind-each-winner",
+      "title": "Every 2026 Young Player Award, and the FC 27 Card Behind Each Winner",
+      "category": "lists",
+      "date": "2026-12-30",
+      "added": "2026-12-05",
       "status": "queued"
     }
   ]

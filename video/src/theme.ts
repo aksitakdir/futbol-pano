@@ -94,6 +94,9 @@ export const gradient = `linear-gradient(120deg, ${color.emerald} 0%, ${color.cy
  */
 export const gradientText = (background: string = gradient): CSSProperties => ({
   background, WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent", paddingBottom: "0.25em", marginBottom: "-0.25em",
+  // background-clip only paints inside the box, and negative tracking pulls the last glyph
+  // past its right edge: the 0 of "10" came out sliced flat (Varela, 16:9, 18 Nov 2026).
+  paddingRight: "0.12em", marginRight: "-0.12em",
 });
 
 /**

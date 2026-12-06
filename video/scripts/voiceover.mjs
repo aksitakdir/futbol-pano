@@ -4,7 +4,7 @@
  *   node scripts/voiceover.mjs samples "<line>"          # one sample per candidate voice → out/vo-samples/
  *   node scripts/voiceover.mjs <slug> --voice <voice_id>  # one clip per scene → out/<slug>/vo/, timings → data/<slug>.vo.json
  *
- * The lines live in data/<slug>.vo.json ({ voice, lines: { hook, items|stats: [...], contrast, quote, ballot, close } }),
+ * The lines live in data/<slug>.vo.json ({ voice, lines: { hook, shapes?, items|stats: [...], misses?, contrast, quote, ballot, verdict?, close } }),
  * written by hand and approved by the owner before any credits are spent; every
  * number in them must match data/<slug>.json, which comes from the article.
  * The key is read from ../.env.local (ELEVENLABS_API_KEY) and never printed.
@@ -72,14 +72,15 @@ if (cmd === "samples") {
   const only = o !== -1 ? rest[o + 1].split(",") : null;
   const kept = new Map((spec.clips ?? []).map((c) => [c.scene, c]));
   const clips = [];
-  // Lines per scene: hook, items[] (Rundown) or stats[] (Profile), contrast, quote, ballot, close.
+  // Lines per scene: hook, shapes (roster), items[] (Rundown) or stats[] (Profile), misses
+  // (roster), contrast, quote, ballot, verdict (roster), close.
   const L = spec.lines;
   const pad = (i) => String(i).padStart(2, "0");
   const scenes = [
-    ["hook", L.hook],
+    ["hook", L.hook], ["shapes", L.shapes],
     ...(L.items ?? []).map((t, i) => [`item-${pad(i)}`, t]),
     ...(L.stats ?? []).map((t, i) => [`stat-${pad(i)}`, t]),
-    ["contrast", L.contrast], ["quote", L.quote], ["ballot", L.ballot], ["close", L.close],
+    ["misses", L.misses], ["contrast", L.contrast], ["quote", L.quote], ["ballot", L.ballot], ["verdict", L.verdict], ["close", L.close],
   ];
   for (const [scene, text] of scenes) {
     if (!text) continue;

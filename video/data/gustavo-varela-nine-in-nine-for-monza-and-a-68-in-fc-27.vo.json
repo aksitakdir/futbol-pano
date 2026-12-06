@@ -1,0 +1,59 @@
+{
+  "approved": "2026-11-18 by the owner in chat (lines as drafted, plus the Card vs Pitch contrast scene and its line)",
+  "note": "Varela Card vs Pitch #2 (article #176). Every number from the live article, as of 16 Nov 2026, re-checked 18 Nov. No Portugal line: he did not play against Wales on 17 Nov (left out of the matchday squad).",
+  "voice": "IKne3meq5aSn9XLyUdCD",
+  "lines": {
+    "hook": "Sixty-eight on the card. Nine Serie A goals in his first nine games.",
+    "stats": [
+      "Last season, on loan at Gil Vicente, Gustavo Varela scored once every two hundred and fifty-four league minutes.",
+      "At Monza it is a goal every ninety-four minutes, and seven of his nine are not penalties.",
+      "The card was built on that loan: fifteen starts from thirty-two league games, and six goals.",
+      "This season he has started all ten of his league games, for a promoted side sitting eighteenth."
+    ],
+    "contrast": "A goal every ninety-four minutes, on a card that gives him sixty-nine for shooting.",
+    "quote": "He finishes moves; he does not start them.",
+    "close": "What would you rate Varela? The full read is on scoutgamer.com."
+  },
+  "clips": [
+    {
+      "scene": "hook",
+      "file": "out/gustavo-varela-nine-in-nine-for-monza-and-a-68-in-fc-27/vo/hook.mp3",
+      "seconds": 4.441
+    },
+    {
+      "scene": "stat-00",
+      "file": "out/gustavo-varela-nine-in-nine-for-monza-and-a-68-in-fc-27/vo/stat-00.mp3",
+      "seconds": 7.184
+    },
+    {
+      "scene": "stat-01",
+      "file": "out/gustavo-varela-nine-in-nine-for-monza-and-a-68-in-fc-27/vo/stat-01.mp3",
+      "seconds": 5.198
+    },
+    {
+      "scene": "stat-02",
+      "file": "out/gustavo-varela-nine-in-nine-for-monza-and-a-68-in-fc-27/vo/stat-02.mp3",
+      "seconds": 6.504
+    },
+    {
+      "scene": "stat-03",
+      "file": "out/gustavo-varela-nine-in-nine-for-monza-and-a-68-in-fc-27/vo/stat-03.mp3",
+      "seconds": 5.042
+    },
+    {
+      "scene": "contrast",
+      "file": "out/gustavo-varela-nine-in-nine-for-monza-and-a-68-in-fc-27/vo/contrast.mp3",
+      "seconds": 4.493
+    },
+    {
+      "scene": "quote",
+      "file": "out/gustavo-varela-nine-in-nine-for-monza-and-a-68-in-fc-27/vo/quote.mp3",
+      "seconds": 2.638
+    },
+    {
+      "scene": "close",
+      "file": "out/gustavo-varela-nine-in-nine-for-monza-and-a-68-in-fc-27/vo/close.mp3",
+      "seconds": 4.127
+    }
+  ]
+}

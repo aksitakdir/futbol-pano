@@ -1,6 +1,6 @@
 # Scout Gamer — To-Do
 
-Son güncelleme: 2026-10-24
+Son güncelleme: 2026-11-23
 
 Bu liste sohbette yaşıyordu ve her sorulduğunda yeniden kuruluyordu. İlk repo
 sürümünü bir sohbet **özetinden** kurdum ve dört madde ile birçok gerekçe düştü;
@@ -15,8 +15,9 @@ tekrar eden sorunları görmenin tek yolu.
 ## 🎲 0a. Dictumus entegrasyonu — önce BANNER testi (17 Kas akşamı); kart/sayfa/menü rafta
 
 - [x] **Banner testi kuruldu (18 Kas):** banner geldi, sitede üç alan (yazı içi ≤599, yazı sonu ≤960, sağ sütun ≥961);
-      yaş/bahis satırı sahibin kararıyla yok. **Test 0. günü = canlıya çıktığı gün; 4. hafta ara kontrol, 8. hafta karar
-      (BANNER-SLOTS §5).** Ücretli paketler açılmadan Vercel Pro.
+      yaş/bahis satırı sahibin kararıyla yok. **CANLIDA 18 Kas 2026 (43ead0a) = test 0. günü. 4. hafta ara kontrol
+      ≈16 Ara, 8. hafta karar ≈13 Oca 2027 (BANNER-SLOTS §5).** Ölçüm: GA4 dictumus_view/dictumus_click (slot, article);
+      Dictumus'ta utm_source=scoutgamer-<alan>. Ücretli paketler açılmadan Vercel Pro.
 - [x] **Banner testi planı (17 Kas akşamı):** "ayrı sekme açmadan önce banner gibi kullanımları denemek istiyorum".
       Sahip hareketli bannerı (960 × 480 PNG + ≤5 sn MP4, ilk/son kare aynı; fiyat mesajı yok) Dictumus projesinde ürettirecek: brief `docs/dictumus/BANNER-BRIEF.md` (İngilizce,
       tek başına yeterli). Site tarafı `docs/dictumus/BANNER-SLOTS.md`: telefonda yazı içi + yazı sonu, 600–960 sadece
@@ -49,6 +50,41 @@ Slogan "Say it with proof" = makbuz yazılarımızın vaadi. Sahip, Dictumus din
 - [ ] Sonra (sahip karar verirse): "Scout Gamer vs You" turnuvası (öneri: UCL) · Dictumus'ta UTM ölçümü.
 - [ ] Reklam (AdSense/Journey/Raptive): ayda ~10 bin ziyarette yeniden bak; o zamana kadar alan Dictumus'un.
 
+## 📰 28 Kas (cumartesi)
+- [x] **Number 10s listesi (#160) YAYINDA** 08:20 UTC (sahip, admin'den). Öncesinde Mohya cümlesi düzeltildi (27 Kas Bremen, Honorat yanında 4. üst üste ilk 11). Kapak Mora (Midjourney), iç görseller Batrakov + Maza. Wingers (#168) ve Central Midfielders (#154) listelerinden link, `--minor`.
+- [x] **Card vs Pitch #3 — Gilberto Mora radarı (#178) YAYINDA** 15:32 UTC (sahibin onayıyla, publish-queue kapısından). Kolombiya golü = Meksika'nın en genç golcüsü (17y347d, Rosas 1930 rekoru) eklendi; Record (403) kaynağı çıkarıldı. Gelen linkler: Proof (#140), Varela (#176), Next Generation (#124), hepsi `--minor`. GSC'de indexing isteği sahipte.
+- [x] Next Generation (#124): Mora "Club Tijuana, 18" + güncel transfer durumu (`--minor`). **Listenin geri kalanı eski** (Nwaneri "Marsilya'da kiralık", giriş "yaz pazarı başlamak üzere", yaşlar): toptan yenileme adayı.
+- [x] **Kart düzeltmesi commit 97d5a75 — sahip push etti 28 Kas; canlıda Proof/Next Gen/Brezilya/Defenders sayfalarında yanlış kart yok, seo-check temiz.** Soyadı alt-dize eşleşmesi yanlış oyuncunun kartını gösteriyordu (Mora→Morata #124/#140, Vitor Roque→Roque Santa Cruz ve Ryan Roberto→Sergi Roberto #135, Arthur Dias→Rúben Dias #169, Firmino #28/#33, Lahm #32). Push sonrası canlıda kontrol.
+- [x] Sahip onayıyla (28 Kas) kaldırıldı, tarih değişmedi: Firmino kartı (False 9 #28, High-Press Striker #33), Lahm kartı (Inverted Fullback #32), Senesi–Van de Ven (#95) içindeki iki oyuncu-olmayan kart bloğu.
+- [ ] Ara başlıklarda ham `**` (sections-json-body header renderer) — kod düzeltmesi.
+- [ ] Number 10s videosu (yüz görünen portre sahneleri, ElevenLabs onaylı) — yapımda.
+
+## 🏁 26 Kas: World Cup 2026 bölümü kapatıldı (plan: docs/WC-SECTION-TRIAGE-2026-11-26.md; sahip 4 maddeye de onay verdi)
+- [x] **A (canlı DB):** Proof, Not Projection (#140) `lists`'e taşındı (accent emerald, news/YouTube sorguları boş, hub_tags []). Proof'ta 8 düzeltme `--minor` (Yamal: Uruguay maçı grup maçıydı ve katkısı yok → Suudi Arabistan golü; şampiyonluk 19 yaşında; O'Reilly 8 maçta 5 ilk 11, eleme turlarında 3; ara başlık "Quiet Ever-Present" → "Quiet Regular"; Messi linki düz metin). Arjantin listesinde (#44) 3 link (Proof'a 1, 2'si düz metin), `--minor`.
+- [x] **B (commit 34a6514, sahip push etti 26 Kas):** 16 kaynak → 308 tek adım (hub + /en, /dunya-kupasi, /tr takma adları → Proof; #129/#121/#94/#48/#53/#64/#82/#106 → Proof; #116 → Argentina's Next Messi; #81 → Strikers). Kalan her /world-cup-2026/*, /kadrolar*, eski takma adlar, 2 arena oyunu, #83, #102 ve #54'ün /lists adresi → 410 + noindex (proxy.ts). app/world-cup-2026/ silindi; `lib/retired-content.mjs` emekli satırları sitemap/feed/articles/hub/More in/anasayfa/arama'dan çıkarıyor. seo-check'te WC tabanı kaldırıldı, yerine RETIRED bloğu (308/410/sitemap/emekli link/admin 401). Yerel production build + seo-check + link taraması (92 yol, hepsi 200) temiz.
+- [x] **C:** canlı ~2 dk'da yayında; canlı seo-check temiz (16 × 308 tek adım, 17 × 410, sitemap'te emekli adres yok, /admin 401).
+- [x] **D:** 58 satır rejected (yayında wc-2026 satırı: 0), 2 kapalı WC hero slaytı silindi, revalidate. `seo-check --full` temiz (81 yazının hepsi gövdeden kardeş linki alıyor), health-check temiz (91/91 200).
+- [ ] **E (ayrı commit, acele yok):** ölü kod temizliği (wc bileşenleri, hub-config, .theme-wc-2026 CSS, social-cards WC preset'leri). Veri modülleri ve wc_squad_players kalır.
+- [x] **F (sahip, 26 Kas):** GSC'de sitemap.xml yeniden gönderildi; 410'lar "Not found (404)" altında görünecek, beklenen bu.
+
+## 🔐 26 Kas: API-Football bırakıldı
+
+- [x] Gömülü anahtarlar koddan çıktı (a498836), `.env.local` ve Vercel'deki `FOOTBALL_API_KEY` silindi (sahip, 26 Kas).
+- [ ] **GitHub deposu herkese açık** (anonim API 200 döndü): TODO, plan belgeleri, GSC rakamları, Dictumus notları okunabiliyor.
+      Sahip: Settings → Danger Zone → Change visibility → Private. Vercel Hobby gizli depodan deploy eder.
+- [ ] İsteğe bağlı: Vercel'de "Needs Attention" işaretli değişkenleri Sensitive türe çevir (değerleri önce başka yerde sakla).
+
+## 🧭 Aralık planı — üç çalışma (25–26 Kas): kararlar bekliyor
+
+Belgeler: `docs/CONTENT-SLATE-2026-11-25.md` (gündem/olay/SEO hatları, 27 Kas–18 Ara takvimi),
+`docs/TACTICS-LAB-DATA-LINE-2026-11-25.md` (yaş, coğrafya, sistem; ilk üç yazı Ara sonu–Oca),
+`docs/EXPERIMENTS-AND-DATA-POOLS-2026-11-25.md` (23 veri havuzu + ToS; deneme hattı ~%15, 12 kart).
+Birleştirme notu: deneme "Birthday Problem" (sosyal, Per 10 Ara) = Tactics Lab "Born in January" (Sal 29 Ara) yazısının teaser'ı.
+- [ ] Bu hafta: ~~Varela güncellemesi (--significant)~~ ✅ 26 Kas 07:08 UTC yayında (13 düzenleme; 4 yüzeyde modified 26 Kas, seo-check temiz) · deneme hattı %15 + son 10 postun rakamları (30 Kas) · Talent vs Trust veri çekimi (~330–450 Highlightly isteği, 13 Ara'ya kadar).
+- [ ] 3 Ara'ya kadar: Card vs Pitch #3 Gilberto Mora (8 Ara) · Fas listesi (11 Ara, ABD değil; Bouaddi FRMF teyidi) · CAF ödülü yalnız sosyal · PL listesi tazelemesi (4 Ara geri dönüşü ya da 22 Ara).
+- [ ] Sonra: CIES ve FIFA izin e-postaları (taslak bende) · "Brazil Got 4.4 Years Younger" düzeltmesi (28,6 kaynakla tutmuyor; football-data 29,2) · kadın futbolu kapsamı · Porto radar slug'ında Türkçe "sezon".
+- Çelişki: Kendry Páez'in kulübü taramalar arasında farklı (River Plate / Chelsea U21) — kullanmadan doğrula.
+
 ## 🗓 Yayın düzeni — salı ve cuma (sahip onayı, 16 Kas)
 
 Yazı yayınlanacağı hafta yazılır; stokta bitmiş yazı değil, onaylı oyuncu listesi tutulur. Yazarken
@@ -58,10 +94,31 @@ Yazı yayınlanacağı hafta yazılır; stokta bitmiş yazı değil, onaylı oyu
 | Tarih | Yazı | Durum |
 |---|---|---|
 | Pzt 16 Kas | #136 Centre-Backs FC 27 güncellemesi (canlı) | hazır; + #163 Leoni, kart dondurma + deploy; sonra #169 (Jacquet tarihi, Yoro mevki) ve #167 ("seven"→"eight") onaylı |
-| Sal 17 Kas | #176 Card vs Pitch #2 — Gustavo Varela (radar) | ✅ YAYINDA 17 Kas 11:32 UTC; #171 ve #172 linkleri eklendi (17 Kas). Açık: Galler–Portekiz (17 Kas akşamı) ilk forma mı? |
-| Cum 20 Kas | #177 The Best Young Players in La Liga Right Now | pending; kapak + hero'yu cover-image'e çevir; Cubarsí kalça sağlık açıklaması kontrol |
-| Sal 24 Kas | #160 Number 10s — yeniden yazılacak (o hafta) | oyuncu listesi önce sahibe |
-| Cum 27 Kas | #161 Hollanda — yeniden yazılacak (o hafta) | oyuncu listesi önce sahibe |
+| Sal 17 Kas | #176 Card vs Pitch #2 — Gustavo Varela (radar) | ✅ YAYINDA 17 Kas 11:32 UTC; #171 ve #172 linkleri eklendi (17 Kas). Galler maçı (17 Kas, Galler 2-3 Portekiz): oynamadı, maç kadrosuna alınmadı — değişiklik gerekmiyor; isteğe bağlı tek cümlelik ek taslağı onay bekliyor (18 Kas). **Video (18 Kas):** seslendirme + karşılaştırma sahnesi onaylandı, iki format render edildi, video/out/ready-to-post/scoutgamer-varela-card-vs-pitch-*; metin POSTS.md'de. ✅ **Video PAYLAŞILDI ~20 Kas (sahip, elle; IG + X).** A/B/C yanıt satırları Monza–Fiorentina'dan (23 Kas 22:45 İst.) sonra eskir: kullanmadan önce güncelle. **26 Kas: yazıya "Update, 26 November 2026" notu eklendi (11'de 11, Monza 14., pazar ilgisi kaynaklı, TOTW 11'de yok; Galler maçı cümlesi eklendi), --significant.** |
+| Cum 20 Kas → **Pzt 23 Kas** | #177 The Best Young Players in La Liga Right Now | ✅ **YAYINDA 23 Kas akşamı** (sahip kararı). 44 düzeltmeyle rakamlar 22 Kas'a çekildi (13. hafta; Yamal 13/1,085/10G 9A, Zabiri 11 gol, Salinas Martín'i geçti, Cubarsí iliopsoas, Macià yedek); 2 ara başlık rakam yüzünden değişti (Yamal, Zabiri), ana başlık aynı. Kapak: Yamal aksiyon sahnesi (AI, `Illustration: AI-generated`); trio portresi KULLANILMAZ (üç şerit/swoosh/arma), Güler–Cubarsí yalnız sosyal ve üst yarı kırpılarak. Baseline 23 Kas. ✅ Google dizininde (sahip kontrol etti, 25 Kas). |
+| Sal 24 Kas | (boş: #177 öne alındı) | Fizibilite önerisi: #160 Cuma 27'ye kayar; bu slot hızlı kazanımlara (docs/FEASIBILITY-2026-11-23.md §3) |
+| Cum 27 Kas | #160 "The Best Young Attacking Midfielders in World Football Right Now" (yeni slug) | ✅ yazıldı 25 Kas (10 oyuncu, 2.191 kelime, derin keşif Onyeka + Wallace Yan; Rego dönmedi), pending, kuyrukta 27 Kas. Baseline 25 Kas (10 oyuncu, id'ler sabitlendi). **Eksik: kapak** (brief: Rodrigo Mora; Mohya 17 → görsel yok). Per akşam diff: Uzun kondisyonu, Karl/Maza Avrupa maçları, Tsakiris playoff. **Yayın sonrası (sahip OK 25 Kas):** Wingers + Central Midfielders listelerinden bu yazıya link (--minor). (Kopa'da "Maza kartı yanlış" iddiası yanlış alarmdı: 83/74 Manzambi'nin satırı ve doğru; değişiklik yapılmadı.) |
+| Sal 1 Ara | #161 Hollanda — yeniden doğrulanarak yayınlanır (sahip OK 25 Kas, varsayılan plan) | → **Sal 8 Ara**'ya kaydı. 5 Ara: 10 oyuncu yeniden doğrulandı (kimse taşınmadı, başlık doğru, FC 27 aynı), 24 düzeltme pending yazıya yazıldı (backups/). Kuyrukta 8 Ara. **Eksik: kapak (sahip)** + freshness snapshot (Pzt 7 Ara). Martes rakamı FotMob'dan alınmadı (yasak kaynak); Steur/Martes Highlightly'de boş → elle. Aday ekler Bouwman (Ajax) / Kraaijeveld önerildi, başlık "Six of the Ten" bozulmasın diye eklenmedi. |
+
+
+**Aralık takvimi (sahip onayı 5 Ara: haftada 3–4 yayın, kapakları sahip yapar)**
+
+| Tarih | İş | Tür |
+|---|---|---|
+| Pzt 7 Ara | #145 Strikers FC 27 eki (aynı URL, --significant, sahip OK canlı yazı için) | güncelleme |
+| Sal 8 Ara | #161 Hollanda | yeni yayın |
+| Çar 9 Ara | Card vs Pitch #4: hafta sonu taramasından radar (Williams-Barnett ya da tarama adayı) | yeni |
+| Cum 11 Ara | Morocco's Best Young Players Right Now (#179, pending, kuyrukta). Kanca değişti: CAF'ı Diomandé kazandı, U-17 Brezilya'ya elendi → "oylamayı kaybetti, kadroda kazandı" açısı. Kapak: Gessime Yassine (sahip yapacak). Brief: data/updates/179-brief.json. Perşembe snapshot + Cuma sabah diff | yazıldı |
+| Pzt 14 Ara | #175 Golden Boy gala güncellemesi | güncelleme |
+| Sal 15 Ara | #154 Central Midfielders tazelemesi | güncelleme |
+| Çar 16 Ara | The Best Young Players in the Bundesliga Right Now (#180, pending, kuyrukta). Rakamlar 5 Ara (11 hafta): **Sal 15 Ara Highlightly ile tazele** (13. hafta 11–13 Ara sonrası; lead'deki "after eleven rounds" + tablo + iki tur kaldı ifadesi). Kapak: Nusa (sahip). Brief: data/updates/180-brief.json. Yayın sonrası, sahip OK ile: #42 (bundesliga-top-10-young-talents) → 301 yeni slug, next.config.ts:112 eski Türkçe slug da doğrudan yeniye | yazıldı |
+| Per 17 Ara | #157 Sullivan güncellemesi | güncelleme |
+| Cum 18 Ara | Ocak penceresi: akıllı transfer yapan kulüplerin genç hedefleri (Lane B) | yeni |
+| Sal 22 Ara | #134 Premier League listesi tazelemesi | güncelleme |
+| Çar 23 Ara | FIFA 22 wonderkids five years on (#181, pending, kuyrukta, slug fifa-22-wonderkids-five-years-on). Kohort Goal 21 Eki 2021, kural önceden (data/updates/fifa22/). 16/20 düzenli, 2/20 potansiyele ulaştı. Kart yok (veri yazısı). Kapak: sahip. Yayından önce: Vandevoordt dakikası (1.500'ü geçerse 17/20 + metin), Rovella/Musiala milli maç sayıları. Ölçü: 28 günde <300 gösterim → seri durur | yazıldı |
+| Cmt 26 Ara | ~~Rated, Not Yet Capped~~ iptal (sahip, 5 Ara): araştırma tezi tersine çevirdi (78+ U21'lerin 36/40'ı zaten A milli); yazılmayacak. Slot boş | — |
+| Sal 29 Ara | Born in January, or September in England (#182, pending, kuyrukta, slug born-in-january-birth-month-football). 0 istek: football-data WC + 9 lig kadrosu (26 Kas) + FIFA U-17/U-20 2025 analizleri. Bulgular: oran U-17 2,6 → WC 1,4; 9 lig 5.057 oyuncu Ocak 558 / Aralık 296; İngiliz oyuncular Eylül 52 / Ağustos 23 (okul yılı). Kart/isim yok. Kapak: sahip (öneri: 12 aylık histogram). Analiz + brief: data/updates/born-in-january/. Yayından önce: FIFA 2026 U-17 analizi çıktıysa (geçen yıl 11 Ara) rakamlar eklenir | yazıldı |
+| Çar 30 Ara | Every 2026 Young Player Award, and the FC 27 Card Behind Each Winner (#184, pending, kuyrukta, lists). 17 ödül (5 Ara), 4 oyuncu 8 ödül (Cubarsí, Yamal, Diomande, O'Reilly); kart = coğrafya farkı callout'u. Brief + notlar: data/updates/awards-2026/. **Yayından önce doldur:** K League (7 Ara), U-17 Altın Top (13 Ara), Brasileirão revelação, IFFHS (Ara ortası–sonu), Globe Soccer (28 Ara) → "Still to Come" bölümü tabloya dönüşür, sayılar (17, 8/17, 9 farklı) + SSS güncellenir. Kapak: sahip | yazıldı |
 
 ## 🔤 Site fontları uygulanmıyor — sahip kararı (bulundu 17 Kas)
 
@@ -73,14 +130,32 @@ Yazı yayınlanacağı hafta yazılır; stokta bitmiş yazı değil, onaylı oyu
       Yan fayda: Vercel build'leri kullanılmayan fontları çekerken düşüyordu. Dictumus tasarımından önce karar verilmeli
       (`docs/dictumus/DESIGN-SLOTS.md` §0.7).
 
-## 🚚 Bekleyen deploy (sıradaki oturumda zamanla — cuma 20 Kas'tan önce)
+## 🚚 Bekleyen deploy — ilk üç madde 18 Kas'ta canlıya çıktı (43ead0a ile push; main = origin/main)
 
-- [ ] Push edilmemiş commit: `794654b` seo-check'i yavaşlatma (Vercel DDoS kısıtlaması, 16 Kas gecesi).
-- [ ] Commit'lenmemiş: blok düzenleyicide **"+ below"** düğmesi (`app/admin/components/sections-editor.tsx`) —
+- [x] **25 Kas, canlı metin (sahip OK):** Arjantin listesinin ilk cümlesi/snippet'i yeniden yazıldı (başlık aynı; 28 gün sonra
+      ~23 Ara'da GSC ile karşılaştır); İspanya listesine La Liga listesine link veren cümle (La Liga → İspanya linki zaten vardı). İkisi de --minor.
+      Cavan Sullivan yayın tarihi (sayfada 20 Eyl, gerçekte 25 Eyl): sahip kararı "kalsın" (25 Kas) — kapandı.
+
+- [x] **Brezilya konsolidasyonu — CANLI 25 Kas (a7e170d; 308'ler doğrulandı, #46 rejected, sitemap/hub'lardan çıktı).** Temmuz'daki Brezilya listesi (#135)
+      yayından beri dizinde değil; Nisan'daki "Is Brazil's Future Secure? 2026 World Cup" (#46) aynı aramaya oynuyor.
+      `next.config.ts`: #46 → #135 yönlendirmesi, "deep-cuts" (çoğul, 404 veriyordu) → #135, eski Türkçe adres doğrudan #135'e.
+      Sıra: push → canlıda 308'leri kontrol → #46 admin'de **Reject** (sitemap ve hub'lardan çıkar; tersi sıra 404 penceresi açar).
+      Sonra: #135 güncel rakamlarla yenilenmeli (Temmuz'dan beri tarihsiz), `--significant`.
+
+- [x] **Güncelleme tarihi sinyali — CANLI 24 Kas (abd7eb4).** SQL sahip tarafından çalıştırıldı, 17 yazıya tarih yazıldı
+      (`scripts/backfill-modified-dates.mjs`), canlı seo-check geçti; #136, #28 ve #176'da meta, JSON-LD, sitemap ve görünen
+      "Updated" aynı. Bundan sonra canlı yazı güncellemesi `--significant` / `--minor` ister (admin'de "Significant update" kutusu).
+      Açık: #157'nin created_at'i 20 Eyl, yazı ~25 Eyl'de yayına girmiş (sahip kararı).
+
+- [x] Push edilmemiş commit: `794654b` seo-check'i yavaşlatma (Vercel DDoS kısıtlaması, 16 Kas gecesi).
+- [x] (52ef727, canlı 18 Kas) blok düzenleyicide **"+ below"** düğmesi (`app/admin/components/sections-editor.tsx`) —
       görseli doğrudan istenen bloğun altına ekler. La Liga (#177, 49 blok) ve #136 (52 blok) görsellerinden önce yayında olmalı.
       Deploy sonrası sahip admin'de dener (kaydetmeden).
-- [ ] Commit'lenmemiş: `docs/dictumus/` (tasarım alanları belgesi, yama yedeği, 2 referans ekran görüntüsü) ve
+- [x] (commit'li, 18 Kas) `docs/dictumus/` (tasarım alanları belgesi, yama yedeği, 2 referans ekran görüntüsü) ve
       `.claude/launch.json`'a eklenen "Next.js production (3001)" ayarı. Dictumus kodu stokta, bu deploy'a girmez.
+- [ ] Commit'lenmemiş (18 Kas): video şablonu düzeltmeleri — `video/src/captions.mjs` (altyazı duraksama seçimi, "all"),
+      `theme.ts` (büyük rakamların sağdan kesilmesi), `Rundown.tsx`/`Profile.tsx` (kapanış kartında coverX) + Varela video verisi.
+      Siteyi etkilemez (video/ Vercel'e yüklenmiyor); bir sonraki toplu commit'e.
 - [ ] İsteğe bağlı: yazı tiplerini `next/font/google` yerine projeye gömmek (16 Kas'taki Vercel build hatası Google Fonts'tan;
       17 Kas'ta yerel build de aynı hatayla bir kez düştü, ikinci denemede geçti).
 
@@ -253,7 +328,7 @@ link sayısını düşürmez; footer dizini en son, sayfa sayfa, gövde linkleri
       en yeni; her yazının en az bir kardeş linki garantili). MOST READ'in yerini alır.
 - [x] **P3 — Ana sayfa bölümleri sunucuda** *(2026-10-20: hero, carousel, In Focus, haftanın oyuncusu (ISO hafta), On Our Radar (günlük), All Articles (carousel'i tekrarlamıyor) `lib/home-data.ts`'ten; gövdede 20 link, LOADING yok; footer dizini kalktı (sahibin 1. seçeneği). Kapak sabitleme okuyucusu metni çözmüyordu — düzeldi.)* (hero, carousel, All Articles, Featured,
       On Our Radar). "Player of the Week" gerçekten haftalık döner.
-- [ ] **P4 — Transfers ve WC hub'ları sunucuda;** boş /transfers/lists ve /transfers/radar
+- [ ] **P4 — Transfers hub'ı sunucuda** (WC hub'ı 26 Kas'ta kapatıldı); boş /transfers/lists ve /transfers/radar
       ziyaretçiye "Add hub_tags in admin" gösteriyor → /transfers'a 301.
 - [ ] **P5 — Footer standarda,** sayfa sayfa; tek footer root layout'ta, `<main>` dışında.
 - [ ] **P6 — Temizlik:** ölü kod, CLAUDE.md sapmaları (tek cron var, service-role client var),

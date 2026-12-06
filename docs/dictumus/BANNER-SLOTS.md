@@ -24,6 +24,12 @@
   değil"; yaş kayıtta soruluyor). Bu belgedeki "Ages 16+ · No betting" kuralları bu yüzden uygulanmadı; alt metin de
   yalnızca bannerın yazılarını taşır. Sahiplik etiketi (`FROM THE MAKERS OF SCOUT GAMER`) duruyor.
 - **Masaüstü:** sağ sütun, SHARE'ın üstü (sahip). **Vercel:** test Hobby'de başlar; ücretli paketler açılmadan Pro.
+- **Canlıda: 18 Kas 2026** (commit 43ead0a). Ölçüm, §5'in yerine:
+  - Linkler `utm_source=scoutgamer-in-content` | `scoutgamer-article-end` | `scoutgamer-sidebar` (Dictumus yalnızca
+    utm_source'u saklıyor; sahip). `utm_content` ve `utm_term` (yazı) de duruyor.
+  - GA4: `dictumus_view` (bannerın yarısı 1 sn ekranda, sayfa başına bir kez) ve `dictumus_click`; parametreler `slot`
+    ve `article`, ikisi de GA4'te özel boyut (sahip açtı, 18 Kas).
+  - Video tek palet PNG (13,7 KB) + hızlı başlayan MP4 (316 KB); `/dictumus/*` bir yıl önbellekte (klasör adı sürüm).
 - Aşağıdaki tasarım kartı ve kurallar teslimden önceki şartnamedir; kayıt için duruyor.
 
 ## Yarın için tasarım kartı

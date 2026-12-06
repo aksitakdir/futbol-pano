@@ -11,6 +11,20 @@
  *     --theme light draws it on the light palette (…-light.mp4).
  *     With a voice-over the captions are burnt in (--no-captions leaves them out),
  *       and written as out/<slug>/captions.srt for X's caption upload.
+ *     --qa renders stills to out/<slug>/qa/ first: the first, middle and last frame of every
+ *       portrait run with its face, head, zone and panel boxes drawn, and the middle of every
+ *       scene as it will look. --stills-only stops after them (and the cover frame), so the
+ *       framing is approved in seconds before the ~10 min frame render.
+ *
+ * Likeness mode (a "likeness" block in data/<slug>.json, opt-in; src/portrait.mjs): a
+ * named player's own scene shows his own owner-made image with his face in view. The
+ * cover backdrop is not drawn at all (the cover IS a named player, so any window of it
+ * behind another name is out); scenes without the player's image stand on the brand
+ * Stage. Before bundling, every portrait run is framed and checked on every frame
+ * (face whole, never under a panel, a scrim, an edge fade or the on-screen AI label; head in its zone at a
+ * natural size; no dead gap), plus the rules no framing fixes (roster names only, adults
+ * only, the cover entry is the cover, one image per player). Any failure stops the render.
+ * Videos without "likeness" render exactly as before.
  *
  * Run `node scripts/from-article.mjs <id|slug>` first to write data/<slug>.json.
  *
@@ -28,6 +42,8 @@ import { renderFrames, renderMedia, renderStill, selectComposition } from "@remo
 import { timeline } from "../src/timeline.mjs";
 import { backdropSpec, blurredSpec } from "../src/cover-window.mjs";
 import { buildCues, toSrt } from "../src/captions.mjs";
+import { LAYOUTS, iou, headFromFace, likenessProblems, portraitPlan, rectsAt, subjectsOf } from "../src/portrait.mjs";
+import { facesIn, swiftTool } from "./swift.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(HERE, "..");
@@ -65,17 +81,9 @@ const withAudio = !!inputProps.vo || fs.existsSync(music);
 const BITRATE = 3_500_000;
 
 const oldMac = process.platform === "darwin" && Number(execFileSync("sw_vers", ["-productVersion"]).toString().split(".")[0]) < 15;
-
-/** scripts/<name>.swift, compiled once into node_modules/.cache and rebuilt when the source changes. */
-function swiftTool(name) {
-  const bin = path.join(ROOT, "node_modules", ".cache", name);
-  const source = path.join(HERE, `${name}.swift`);
-  if (!fs.existsSync(bin) || fs.statSync(bin).mtimeMs < fs.statSync(source).mtimeMs) {
-    fs.mkdirSync(path.dirname(bin), { recursive: true });
-    execFileSync("swiftc", ["-O", source, "-o", bin], { stdio: "inherit" });
-  }
-  return bin;
-}
+const likenessMode = !!inputProps.likeness;
+const qa = process.argv.includes("--qa") || process.argv.includes("--stills-only");
+const stillsOnly = process.argv.includes("--stills-only");
 
 /**
  * The faces in the cover (scripts/faces.swift, macOS Vision), for the backdrop: it
@@ -95,7 +103,7 @@ async function coverFaces(cover) {
     return null;
   }
 }
-const faces = inputProps.cover ? await coverFaces(inputProps.cover) : null;
+const faces = inputProps.cover && !likenessMode ? await coverFaces(inputProps.cover) : null;
 // Painted faces Vision misses can be marked by hand in the data: "coverFaces": [{ "x": 0.44, "w": 0.09 }].
 if (faces && inputProps.coverFaces?.length) faces.faces.push(...inputProps.coverFaces);
 
@@ -106,7 +114,7 @@ if (faces && inputProps.coverFaces?.length) faces.faces.push(...inputProps.cover
  * the data ("backdropFaces": { "<file>": [{ "x": …, "w": … }] }).
  */
 const extraDir = path.join(ROOT, "public", "backdrops", slug);
-const extras = fs.existsSync(extraDir)
+const extras = !likenessMode && fs.existsSync(extraDir)
   ? fs.readdirSync(extraDir).filter((f) => /\.(png|jpe?g|webp)$/i.test(f)).sort().map((file) => {
       let found = null;
       try { found = JSON.parse(execFileSync(swiftTool("faces"), [path.join(extraDir, file)]).toString()); } catch { /* blurred below */ }
@@ -155,12 +163,63 @@ if (captions) {
   console.log(`captions: ${inputProps.captions.length} cues, burnt in and written to out/${slug}/captions.srt`);
 }
 
+/**
+ * Likeness mode: each player's image checked against Vision, then every portrait run
+ * framed and proved on all of its frames (after voice-over stretching). Stops on any
+ * problem: the fix is a hand box in the data or a layout change, never a quiet fallback.
+ */
+if (likenessMode) {
+  const stop = (lines) => { for (const l of lines) console.error(`stop  ${l}`); process.exit(1); };
+  const problems = likenessProblems(inputProps);
+  if (problems.length) stop(problems);
+  for (const [name, e] of Object.entries(inputProps.likeness)) {
+    const file = path.join(ROOT, "public", e.src);
+    if (!fs.existsSync(file)) stop([`${name}: ${e.src} is not in video/public (scripts/from-article.mjs --likeness copies it there)`]);
+    const found = facesIn(file);
+    e.width ??= found.width;
+    e.height ??= found.height;
+    const sure = found.faces.filter((f) => f.confidence >= 0.6);
+    if (!e.face) {
+      if (found.faces.length !== 1 || sure.length !== 1) stop([`${name}: Vision found ${found.faces.length} face(s) — mark the face by hand in data/${slug}.json likeness`]);
+      const r4 = (v) => +v.toFixed(4);
+      e.face = { x: r4(sure[0].x), y: r4(sure[0].y), w: r4(sure[0].w), h: r4(sure[0].h) };
+      e.head = headFromFace(e.face);
+      console.log(`likeness  ${name}: Vision box ${JSON.stringify(e.face)}, head ${JSON.stringify(e.head)} — check the QA stills; mark it by hand if it cuts the chin or hair`);
+    } else if (found.faces.length) {
+      const best = Math.max(...found.faces.map((f) => iou(f, e.face)));
+      if (best < 0.5) console.warn(`warn  ${name}: the marked face and Vision's overlap only ${Math.round(best * 100)}% — check the box`);
+    }
+    e.head ??= headFromFace(e.face);
+  }
+  const scenes = timeline(inputProps);
+  let plan;
+  try { plan = portraitPlan(inputProps, format, scenes); } catch (e) { stop([e.message]); }
+  // A portrait only ever sits on a scene whose one subject is that player.
+  const who = subjectsOf(inputProps);
+  for (const r of plan) for (const sc of r.scenes) if (who[sc] !== r.name) stop([`${r.name} scheduled on ${sc}, whose subject is ${who[sc] ?? "nobody"}`]);
+  for (const t of scenes) if (["shapes", "misses", "quote", "contrast", "ballot", "item", "stat"].includes(t.kind) && plan.some((r) => r.scenes.includes(t.scene))) stop([`a portrait on ${t.scene} (${t.kind})`]);
+  for (const r of plan) {
+    const lay = LAYOUTS[format][r.layout];
+    const f = rectsAt(r.spec, r.img, 0).face;
+    const panels = Object.entries(lay.panels).filter(([, v]) => v).map(([k]) => k).join("/");
+    const soft = Object.entries(r.edges).filter(([, v]) => v).map(([k]) => k);
+    console.log(`portrait  ${r.name} (${r.scenes.join(" + ")}): head ${Math.round(r.spec.headShare * 100)}% of the frame at ${r.spec.s.toFixed(2)}×${soft.length ? `, soft ${soft.join("/")} edge` : ""}, face centre (${Math.round((f[0] + f[2]) / 2)}, ${Math.round((f[1] + f[3]) / 2)}), clear of ${panels}/AI label on all ${r.frames} frames`);
+  }
+  const named = new Set(plan.map((r) => r.name));
+  const bare = scenes.filter((t) => !plan.some((r) => r.scenes.includes(t.scene))).map((t) => t.scene);
+  console.log(`portrait  ${plan.reduce((n, r) => n + r.frames, 0)} of ${scenes.reduce((n, t) => n + t.frames, 0)} frames show a face (${[...named].join(", ")}); on the brand stage, no image: ${bare.join(", ")}`);
+  fs.writeFileSync(path.join(outDir, `portraits${format === "x" ? "-x" : ""}.json`), JSON.stringify({ format, verdict: "every run clear on every frame", runs: plan }, null, 2) + "\n");
+  inputProps.portraits = plan;
+}
+
 const serveUrl = await bundle({ entryPoint: path.join(ROOT, "src", "index.ts") });
 // The backdrop's window depends on the frame's shape, so read it from the composition
 // first, then select again: Remotion renders with the props the composition was
 // selected with, and a change to inputProps afterwards never reaches the frames.
 let composition = await selectComposition({ serveUrl, id, inputProps });
-if (inputProps.cover) {
+if (likenessMode) {
+  if (JSON.stringify(composition.props.portraits) !== JSON.stringify(inputProps.portraits)) throw new Error("the portrait plan did not reach the composition's props");
+} else if (inputProps.cover) {
   const frameAspect = composition.width / composition.height;
   const say = (what, f, b) => console.log(`${what} has ${f.faces.length} face(s): ${b.blur > 9 ? "blurred past recognition" : `kept to ${Math.round(b.center[0] * 100)}–${Math.round(b.center[1] * 100)}% of it at ${b.zoom[0]}× to stay clear of them`}`);
   inputProps.backdrop = faces ? backdropSpec(faces, frameAspect) : blurredSpec(frameAspect);
@@ -183,6 +242,26 @@ console.log(`${id}: ${composition.durationInFrames} frames at ${composition.fps}
 // Instagram asks for one, and X otherwise shows the first frame, before the title is in.
 const poster = inputProps.captions?.length ? await selectComposition({ serveUrl, id, inputProps: { ...inputProps, captions: [] } }) : composition;
 await renderStill({ composition: poster, serveUrl, inputProps: poster.props, frame: 60, output: path.join(outDir, `cover${suffix}.png`) });
+
+if (qa) {
+  // The framing, for the owner's eye: each portrait run's first, middle and last frame with
+  // its boxes drawn, then the middle of every scene as it will be posted.
+  const dir = path.join(outDir, "qa");
+  fs.mkdirSync(dir, { recursive: true });
+  const tag = format === "x" ? "x" : "v";
+  if (inputProps.portraits?.length) {
+    const boxed = await selectComposition({ serveUrl, id, inputProps: { ...inputProps, qa: true } });
+    // First and last fully faded-in frames: the drift's two ends, as a viewer sees them.
+    for (const r of inputProps.portraits) for (const [k, f] of [["first", r.fadeIn ?? 0], ["middle", Math.floor(r.frames / 2)], ["last", r.frames - 1 - (r.fadeOut ?? 0)]]) {
+      await renderStill({ composition: boxed, serveUrl, inputProps: boxed.props, frame: r.from + f, output: path.join(dir, `${tag}-${r.scenes[0]}-${k}-boxes.png`) });
+    }
+  }
+  for (const t of timeline(inputProps)) {
+    await renderStill({ composition, serveUrl, inputProps, frame: t.from + Math.floor(t.frames / 2), output: path.join(dir, `${tag}-${String(t.from).padStart(4, "0")}-${t.scene}.png`) });
+  }
+  console.log(`qa: stills in out/${slug}/qa/`);
+  if (stillsOnly) { console.log(`wrote out/${slug}/cover${suffix}.png and the QA stills; no reel (--stills-only)`); process.exit(0); }
+}
 
 let last = -1;
 const progress = (p) => {

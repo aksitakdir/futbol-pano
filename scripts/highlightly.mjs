@@ -50,9 +50,11 @@ const CAP = Math.min(Number(process.env.HIGHLIGHTLY_DAILY_CAP || 60), HARD_CAP);
 
 fs.mkdirSync(CACHE, { recursive: true });
 const budgetFile = path.join(CACHE, "_budget.json");
-const today = new Date().toISOString().slice(0, 10);
+const lockFile = path.join(CACHE, "_budget.lock");
 
+/** Read on every call: a run that crosses 00:00 UTC counts on the new day, not the one it started on. */
 function budget() {
+  const today = new Date().toISOString().slice(0, 10);
   try {
     const b = JSON.parse(fs.readFileSync(budgetFile, "utf8"));
     return b.date === today ? b : { date: today, count: 0 };
@@ -61,9 +63,57 @@ function budget() {
   }
 }
 
+/**
+ * The counter's read-modify-write under a lockfile, so two runs at once (a data pull and a
+ * freshness diff) cannot lose an increment or both take the last request under the cap.
+ * The file is replaced by rename, so a reader never sees half a file (which would read as 0).
+ */
+async function withBudgetLock(fn) {
+  for (let i = 0; ; i++) {
+    try {
+      fs.closeSync(fs.openSync(lockFile, "wx"));
+      break;
+    } catch (e) {
+      if (e.code !== "EEXIST") throw e;
+      let age;
+      try {
+        age = Date.now() - fs.statSync(lockFile).mtimeMs;
+      } catch {
+        continue; // released between the two calls
+      }
+      if (age > 30_000) {
+        fs.rmSync(lockFile, { force: true }); // left by a killed run (the lock is held for microseconds)
+        continue;
+      }
+      if (i >= 400) throw new Error("Highlightly budget counter locked for 20s — another run? Remove data/highlightly-cache/_budget.lock if none is running.");
+      await new Promise((r) => setTimeout(r, 50));
+    }
+  }
+  try {
+    return fn();
+  } finally {
+    fs.rmSync(lockFile, { force: true });
+  }
+}
+function writeBudget(b) {
+  const tmp = `${budgetFile}.${process.pid}.tmp`;
+  fs.writeFileSync(tmp, JSON.stringify(b));
+  fs.renameSync(tmp, budgetFile);
+}
+
 /** Requests spent today and the cap, for scripts that report what a run cost. */
 export function budgetToday() {
   return { ...budget(), cap: CAP };
+}
+
+function requestUrl(pathname, params = {}) {
+  const qs = new URLSearchParams(Object.entries(params).filter(([, v]) => v !== undefined && v !== ""));
+  return `${BASE}${pathname}${qs.size ? `?${qs}` : ""}`;
+}
+
+/** Where hl() keeps the answer to this request (it may not exist yet). */
+export function cachePath(pathname, params = {}) {
+  return path.join(CACHE, `${requestUrl(pathname, params).replace(/^https?:\/\//, "").replace(/[^a-z0-9]+/gi, "_").slice(0, 180)}.json`);
 }
 
 /**
@@ -71,23 +121,28 @@ export function budgetToday() {
  * opts.maxAgeMs: accept a cached answer only if it is younger than this (default 24h).
  * A pre-publish re-check passes less, so a match played this afternoon is not hidden
  * behind this morning's answer; 0 always asks the API.
+ * opts.staleOk: accept a cached answer of any age — for facts that cannot change
+ * (a finished match's box score, a birth date). maxAgeMs 0 still forces a new request.
  */
-export async function hl(pathname, params = {}, { maxAgeMs = TTL_MS } = {}) {
-  const qs = new URLSearchParams(Object.entries(params).filter(([, v]) => v !== undefined && v !== ""));
-  const url = `${BASE}${pathname}${qs.size ? `?${qs}` : ""}`;
-  const file = path.join(CACHE, `${url.replace(/^https?:\/\//, "").replace(/[^a-z0-9]+/gi, "_").slice(0, 180)}.json`);
+export async function hl(pathname, params = {}, { maxAgeMs = TTL_MS, staleOk = false } = {}) {
+  const url = requestUrl(pathname, params);
+  const file = cachePath(pathname, params);
 
-  if (fs.existsSync(file) && Date.now() - fs.statSync(file).mtimeMs < Math.min(maxAgeMs, TTL_MS)) {
+  if (fs.existsSync(file) && maxAgeMs > 0 && (staleOk || Date.now() - fs.statSync(file).mtimeMs < Math.min(maxAgeMs, TTL_MS))) {
     return JSON.parse(fs.readFileSync(file, "utf8"));
   }
   if (!KEY) throw new Error("HIGHLIGHTLY_API_KEY is not set in .env.local");
 
-  const b = budget();
-  if (b.count >= CAP) throw new Error(`Daily cap reached (${b.count}/${CAP}). Raise HIGHLIGHTLY_DAILY_CAP or wait until tomorrow.`);
+  // The request is counted before it is sent (check and increment in one locked step). A network
+  // failure still counts: the request may have reached the API, and over-counting is the safe side.
+  await withBudgetLock(() => {
+    const b = budget();
+    if (b.count >= CAP) throw new Error(`Daily cap reached (${b.count}/${CAP}). Raise HIGHLIGHTLY_DAILY_CAP or wait until tomorrow.`);
+    b.count++;
+    writeBudget(b);
+  });
 
   const res = await fetch(url, { headers: { "x-rapidapi-key": KEY } });
-  b.count++;
-  fs.writeFileSync(budgetFile, JSON.stringify(b));
   if (!res.ok) throw new Error(`${res.status} ${res.statusText} — ${url.replace(KEY, "***")}`);
   const data = await res.json();
   fs.writeFileSync(file, JSON.stringify(data));

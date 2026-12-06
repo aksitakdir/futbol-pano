@@ -100,7 +100,7 @@ func loopedBed(_ a: AVAsset, to total: Double) -> AVAsset {
 
 var params: [AVMutableAudioMixInputParameters] = []
 if let m = spec.music {
-  let a = loopedBed(AVURLAsset(url: url(m)), to: length.seconds)
+  let a = loopedBed(AVURLAsset(url: url(m), options: [AVURLAssetPreferPreciseDurationAndTimingKey: true]), to: length.seconds)  // precise timing: without it the looped MP3 bed skipped one frame and dropped out for 17 ms (No. 10s reel, 28 Nov 2026)
   guard let tr = a.tracks(withMediaType: .audio).first, let bed = audio.addMutableTrack(withMediaType: .audio, preferredTrackID: kCMPersistentTrackID_Invalid)
   else { fail("no audio in \(m)") }
   let len = min(a.duration, length)

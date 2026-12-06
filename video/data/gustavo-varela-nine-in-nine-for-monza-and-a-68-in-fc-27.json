@@ -1,0 +1,55 @@
+{
+  "template": "Profile",
+  "slug": "gustavo-varela-nine-in-nine-for-monza-and-a-68-in-fc-27",
+  "url": "scoutgamer.com/radar/gustavo-varela-nine-in-nine-for-monza-and-a-68-in-fc-27",
+  "cover": "https://bfjpatsihrzlknrpghvm.supabase.co/storage/v1/object/public/content-images/1794851110760-hy2eqw4egg5.webp",
+  "kicker": "Varela: 68 on the Card",
+  "subtitle": "Nine Serie A goals for Monza, a goal every 94 minutes.",
+  "asOf": "16 November 2026",
+  "quote": "He finishes moves; he does not start them.",
+  "turn": "SCOUT GAMER'S READ",
+  "source": "Gustavo Varela: Nine in Nine for Monza, and a 68 in FC 27 — scoutgamer.com, figures as stated in the article",
+  "stats": [
+    {
+      "value": "254",
+      "label": "Minutes per league goal",
+      "note": "Gil Vicente, Liga Portugal 2025-26"
+    },
+    {
+      "value": "94",
+      "label": "Minutes per league goal",
+      "note": "Monza, Serie A 2026-27"
+    },
+    {
+      "value": "15",
+      "label": "League starts, 2025-26",
+      "note": "From 32 appearances"
+    },
+    {
+      "value": "10",
+      "label": "League starts, 2026-27",
+      "note": "From 10 appearances"
+    }
+  ],
+  "dropped": [],
+  "contrast": {
+    "left": "The card",
+    "right": "The pitch",
+    "sub": [
+      "EA FC 27",
+      "Serie A to 16 November"
+    ],
+    "rows": [
+      [
+        "Shooting: 69",
+        "Shooting: a goal every 94 minutes"
+      ],
+      [
+        "Passing: 51",
+        "Passing: one assist in ten games"
+      ]
+    ]
+  },
+  "handSet": "kicker, subtitle, turn and contrast set by hand on 18 Nov 2026 (Card vs Pitch #2, approved by the owner in chat); after QA the same day: subtitle drops the game count (it sat over the caption \"in his first nine games\"), contrast sub without the comma (it wrapped at 9:16), coverX 0.64 (face clear of the edge and the RADAR tag), no-break spaces in the quote; a from-article rebuild overwrites them",
+  "coverX": 0.64
+}

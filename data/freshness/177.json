@@ -2,9 +2,9 @@
   "article_id": 177,
   "slug": "the-best-young-players-in-la-liga-right-now",
   "title": "The Best Young Players in La Liga Right Now",
-  "date": "2026-11-16",
-  "taken_at": "2026-11-15T22:49:55.729Z",
-  "verified_as_of": "2026-11-16",
+  "date": "2026-11-23",
+  "taken_at": "2026-11-23T17:44:47.800Z",
+  "verified_as_of": "2026-11-23",
   "seasons": [
     "26/27",
     "2026"
@@ -19,7 +19,7 @@
       "profile_club": "FC Barcelona",
       "club": "FC Barcelona",
       "rows": [
-        { "season": "26/27", "club": "FC Barcelona", "league": "LaLiga", "type": "national league", "apps": 12, "starts": 12, "minutes": 995, "goals": 10, "assists": 8 },
+        { "season": "26/27", "club": "FC Barcelona", "league": "LaLiga", "type": "national league", "apps": 13, "starts": 13, "minutes": 1060, "goals": 10, "assists": 9 },
         { "season": "26/27", "club": "FC Barcelona", "league": "UEFA Champions League", "type": "international competition", "apps": 4, "starts": 4, "minutes": 360, "goals": 3, "assists": 4 }
       ]
     },
@@ -55,7 +55,7 @@
       "profile_club": "Real Madrid",
       "club": "Real Madrid",
       "rows": [
-        { "season": "26/27", "club": "Real Madrid", "league": "LaLiga", "type": "national league", "apps": 11, "starts": 9, "minutes": 661, "goals": 2, "assists": 4 },
+        { "season": "26/27", "club": "Real Madrid", "league": "LaLiga", "type": "national league", "apps": 13, "starts": 11, "minutes": 835, "goals": 3, "assists": 5 },
         { "season": "26/27", "club": "Real Madrid", "league": "UEFA Champions League", "type": "international competition", "apps": 2, "starts": 1, "minutes": 109, "goals": 1, "assists": 2 }
       ]
     },
@@ -68,7 +68,7 @@
       "profile_club": "Real Madrid",
       "club": "Real Madrid",
       "rows": [
-        { "season": "26/27", "club": "Real Madrid", "league": "LaLiga", "type": "national league", "apps": 11, "starts": 6, "minutes": 632, "goals": 3, "assists": 2 },
+        { "season": "26/27", "club": "Real Madrid", "league": "LaLiga", "type": "national league", "apps": 13, "starts": 8, "minutes": 787, "goals": 3, "assists": 2 },
         { "season": "26/27", "club": "Real Madrid", "league": "UEFA Champions League", "type": "international competition", "apps": 4, "starts": 2, "minutes": 176, "goals": 1, "assists": 2 }
       ]
     },
@@ -94,7 +94,7 @@
       "profile_club": "Racing Santander",
       "club": "Racing Santander",
       "rows": [
-        { "season": "26/27", "club": "Racing Santander", "league": "LaLiga", "type": "national league", "apps": 11, "starts": 8, "minutes": 714, "goals": 8, "assists": 0 },
+        { "season": "26/27", "club": "Racing Santander", "league": "LaLiga", "type": "national league", "apps": 13, "starts": 10, "minutes": 890, "goals": 11, "assists": 1 },
         { "season": "26/27", "club": "Racing Santander", "league": "Copa del Rey", "type": "national cup", "apps": 0, "starts": 0, "minutes": 0, "goals": 0, "assists": 0 }
       ]
     },
@@ -107,7 +107,7 @@
       "profile_club": "Racing Santander",
       "club": "Racing Santander",
       "rows": [
-        { "season": "26/27", "club": "Racing Santander", "league": "LaLiga", "type": "national league", "apps": 10, "starts": 9, "minutes": 807, "goals": 0, "assists": 1 },
+        { "season": "26/27", "club": "Racing Santander", "league": "LaLiga", "type": "national league", "apps": 12, "starts": 11, "minutes": 987, "goals": 0, "assists": 1 },
         { "season": "26/27", "club": "Racing Santander", "league": "Copa del Rey", "type": "national cup", "apps": 1, "starts": 0, "minutes": 29, "goals": 0, "assists": 1 }
       ]
     },
@@ -120,7 +120,7 @@
       "profile_club": "Athletic Bilbao",
       "club": "Athletic Bilbao",
       "rows": [
-        { "season": "26/27", "club": "Athletic Bilbao", "league": "LaLiga", "type": "national league", "apps": 8, "starts": 5, "minutes": 516, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "Athletic Bilbao", "league": "LaLiga", "type": "national league", "apps": 10, "starts": 7, "minutes": 663, "goals": 0, "assists": 0 },
         { "season": "26/27", "club": "Athletic Bilbao", "league": "Copa del Rey", "type": "national cup", "apps": 0, "starts": 0, "minutes": 0, "goals": 0, "assists": 0 }
       ]
     },
@@ -133,7 +133,7 @@
       "profile_club": "Villarreal CF",
       "club": "Villarreal CF",
       "rows": [
-        { "season": "26/27", "club": "Villarreal CF", "league": "LaLiga", "type": "national league", "apps": 8, "starts": 4, "minutes": 368, "goals": 0, "assists": 1 },
+        { "season": "26/27", "club": "Villarreal CF", "league": "LaLiga", "type": "national league", "apps": 9, "starts": 4, "minutes": 368, "goals": 0, "assists": 1 },
         { "season": "26/27", "club": "Villarreal CF", "league": "Copa del Rey", "type": "national cup", "apps": 1, "starts": 1, "minutes": 70, "goals": 0, "assists": 0 },
         { "season": "26/27", "club": "Villarreal CF", "league": "UEFA Champions League", "type": "international competition", "apps": 1, "starts": 1, "minutes": 90, "goals": 0, "assists": 0 }
       ]

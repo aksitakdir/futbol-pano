@@ -55,3 +55,5 @@ video/node_modules/
 video/out/
 # Midjourney variations used as video backdrops (large, the owner's own art; kept locally)
 video/public/backdrops/
+# Owner-made illustrations of named players, for likeness-mode videos (video/data/<slug>.json "likeness")
+video/public/players/

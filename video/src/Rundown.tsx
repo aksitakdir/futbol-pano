@@ -6,6 +6,8 @@ import { Backdrop, backdropLayers, type BackdropSpec } from "./Backdrop";
 import { Captions, type Cue } from "./Captions";
 import { keepTogether, rankCaption, section, shortLabel, whenParts } from "./labels";
 import { timeline, totalFrames } from "./timeline.mjs";
+import { Roster, type RosterMiss, type RosterShape, type RosterVerdict } from "./Roster";
+import type { Likeness, PortraitRun } from "./Portrait";
 
 /**
  * "Ranked rundown": a ranking table from an article, counted down to number one, then
@@ -29,8 +31,11 @@ export type RundownProps = {
   quote: string | null;
   ballot: { points: number; name: string; note: string }[];
   when: string;
-  /** "rating" ranks by the card; "jump" by the rise from `fromEdition` to `edition`. */
-  mode?: "rating" | "jump";
+  /**
+   * "rating" ranks by the card; "jump" by the rise from `fromEdition` to `edition`;
+   * "roster" walks a list that is not a ranking in the article's order (src/Roster.tsx).
+   */
+  mode?: "rating" | "jump" | "roster";
   fromEdition?: string | null;
   countLabel?: string;
   /** The eyebrow over the pull quote. */
@@ -49,6 +54,17 @@ export type RundownProps = {
   theme?: ThemeName;
   /** Burnt-in captions from the voice-over (render.mjs; src/captions.mjs). */
   captions?: Cue[];
+  /** Roster mode: the shapes the lead names, where the card misses, the FAQ's verdict (scripts/from-article.mjs --mode roster). */
+  shapes?: RosterShape[];
+  misses?: RosterMiss[];
+  verdict?: RosterVerdict | null;
+  /** Opt-in: owner-made images of named adult players, shown in their own scenes (src/portrait.mjs). */
+  likeness?: Record<string, Likeness>;
+  likenessNote?: string;
+  /** The portrait runs render.mjs framed and proved for this format. */
+  portraits?: PortraitRun[];
+  /** Draw the face, head, zone and panel boxes over the portraits (render.mjs --qa). */
+  qa?: boolean;
 };
 
 export const rundownDuration = (p: RundownProps) => totalFrames(p);
@@ -190,7 +206,7 @@ const Ballot: React.FC<{ ballot: RundownProps["ballot"] }> = ({ ballot }) => (
  * The end card: the cover comes back sharp, and over it the brand and the address
  * in large type, so the last thing on screen is where to read the piece.
  */
-export const Close: React.FC<{ when?: string; url: string; cover?: string | null; kicker?: string; blur?: number }> = ({ when, url, cover, kicker, blur }) => {
+export const Close: React.FC<{ when?: string; url: string; cover?: string | null; kicker?: string; blur?: number; x?: number }> = ({ when, url, cover, kicker, blur, x }) => {
   const frame = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
   const { date, venue } = whenParts(when);
@@ -207,7 +223,7 @@ export const Close: React.FC<{ when?: string; url: string; cover?: string | null
     <AbsoluteFill>
       {cover ? (
         <AbsoluteFill style={{ opacity: show, overflow: "hidden" }}>
-          <Img src={cover} style={{ width: "100%", height: "100%", objectFit: "cover", transform: `scale(${zoom})`, filter: `${blur ? `blur(${blur}px) ` : ""}${look.close}` }} />
+          <Img src={cover} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: `${(x ?? 0.5) * 100}% 50%`, transform: `scale(${zoom})`, transformOrigin: `${(x ?? 0.5) * 100}% 50%`, filter: `${blur ? `blur(${blur}px) ` : ""}${look.close}` }} />
         </AbsoluteFill>
       ) : null}
       <AbsoluteFill style={{ background: `radial-gradient(ellipse 85% 48% at 50% 54%, ${dim(look.closeWash[0])} 0%, ${dim(look.closeWash[1])} 70%, ${dim(look.closeWash[2])} 100%)` }} />
@@ -249,6 +265,7 @@ export const Close: React.FC<{ when?: string; url: string; cover?: string | null
 // ── the composition ─────────────────────────────────────────────────────────────
 
 export const Rundown: React.FC<RundownProps> = (props) => {
+  if (props.mode === "roster") return <Roster {...props} />;
   const scenes = timeline(props);
   const at = (scene: string) => scenes.find((t) => t.scene === scene)!;
   const seq = (scene: string) => ({ from: at(scene).from, durationInFrames: at(scene).frames });
