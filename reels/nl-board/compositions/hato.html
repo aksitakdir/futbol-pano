@@ -1,0 +1,176 @@
+<template>
+  <style>
+    @font-face { font-family: "Space Grotesk"; src: url("assets/fonts/space-grotesk.ttf"); font-weight: 300 700; }
+    .fl-row { display: flex; }
+.fl-cell { position: relative; flex: 0 0 auto; perspective: 700px; border-radius: 6px; background: #0b0c0f;
+  box-shadow: 0 10px 18px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.05); }
+.fl-face { position: absolute; left: 0; width: 100%; height: 50%; overflow: hidden;
+  background: linear-gradient(180deg, #2a2c32 0%, #1c1d22 100%); }
+.fl-top, .fl-la { top: 0; border-radius: 6px 6px 0 0; }
+.fl-bot, .fl-lb { top: 50%; border-radius: 0 0 6px 6px; background: linear-gradient(180deg, #1a1b20 0%, #25262c 100%); }
+.fl-la { transform-origin: 50% 100%; z-index: 3; backface-visibility: hidden; }
+.fl-lb { transform-origin: 50% 0%; z-index: 3; backface-visibility: hidden; }
+.fl-glyph { position: absolute; left: 0; width: 100%; display: block; text-align: center; font-family: "Oswald", sans-serif;
+  font-weight: 600; color: #f4efe2; white-space: pre; }
+.fl-seam { position: absolute; left: 0; top: 50%; width: 100%; height: 2px; margin-top: -1px; background: #050506; z-index: 4; }
+.fl-row.orange .fl-glyph { color: #ff8a2a; }
+.fl-row.dim .fl-glyph { color: #77716a; }
+
+    #hato { position: absolute; inset: 0; overflow: hidden; font-family: "Space Grotesk", sans-serif; }
+    #hato .pl-img { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; transform-origin: 50% 18%; }
+    #hato .pl-top { position: absolute; left: 0; top: 0; width: 1080px; height: 760px;
+      background: linear-gradient(180deg, rgba(8,11,15,0.78) 0%, rgba(8,11,15,0.45) 55%, rgba(8,11,15,0) 100%); }
+    #hato .pl-bot { position: absolute; left: 0; top: 860px; width: 1080px; height: 1060px;
+      background: linear-gradient(180deg, rgba(8,11,15,0) 0%, rgba(8,11,15,0.72) 30%, rgba(8,11,15,0.9) 100%); }
+    #hato .pl-rows { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #hato .pl-rows .fl-row { position: absolute; }
+    
+  </style>
+  <div id="hato" data-composition-id="hato" data-width="1080" data-height="1920">
+    <div id="hato-stage" class="clip" data-start="0" data-duration="1.875" style="position:absolute;inset:0">
+      <img id="hato-bg" class="pl-img" src="assets/img/hato-v.jpg" alt="" />
+      <div class="pl-top"></div>
+      <div id="hato-back" class="pl-rows"></div>
+      <img id="hato-cut" class="pl-img" src="assets/img/hato-cut.png" alt="" />
+      <div class="pl-bot"></div>
+      <div id="hato-front" class="pl-rows"></div>
+
+    </div>
+  </div>
+  <script>
+    /* Split-flap engine shared by every scene (inlined into compositions/*.html by build.mjs).
+   Pure function of composition time: paint(t) rebuilds every cell from t alone.
+   Physics after the registry's split-flap-board block: a flap falls with constant angular
+   acceleration, theta = 180 * p^2, top leaf until 90 degrees, bottom leaf after. */
+var FLAP = (function () {
+  var GLYPHS = "ABCDEFGHIJKLMNOPRSTUVWXYZ0123456789";
+  function hash(a, b, c) {
+    var h = (a * 374761393 + b * 668265263 + c * 2246822519) >>> 0;
+    h = Math.imul(h ^ (h >>> 13), 1274126177) >>> 0;
+    return (h ^ (h >>> 16)) >>> 0;
+  }
+  function face(cls, h, top, size) {
+    var f = document.createElement("div");
+    f.className = "fl-face " + cls;
+    var g = document.createElement("span");
+    g.className = "fl-glyph";
+    g.style.height = h + "px";
+    g.style.lineHeight = h + "px";
+    g.style.fontSize = size + "px";
+    g.style.top = top + "px";
+    f.appendChild(g);
+    return f;
+  }
+  // opts: { cells, w, h, gap, size, id, cls }
+  function row(host, opts) {
+    var el = document.createElement("div");
+    el.className = "fl-row " + (opts.cls || "");
+    if (opts.id) el.id = opts.id;
+    el.style.gap = (opts.gap == null ? 4 : opts.gap) + "px";
+    var cells = [];
+    for (var i = 0; i < opts.cells; i++) {
+      var c = document.createElement("div");
+      c.className = "fl-cell";
+      c.style.width = opts.w + "px";
+      c.style.height = opts.h + "px";
+      c.setAttribute("data-layout-allow-overlap", "");
+      c.setAttribute("data-layout-allow-occlusion", "");
+      c.setAttribute("data-layout-allow-overflow", "");
+      var top = face("fl-top", opts.h, 0, opts.size);
+      var bot = face("fl-bot", opts.h, -Math.round(opts.h / 2), opts.size);
+      var la = face("fl-la", opts.h, 0, opts.size);
+      var lb = face("fl-lb", opts.h, -Math.round(opts.h / 2), opts.size);
+      var seam = document.createElement("div");
+      seam.className = "fl-seam";
+      c.appendChild(top); c.appendChild(bot); c.appendChild(la); c.appendChild(lb); c.appendChild(seam);
+      el.appendChild(c);
+      cells.push({ top: top.firstChild, bot: bot.firstChild, la: la, lb: lb, ga: la.firstChild, gb: lb.firstChild });
+    }
+    host.appendChild(el);
+    return { el: el, cells: cells, n: opts.cells, steps: [] };
+  }
+  function pad(s, n, align) {
+    s = String(s).toUpperCase();
+    if (s.length >= n) return s.slice(0, n);
+    if (align === "right") return " ".repeat(n - s.length) + s;
+    if (align === "center") { var l = Math.floor((n - s.length) / 2); return " ".repeat(l) + s + " ".repeat(n - s.length - l); }
+    return s + " ".repeat(n - s.length);
+  }
+  // r.steps: [{ at, text, flips, dur, stagger }] in time order; text before the first step = r.initial
+  function set(r, initial, steps, align) {
+    r.initial = pad(initial || "", r.n, align);
+    r.steps = steps.map(function (s, k) {
+      return { at: s.at, text: pad(s.text, r.n, align), flips: s.flips || 7, dur: s.dur || 0.055, stagger: s.stagger == null ? 0.03 : s.stagger, seed: k + 1 };
+    });
+  }
+  function clear(leaf, g) { leaf.style.opacity = "0"; leaf.style.transform = ""; leaf.style.filter = ""; g.textContent = ""; }
+  function show(leaf, g, ch, ang, shade) { g.textContent = ch; leaf.style.opacity = "1"; leaf.style.transform = "rotateX(" + ang.toFixed(2) + "deg)"; leaf.style.filter = "brightness(" + shade + ")"; }
+  function chAt(prev, next, step, i, k, n) {
+    // k-th character of cell i during a step: 0 = prev, n = next, between = drum noise
+    if (k <= 0) return prev;
+    if (k >= n) return next;
+    return GLYPHS.charAt(hash(i + 1, k, step.seed * 97 + Math.round(step.at * 10)) % GLYPHS.length);
+  }
+  function paintRow(r, t) {
+    var cur = r.initial, active = null, prevText = r.initial;
+    for (var s = 0; s < r.steps.length; s++) {
+      if (t >= r.steps[s].at) { prevText = s ? r.steps[s - 1].text : r.initial; active = r.steps[s]; cur = active.text; }
+    }
+    for (var i = 0; i < r.cells.length; i++) {
+      var c = r.cells[i];
+      var out, inc, flipping = false, p = 0;
+      if (!active) { out = r.initial.charAt(i); }
+      else {
+        var prev = prevText.charAt(i), next = active.text.charAt(i);
+        var n = prev === next ? 0 : active.flips + (i % 3);
+        var raw = (t - active.at - i * active.stagger) / active.dur;
+        if (n === 0 || raw <= 0) { out = n === 0 ? next : prev; }
+        else {
+          var k = Math.floor(raw); p = raw - k;
+          if (k >= n) { out = next; }
+          else { out = chAt(prev, next, active, i, k, n); inc = chAt(prev, next, active, i, k + 1, n); flipping = p > 0; }
+        }
+      }
+      var o = out === " " ? "" : out;
+      if (!flipping) {
+        if (c.top.textContent !== o) c.top.textContent = o;
+        if (c.bot.textContent !== o) c.bot.textContent = o;
+        clear(c.la, c.ga); clear(c.lb, c.gb);
+        continue;
+      }
+      var nx = inc === " " ? "" : inc;
+      c.top.textContent = nx; c.bot.textContent = o;
+      var th = 180 * p * p, sh = (1 - 0.55 * Math.sin(th * Math.PI / 180)).toFixed(3);
+      if (th < 90) { show(c.la, c.ga, o, -th, sh); clear(c.lb, c.gb); }
+      else { clear(c.la, c.ga); show(c.lb, c.gb, nx, 180 - th, sh); }
+    }
+  }
+  // drive a list of rows from a timeline; GSAP skips callbacks on seek, so a setter does the painting
+  function drive(tl, rows, duration, extra) {
+    var tt = 0, d = {};
+    Object.defineProperty(d, "t", { configurable: true, get: function () { return tt; },
+      set: function (v) { tt = v; for (var i = 0; i < rows.length; i++) paintRow(rows[i], v); if (extra) extra(v); } });
+    tl.to(d, { t: duration, duration: duration, ease: "none" }, 0);
+    d.t = 0;
+  }
+  return { row: row, set: set, drive: drive, pad: pad };
+})();
+
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      
+      var a = FLAP.row(document.getElementById("hato-front"), {"cells":8,"w":60,"h":92,"gap":6,"size":76,"id":"hato-a","cls":""});
+      a.el.style.left = "243px"; a.el.style.top = "900px";
+      FLAP.set(a, "", [{"at":0.2,"text":"LEFT FOR","flips":5}], "left");
+      var b = FLAP.row(document.getElementById("hato-front"), {"cells":8,"w":60,"h":92,"gap":6,"size":76,"id":"hato-b","cls":""});
+      b.el.style.left = "243px"; b.el.style.top = "1002px";
+      FLAP.set(b, "", [{"at":1.075,"text":"CHELSEA","flips":6}], "left");
+      FLAP.drive(tl, [a, b], 1.875, function (t) { b.el.classList.toggle("dimwarm", true); });
+      // two-plane parallax: the cut-out player moves further than the picture behind him
+      tl.fromTo("#hato-bg", {"scale":1,"y":0}, {"scale":1.05,"y":0,"duration":1.875,"ease":"none"}, 0);
+      tl.fromTo("#hato-cut", {"scale":1,"y":0}, {"scale":1.09,"y":0,"duration":1.875,"ease":"none"}, 0);
+      
+      window.__timelines["hato"] = tl;
+    })();
+  </script>
+</template>

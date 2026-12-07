@@ -1,0 +1,195 @@
+<template>
+  <style>
+    @font-face { font-family: "Space Grotesk"; src: url("assets/fonts/space-grotesk.ttf"); font-weight: 300 700; }
+    .fl-row { display: flex; }
+.fl-cell { position: relative; flex: 0 0 auto; perspective: 700px; border-radius: 6px; background: #0b0c0f;
+  box-shadow: 0 10px 18px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.05); }
+.fl-face { position: absolute; left: 0; width: 100%; height: 50%; overflow: hidden;
+  background: linear-gradient(180deg, #2a2c32 0%, #1c1d22 100%); }
+.fl-top, .fl-la { top: 0; border-radius: 6px 6px 0 0; }
+.fl-bot, .fl-lb { top: 50%; border-radius: 0 0 6px 6px; background: linear-gradient(180deg, #1a1b20 0%, #25262c 100%); }
+.fl-la { transform-origin: 50% 100%; z-index: 3; backface-visibility: hidden; }
+.fl-lb { transform-origin: 50% 0%; z-index: 3; backface-visibility: hidden; }
+.fl-glyph { position: absolute; left: 0; width: 100%; display: block; text-align: center; font-family: "Oswald", sans-serif;
+  font-weight: 600; color: #f4efe2; white-space: pre; }
+.fl-seam { position: absolute; left: 0; top: 50%; width: 100%; height: 2px; margin-top: -1px; background: #050506; z-index: 4; }
+.fl-row.orange .fl-glyph { color: #ff8a2a; }
+.fl-row.dim .fl-glyph { color: #77716a; }
+
+    #board2 { position: absolute; inset: 0; overflow: hidden; font-family: "Space Grotesk", sans-serif; }
+    #board2 .pl-img { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; transform-origin: 50% 18%; }
+    #board2 .pl-top { position: absolute; left: 0; top: 0; width: 1080px; height: 760px;
+      background: linear-gradient(180deg, rgba(8,11,15,0.78) 0%, rgba(8,11,15,0.45) 55%, rgba(8,11,15,0) 100%); }
+    #board2 .pl-bot { position: absolute; left: 0; top: 860px; width: 1080px; height: 1060px;
+      background: linear-gradient(180deg, rgba(8,11,15,0) 0%, rgba(8,11,15,0.72) 30%, rgba(8,11,15,0.9) 100%); }
+    #board2 .pl-rows { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #board2 .pl-rows .fl-row { position: absolute; }
+    
+    #board2 .bd-cam { position: absolute; left: 0; top: 296px; width: 1080px; transform-origin: 504px 0; }
+    #board2 .bd-frame { position: absolute; left: 40px; top: -26px; width: 1000px; height: 830px; border-radius: 20px;
+      background: linear-gradient(180deg, rgba(20,22,27,0.94) 0%, rgba(13,14,18,0.94) 100%); box-shadow: 0 40px 90px rgba(0,0,0,0.6), inset 0 0 0 2px #262a31; }
+    #board2 .bd-head { position: relative; margin-left: 124px; height: 84px; margin-bottom: 20px; }
+    #board2 .bd-cols { position: relative; display: flex; margin-left: 124px; color: #8b939c; font-weight: 600; font-size: 28px; letter-spacing: 0.08em; margin-bottom: 14px; }
+    #board2 .bd-line { position: relative; display: flex; align-items: center; gap: 12px; margin-left: 124px; height: 50px; margin-bottom: 10px; }
+    #board2 .bd-lamp { width: 16px; height: 16px; border-radius: 50%; background: #2a2e35; flex: none; }
+  </style>
+  <div id="board2" data-composition-id="board2" data-width="1080" data-height="1920">
+    <div id="board2-stage" class="clip" data-start="0" data-duration="5.625" style="position:absolute;inset:0">
+      <img id="board2-bg" class="pl-img" src="assets/img/board-bg.jpg" alt="" />
+      <div id="board2-cam" class="bd-cam">
+        <div class="bd-frame"></div>
+        <div id="board2-head" class="bd-head"></div>
+        <div class="bd-cols"><span style="width:448px;padding-left:30px">PLAYER</span><span style="width:70px">AGE</span><span>DESTINATION</span></div>
+        <div id="board2-lines"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    /* Split-flap engine shared by every scene (inlined into compositions/*.html by build.mjs).
+   Pure function of composition time: paint(t) rebuilds every cell from t alone.
+   Physics after the registry's split-flap-board block: a flap falls with constant angular
+   acceleration, theta = 180 * p^2, top leaf until 90 degrees, bottom leaf after. */
+var FLAP = (function () {
+  var GLYPHS = "ABCDEFGHIJKLMNOPRSTUVWXYZ0123456789";
+  function hash(a, b, c) {
+    var h = (a * 374761393 + b * 668265263 + c * 2246822519) >>> 0;
+    h = Math.imul(h ^ (h >>> 13), 1274126177) >>> 0;
+    return (h ^ (h >>> 16)) >>> 0;
+  }
+  function face(cls, h, top, size) {
+    var f = document.createElement("div");
+    f.className = "fl-face " + cls;
+    var g = document.createElement("span");
+    g.className = "fl-glyph";
+    g.style.height = h + "px";
+    g.style.lineHeight = h + "px";
+    g.style.fontSize = size + "px";
+    g.style.top = top + "px";
+    f.appendChild(g);
+    return f;
+  }
+  // opts: { cells, w, h, gap, size, id, cls }
+  function row(host, opts) {
+    var el = document.createElement("div");
+    el.className = "fl-row " + (opts.cls || "");
+    if (opts.id) el.id = opts.id;
+    el.style.gap = (opts.gap == null ? 4 : opts.gap) + "px";
+    var cells = [];
+    for (var i = 0; i < opts.cells; i++) {
+      var c = document.createElement("div");
+      c.className = "fl-cell";
+      c.style.width = opts.w + "px";
+      c.style.height = opts.h + "px";
+      c.setAttribute("data-layout-allow-overlap", "");
+      c.setAttribute("data-layout-allow-occlusion", "");
+      c.setAttribute("data-layout-allow-overflow", "");
+      var top = face("fl-top", opts.h, 0, opts.size);
+      var bot = face("fl-bot", opts.h, -Math.round(opts.h / 2), opts.size);
+      var la = face("fl-la", opts.h, 0, opts.size);
+      var lb = face("fl-lb", opts.h, -Math.round(opts.h / 2), opts.size);
+      var seam = document.createElement("div");
+      seam.className = "fl-seam";
+      c.appendChild(top); c.appendChild(bot); c.appendChild(la); c.appendChild(lb); c.appendChild(seam);
+      el.appendChild(c);
+      cells.push({ top: top.firstChild, bot: bot.firstChild, la: la, lb: lb, ga: la.firstChild, gb: lb.firstChild });
+    }
+    host.appendChild(el);
+    return { el: el, cells: cells, n: opts.cells, steps: [] };
+  }
+  function pad(s, n, align) {
+    s = String(s).toUpperCase();
+    if (s.length >= n) return s.slice(0, n);
+    if (align === "right") return " ".repeat(n - s.length) + s;
+    if (align === "center") { var l = Math.floor((n - s.length) / 2); return " ".repeat(l) + s + " ".repeat(n - s.length - l); }
+    return s + " ".repeat(n - s.length);
+  }
+  // r.steps: [{ at, text, flips, dur, stagger }] in time order; text before the first step = r.initial
+  function set(r, initial, steps, align) {
+    r.initial = pad(initial || "", r.n, align);
+    r.steps = steps.map(function (s, k) {
+      return { at: s.at, text: pad(s.text, r.n, align), flips: s.flips || 7, dur: s.dur || 0.055, stagger: s.stagger == null ? 0.03 : s.stagger, seed: k + 1 };
+    });
+  }
+  function clear(leaf, g) { leaf.style.opacity = "0"; leaf.style.transform = ""; leaf.style.filter = ""; g.textContent = ""; }
+  function show(leaf, g, ch, ang, shade) { g.textContent = ch; leaf.style.opacity = "1"; leaf.style.transform = "rotateX(" + ang.toFixed(2) + "deg)"; leaf.style.filter = "brightness(" + shade + ")"; }
+  function chAt(prev, next, step, i, k, n) {
+    // k-th character of cell i during a step: 0 = prev, n = next, between = drum noise
+    if (k <= 0) return prev;
+    if (k >= n) return next;
+    return GLYPHS.charAt(hash(i + 1, k, step.seed * 97 + Math.round(step.at * 10)) % GLYPHS.length);
+  }
+  function paintRow(r, t) {
+    var cur = r.initial, active = null, prevText = r.initial;
+    for (var s = 0; s < r.steps.length; s++) {
+      if (t >= r.steps[s].at) { prevText = s ? r.steps[s - 1].text : r.initial; active = r.steps[s]; cur = active.text; }
+    }
+    for (var i = 0; i < r.cells.length; i++) {
+      var c = r.cells[i];
+      var out, inc, flipping = false, p = 0;
+      if (!active) { out = r.initial.charAt(i); }
+      else {
+        var prev = prevText.charAt(i), next = active.text.charAt(i);
+        var n = prev === next ? 0 : active.flips + (i % 3);
+        var raw = (t - active.at - i * active.stagger) / active.dur;
+        if (n === 0 || raw <= 0) { out = n === 0 ? next : prev; }
+        else {
+          var k = Math.floor(raw); p = raw - k;
+          if (k >= n) { out = next; }
+          else { out = chAt(prev, next, active, i, k, n); inc = chAt(prev, next, active, i, k + 1, n); flipping = p > 0; }
+        }
+      }
+      var o = out === " " ? "" : out;
+      if (!flipping) {
+        if (c.top.textContent !== o) c.top.textContent = o;
+        if (c.bot.textContent !== o) c.bot.textContent = o;
+        clear(c.la, c.ga); clear(c.lb, c.gb);
+        continue;
+      }
+      var nx = inc === " " ? "" : inc;
+      c.top.textContent = nx; c.bot.textContent = o;
+      var th = 180 * p * p, sh = (1 - 0.55 * Math.sin(th * Math.PI / 180)).toFixed(3);
+      if (th < 90) { show(c.la, c.ga, o, -th, sh); clear(c.lb, c.gb); }
+      else { clear(c.la, c.ga); show(c.lb, c.gb, nx, 180 - th, sh); }
+    }
+  }
+  // drive a list of rows from a timeline; GSAP skips callbacks on seek, so a setter does the painting
+  function drive(tl, rows, duration, extra) {
+    var tt = 0, d = {};
+    Object.defineProperty(d, "t", { configurable: true, get: function () { return tt; },
+      set: function (v) { tt = v; for (var i = 0; i < rows.length; i++) paintRow(rows[i], v); if (extra) extra(v); } });
+    tl.to(d, { t: duration, duration: duration, ease: "none" }, 0);
+    d.t = 0;
+  }
+  return { row: row, set: set, drive: drive, pad: pad };
+})();
+
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      
+      var head = FLAP.row(document.getElementById("board2-head"), {"cells":10,"w":56,"h":84,"gap":5,"size":70,"id":"board2-title"});
+      FLAP.set(head, "DEPARTURES", []);
+      var all = [head], lines = [];
+      var host = document.getElementById("board2-lines");
+      [{"i":0,"name":{"initial":"HATO","steps":[]},"age":{"initial":"20","steps":[]},"dest":{"initial":"CHELSEA","steps":[]},"at":-0.25,"stay":false},{"i":1,"name":{"initial":"STEUR","steps":[]},"age":{"initial":"18","steps":[]},"dest":{"initial":"","steps":[{"at":0.030000000000000027,"text":"NEWCASTLE","flips":6,"dur":0.05,"stagger":0.022}]},"at":0.63,"stay":false},{"i":2,"name":{"initial":"ROTS","steps":[]},"age":{"initial":"20","steps":[]},"dest":{"initial":"","steps":[{"at":1.27,"text":"HOFFENHEIM","flips":6,"dur":0.05,"stagger":0.022}]},"at":1.87,"stay":false},{"i":3,"name":{"initial":"MILAMBO","steps":[]},"age":{"initial":"21","steps":[]},"dest":{"initial":"","steps":[{"at":2.11,"text":"BRENTFORD","flips":6,"dur":0.05,"stagger":0.022}]},"at":2.71,"stay":false},{"i":4,"name":{"initial":"READ","steps":[]},"age":{"initial":"20","steps":[]},"dest":{"initial":"","steps":[{"at":3.7300000000000004,"text":"STAYING","flips":6,"dur":0.05,"stagger":0.022}]},"at":4.15,"stay":true},{"i":5,"name":{"initial":"SMIT","steps":[]},"age":{"initial":"20","steps":[]},"dest":{"initial":"","steps":[{"at":3.7300000000000004,"text":"STAYING","flips":6,"dur":0.05,"stagger":0.022}]},"at":4.15,"stay":true},{"i":6,"name":{"initial":"BLOKZIJL","steps":[]},"age":{"initial":"21","steps":[]},"dest":{"initial":"","steps":[{"at":3.7300000000000004,"text":"STAYING","flips":6,"dur":0.05,"stagger":0.022}]},"at":4.15,"stay":true},{"i":7,"name":{"initial":"NIJSTAD","steps":[]},"age":{"initial":"18","steps":[]},"dest":{"initial":"","steps":[{"at":3.7300000000000004,"text":"STAYING","flips":6,"dur":0.05,"stagger":0.022}]},"at":4.15,"stay":true},{"i":8,"name":{"initial":"MARTES","steps":[]},"age":{"initial":"18","steps":[]},"dest":{"initial":"","steps":[{"at":3.7300000000000004,"text":"STAYING","flips":6,"dur":0.05,"stagger":0.022}]},"at":4.15,"stay":true},{"i":9,"name":{"initial":"VAN DEN ELSHOUT","steps":[]},"age":{"initial":"19","steps":[]},"dest":{"initial":"","steps":[{"at":3.7300000000000004,"text":"STAYING","flips":6,"dur":0.05,"stagger":0.022}]},"at":4.15,"stay":true}].forEach(function (l) {
+        var line = document.createElement("div"); line.className = "bd-line";
+        var lamp = document.createElement("i"); lamp.className = "bd-lamp"; line.appendChild(lamp); host.appendChild(line);
+        var o = function (n, k) { return { cells: n, w: 26, h: 50, gap: 2, size: 42, id: "board2-" + k + "-" + l.i }; };
+        var name = FLAP.row(line, o(15, "n")), age = FLAP.row(line, o(2, "a")), dest = FLAP.row(line, o(10, "d"));
+        FLAP.set(name, l.name.initial, l.name.steps); FLAP.set(age, l.age.initial, l.age.steps); FLAP.set(dest, l.dest.initial, l.dest.steps);
+        all.push(name, age, dest); lines.push({ lamp: lamp, name: name, age: age, dest: dest, at: l.at, stay: l.stay });
+      });
+      FLAP.drive(tl, all, 5.625, function (t) {
+        lines.forEach(function (l) {
+          var landed = t >= l.at;
+          l.lamp.style.background = !landed ? "#2a2e35" : l.stay ? "#ff8a2a" : "#6b2b22";
+          l.dest.el.classList.toggle("orange", landed && l.stay);
+          [l.name, l.age, l.dest].forEach(function (r) { r.el.classList.toggle("dim", landed && !l.stay); });
+        });
+      });
+      tl.fromTo("#board2-bg", { scale: 1.08 }, { scale: 1.0, duration: 5.625, ease: "none" }, 0);
+      tl.fromTo("#board2-cam", { scale: 1.0, y: 0 }, { scale: 1.05, y: 10, duration: 3.75, ease: "power1.in" }, 0);
+      tl.to("#board2-cam", { scale: 0.97, y: 0, duration: 0.35, ease: "power4.out" }, 3.75);
+      window.__timelines["board2"] = tl;
+    })();
+  </script>
+</template>

@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // The Remotion workspace has its own package and toolchain (video/package.json).
     "video/**",
+    // HyperFrames reel projects (reels/<name>): their own toolchain, rendered locally.
+    "reels/**",
   ]),
 ]);
 

@@ -1,0 +1,146 @@
+{
+  "article_id": 161,
+  "slug": "the-netherlands-best-young-footballers-six-of-the-ten-are-still-at-home",
+  "title": "The Netherlands' Best Young Footballers: Six of the Ten Are Still at Home",
+  "date": "2026-12-07",
+  "taken_at": "2026-12-07T20:44:29.037Z",
+  "verified_as_of": null,
+  "seasons": [
+    "26/27",
+    "2026"
+  ],
+  "players": [
+    {
+      "name": "Jorrel Hato",
+      "from": "card",
+      "id": 55004516,
+      "hl_name": "Jorrel Hato",
+      "birth_date": "2006-03-07",
+      "profile_club": "Chelsea FC",
+      "club": "Chelsea FC",
+      "rows": [
+        { "season": "26/27", "club": "Chelsea FC", "league": "Premier League", "type": "national league", "apps": 6, "starts": 6, "minutes": 415, "goals": 0, "assists": 2 },
+        { "season": "26/27", "club": "Chelsea FC", "league": "EFL Cup", "type": "national cup", "apps": 1, "starts": 0, "minutes": 23, "goals": 0, "assists": 0 }
+      ]
+    },
+    {
+      "name": "Givairo Read",
+      "from": "card",
+      "id": 57861944,
+      "hl_name": "Givairo Read",
+      "birth_date": "2006-06-02",
+      "profile_club": "Feyenoord Rotterdam",
+      "club": "Feyenoord Rotterdam",
+      "rows": [
+        { "season": "26/27", "club": "Feyenoord Rotterdam", "league": "Eredivisie", "type": "national league", "apps": 15, "starts": 15, "minutes": 1291, "goals": 1, "assists": 6 },
+        { "season": "26/27", "club": "Feyenoord Rotterdam", "league": "UEFA Champions League", "type": "international competition", "apps": 5, "starts": 5, "minutes": 422, "goals": 0, "assists": 0 }
+      ]
+    },
+    {
+      "name": "Kees Smit",
+      "from": "card",
+      "id": 62594700,
+      "hl_name": "Kees Smit",
+      "birth_date": "2006-01-20",
+      "profile_club": "AZ Alkmaar",
+      "club": "AZ Alkmaar",
+      "rows": [
+        { "season": "26/27", "club": "AZ Alkmaar", "league": "Eredivisie", "type": "national league", "apps": 6, "starts": 4, "minutes": 373, "goals": 0, "assists": 2 },
+        { "season": "26/27", "club": "AZ Alkmaar", "league": "Johan Cruijff Schaal", "type": "national cup", "apps": 1, "starts": 0, "minutes": 28, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "AZ Alkmaar", "league": "UEFA Europa League", "type": "international competition", "apps": 2, "starts": 1, "minutes": 86, "goals": 0, "assists": 0 }
+      ]
+    },
+    {
+      "name": "Mats Rots",
+      "from": "card",
+      "id": 65825487,
+      "hl_name": "Mats Rots",
+      "birth_date": "2006-03-11",
+      "profile_club": "TSG 1899 Hoffenheim",
+      "club": "TSG 1899 Hoffenheim",
+      "rows": [
+        { "season": "26/27", "club": "TSG 1899 Hoffenheim", "league": "Bundesliga", "type": "national league", "apps": 10, "starts": 8, "minutes": 593, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "TSG 1899 Hoffenheim", "league": "DFB-Pokal", "type": "national cup", "apps": 2, "starts": 1, "minutes": 115, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "TSG 1899 Hoffenheim", "league": "UEFA Europa League", "type": "international competition", "apps": 4, "starts": 4, "minutes": 295, "goals": 0, "assists": 0 }
+      ]
+    },
+    {
+      "name": "Sean Steur",
+      "from": "card",
+      "id": 75560835,
+      "hl_name": "Sean Steur",
+      "birth_date": null,
+      "profile_club": null,
+      "club": "",
+      "rows": []
+    },
+    {
+      "name": "Thijmen Blokzijl",
+      "from": "card",
+      "id": 50596658,
+      "hl_name": "Thijmen Blokzijl",
+      "birth_date": "2005-02-25",
+      "profile_club": "FC Groningen",
+      "club": "FC Groningen",
+      "rows": [
+        { "season": "26/27", "club": "FC Groningen", "league": "Eredivisie", "type": "national league", "apps": 15, "starts": 15, "minutes": 1350, "goals": 0, "assists": 1 },
+        { "season": "26/27", "club": "FC Groningen", "league": "KNVB Beker", "type": "national cup", "apps": 1, "starts": 1, "minutes": 90, "goals": 0, "assists": 0 }
+      ]
+    },
+    {
+      "name": "Ruud Nijstad",
+      "from": "card",
+      "id": 79551220,
+      "hl_name": "Ruud Nijstad",
+      "birth_date": "2008-01-17",
+      "profile_club": "FC Twente Enschede",
+      "club": "FC Twente Enschede",
+      "rows": [
+        { "season": "26/27", "club": "FC Twente Enschede", "league": "Eredivisie", "type": "national league", "apps": 13, "starts": 13, "minutes": 1125, "goals": 1, "assists": 0 },
+        { "season": "26/27", "club": "FC Twente Enschede", "league": "KNVB Beker", "type": "national cup", "apps": 1, "starts": 1, "minutes": 89, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "FC Twente Enschede", "league": "UEFA Conference League", "type": "international competition", "apps": 4, "starts": 4, "minutes": 360, "goals": 1, "assists": 0 },
+        { "season": "26/27", "club": "FC Twente Enschede", "league": "UEFA Conference League Qualifying", "type": "international competition", "apps": 3, "starts": 3, "minutes": 270, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "FC Twente Enschede", "league": "UEFA Europa League Qualifying", "type": "international competition", "apps": 2, "starts": 2, "minutes": 180, "goals": 0, "assists": 0 }
+      ]
+    },
+    {
+      "name": "Antoni Milambo",
+      "from": "card",
+      "id": 51442391,
+      "hl_name": "Antoni-Djibu Milambo",
+      "birth_date": "2005-04-03",
+      "profile_club": "Brentford FC",
+      "club": "FC Brentford U21",
+      "rows": [
+        { "season": "26/27", "club": "Brentford FC", "league": "Premier League", "type": "national league", "apps": 0, "starts": 0, "minutes": 0, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "FC Brentford U21", "league": "Premier League 2", "type": "national league", "apps": 1, "starts": 1, "minutes": 45, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "FC Brentford U21", "league": "Premier League Cup", "type": "national cup", "apps": 1, "starts": 1, "minutes": 46, "goals": 1, "assists": 0 },
+        { "season": "26/27", "club": "Brentford FC", "league": "EFL Cup", "type": "national cup", "apps": 0, "starts": 0, "minutes": 0, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "FC Brentford U21", "league": "EFL Trophy", "type": "national cup", "apps": 1, "starts": 1, "minutes": 45, "goals": 0, "assists": 0 }
+      ]
+    },
+    {
+      "name": "Lushendry Martes",
+      "from": "card",
+      "id": 86725541,
+      "hl_name": "L. Martes",
+      "birth_date": null,
+      "profile_club": null,
+      "club": "",
+      "rows": []
+    },
+    {
+      "name": "Tobias van den Elshout",
+      "from": "card",
+      "id": 79089633,
+      "hl_name": "Tobias van den Elshout",
+      "birth_date": "2007-02-02",
+      "profile_club": "Feyenoord Rotterdam",
+      "club": "Feyenoord Rotterdam",
+      "rows": [
+        { "season": "26/27", "club": "Feyenoord Rotterdam", "league": "Eredivisie", "type": "national league", "apps": 7, "starts": 0, "minutes": 138, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "Feyenoord Rotterdam", "league": "UEFA Champions League", "type": "international competition", "apps": 5, "starts": 0, "minutes": 77, "goals": 0, "assists": 0 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+
+Premier League: listed 9, finished 9, box scores 8 (empty 0)
+  sides ok 16, suspect 0
+  birth date found: 95.6% of players in box scores, 97.5% of minutes
+
+Serie A: listed 9, finished 9, box scores 8 (empty 0)
+  sides ok 16, suspect 0
+  birth date found: 88.6% of players in box scores, 90.3% of minutes
+
+Ligue 1: listed 8, finished 8, box scores 8 (empty 0)
+  sides ok 15, suspect 1
+    LE Havre AC: 10 starters
+  birth date found: 87.5% of players in box scores, 90.6% of minutes
+
+Eredivisie: listed 8, finished 8, box scores 8 (empty 0)
+  sides ok 16, suspect 0
+  birth date found: 87.4% of players in box scores, 90.9% of minutes
+
+Brasileirão: listed 7, finished 7, box scores 7 (empty 0)
+  sides ok 13, suspect 1
+    Botafogo: 10 starters
+  birth date found: 73.3% of players in box scores, 74.0% of minutes
+
+ { date: '2026-12-06', count: 153, cap: 600 }

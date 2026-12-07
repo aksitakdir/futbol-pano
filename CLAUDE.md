@@ -79,6 +79,17 @@ Rules that follow from it:
   box — never by trigger (page views update the row). seo-check fails when the surfaces disagree.
 - Client-side rendering is fine for interactivity layered *on top of* server-rendered content.
 
+## Social video kits: the gate
+
+Reels and post kits follow the house standard in `video/out/ready-to-post/POSTS.md` (header + latest section),
+`docs/SOCIAL-STRATEGY.md` §8 (visual identity) and §10.6c (UTM). Use the `social-kit` skill. Every kit ends with
+`node scripts/kit-check.mjs <name> [--project reels/<dir>]`, which exits non-zero on: missing Instagram 9:16 / X 16:9
+files or covers, loudness outside -21..-12 LUFS, a link in the X main post or in a reply line, an untagged
+scoutgamer.com link, a hashtag count off the standard, no Valid-until or AI label, copy for platforms we are not on
+(Instagram and X only), fonts outside Space Grotesk / Inter Tight / IBM Plex Mono. A PreToolUse hook in
+`.claude/settings.json` runs it before any kit file is sent and blocks video files from `social-out/`.
+Added 2026-12-08 after the Netherlands reel shipped breaking most of these rules.
+
 ## Layout
 
 - `app/` — App Router; each top-level folder is a site section:

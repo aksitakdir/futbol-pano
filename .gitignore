@@ -57,3 +57,10 @@ video/out/
 video/public/backdrops/
 # Owner-made illustrations of named players, for likeness-mode videos (video/data/<slug>.json "likeness")
 video/public/players/
+
+# HyperFrames reel projects: renders, caches and generated audio stay local
+reels/*/out/
+reels/*/.hyperframes/
+reels/*/node_modules/
+reels/*/assets/src/
+reels/*/_v2/
