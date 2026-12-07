@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import HomeClient from "./home-client";
 import { loadHomeSpotlights } from "@/lib/home-spotlights";
 import { getHomeData } from "@/lib/home-data";
@@ -14,6 +15,13 @@ import { getHomeData } from "@/lib/home-data";
  * rendered from server data (lib/home-data.ts, lib/home-spotlights.ts), and the
  * footer is the standard one: every piece is one click away on its section hub.
  */
+
+// The root layout's canonical is "./", which Next resolves to "/index" on the homepage:
+// from May to 8 Dec 2026 the homepage told Google its address was /index (a duplicate
+// that also answers 200). The homepage states its own canonical.
+export const metadata: Metadata = {
+  alternates: { canonical: "/", types: { "application/rss+xml": "/feed" } },
+};
 
 // Hourly, and on every publish (lib/revalidate-content.ts refreshes "/").
 export const revalidate = 3600;

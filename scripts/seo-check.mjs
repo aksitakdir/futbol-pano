@@ -303,6 +303,11 @@ for (const r of ROUTES) {
     }
     const dead = retiredLinks([...p.pageHrefs, ...p.footerHrefs]);
     if (dead.length) problems.push(`links ${dead.length} retired address(es): ${dead.slice(0, 3).join(", ")}${dead.length > 3 ? ` +${dead.length - 3}` : ""}`);
+    // Every hub and the homepage name themselves as canonical. The homepage said "/index"
+    // from May to 8 Dec 2026 (the root layout's "./"), a duplicate Google could pick.
+    if (!p.canonical) problems.push("no canonical");
+    // a bare origin ("https://www.scoutgamer.com", how Next writes "/") is the homepage
+    else if ((normalize(p.canonical) ?? (ORIGINS.some((o) => p.canonical.replace(/\/$/, "") === o.replace(/\/$/, "")) ? "/" : null)) !== normalize(r.path)) problems.push(`canonical points at ${p.canonical}`);
     if (r.require?.main && p.main < 1) problems.push("no <main> in the raw HTML");
     if (r.require?.h1 && p.h1 !== 1) problems.push(`${p.h1} <h1> in the raw HTML, expected exactly 1`);
     // The hub (or home) must already link the newest piece: proof that publishing refreshed it.
