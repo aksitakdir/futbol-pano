@@ -166,3 +166,8 @@ yok. Alternatif: Çarşamba 9 Ara öğleden sonra (Card vs Pitch #4 yayından so
 3. Toplu commit + push (Aşama 1/1) için OK.
 4. Oturum geçmişleri (1,2 GB) taşınsın mı, yoksa yalnız hafıza mı?
 5. Dictumus klasörü aynı seferde mi taşınsın?
+
+## Sonradan öğrenilenler (8 Ara 2026, taşımadan sonra)
+
+- **GitHub girişi gelmedi.** Eski Mac git şifresini anahtar zincirinde (osxkeychain) tutuyordu; yeni Mac'te kayıt yoktu ve `git push` "could not read Username" ile düştü. Taşıma kontrolünde yalnız `git fetch` denendi; depo herkese açık olduğu için fetch girişsiz çalışır, eksik görünmedi. Düzeltme: `gh auth login` + `gh auth setup-git` (8 Ara). **Kontrol listesine:** taşımadan sonra `gh auth status` ve gerçek bir push.
+- **Standartlar taşındı ama uygulanmadı.** Hafıza, belgeler ve paylaşım setleri eksiksiz geldi; ilk video işi yeni araçlarla (HyperFrames) yapılırken `POSTS.md` ve SOCIAL-STRATEGY §8 açılmadı. Düzeltme: `scripts/kit-check.mjs` + PreToolUse hook + `social-kit` skill'i (f1c9ac9). **Kontrol listesine:** yeni makinede ilk iş, kapıların (preflight, seo-check, kit-check) bir kez elle çalıştırılması.
