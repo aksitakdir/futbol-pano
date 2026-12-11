@@ -1,0 +1,23 @@
+// Replace the "CISSÉ 70" back-view image in #185 with the kicking illustration (owner, 8 Dec 2026).
+import fs from "node:fs";
+import path from "node:path";
+const ROOT = "/Users/ozgunozsoy/futbol-pano"; process.chdir(ROOT);
+const env = Object.fromEntries(fs.readFileSync(".env.local", "utf8").split("\n").filter((l) => l.includes("=")).map((l) => [l.split("=")[0].trim(), l.slice(l.indexOf("=") + 1).trim().replace(/^["']|["']$/g, "")]));
+const { createClient } = await import("@supabase/supabase-js");
+const { sectionsToHtml } = await import(path.join(ROOT, "lib/sections-to-html.mjs"));
+const sb = createClient(env.NEXT_PUBLIC_SUPABASE_URL, env.SUPABASE_SERVICE_ROLE_KEY);
+const { data: row } = await sb.from("contents").select("status,sections_json").eq("id", 185).single();
+const blocks = row.sections_json;
+const i = blocks.findIndex((b) => b.type === "image" && /from behind/.test(b.alt || ""));
+if (i < 0) throw new Error("back-view image block not found");
+const name = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`;
+const { data, error } = await sb.storage.from("content-images").upload(name, fs.readFileSync("data/updates/cisse/img-kick.jpg"), { contentType: "image/jpeg" });
+if (error) throw error;
+const url = sb.storage.from("content-images").getPublicUrl(data.path).data.publicUrl;
+fs.writeFileSync(`backups/sections-185-before-image-swap-${new Date().toISOString().replace(/[:.]/g, "-")}.json`, JSON.stringify(row.sections_json));
+blocks[i] = { type: "image", src: url, alt: "Illustration of Alphadjo Cissè striking the ball in a red and black Milan kit", caption: "Illustration: AI-generated" };
+const { error: e2 } = await sb.from("contents").update({ sections_json: blocks, content_en: sectionsToHtml(blocks) }).eq("id", 185);
+if (e2) throw e2;
+const { data: chk } = await sb.from("contents").select("sections_json").eq("id", 185).single();
+console.log(chk.sections_json.filter((b) => b.type === "image").map((b) => b.alt).join(" | "));
+console.log((await fetch(url, { method: "HEAD" })).status, url.split("/").pop());

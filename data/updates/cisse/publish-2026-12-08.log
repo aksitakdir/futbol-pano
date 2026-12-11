@@ -1,0 +1,13 @@
+  note     After publishing: confirm the page is in /sitemap.xml, that at least two published articles link to it, and submit it in Search Console. A page with none of these stays invisible no matter how good it is.
+  preflight OK
+
+  note     Freshness baseline data/freshness/185.json (1 player(s) tracked); before publishing: node scripts/freshness-check.mjs diff 185
+{
+  "ok": true,
+  "id": 185,
+  "slug": "alphadjo-cisse-ten-goals-for-milan-at-20-and-a-66-in-fc-27",
+  "category": "radar",
+  "status": "pending",
+  "blocks": 18,
+  "admin_edit": "/admin/edit/185"
+}

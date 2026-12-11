@@ -1,0 +1,33 @@
+<!--
+  Scout Gamer brand frame for HyperFrames reels (Instagram 9:16, 1080x1920).
+  The house standard carried over from the Remotion pipeline (video/src/parts.tsx Brand, theme.ts safe/wide):
+  SG badge + "Scout Gamer" top-left, the site section (LISTS, RADAR, TACTICS LAB...) top-right in IBM Plex Mono,
+  at the old position (safe.top - 70 = 130, safe.x 84). Each half sits on a dark pill so it reads on any background.
+  Canonical copy: reels/_brand/. Install with: node scripts/reel-brand.mjs <reel-dir> --tag LISTS
+  kit-check refuses a reel whose index.html does not mount this file for the whole film, or whose copy differs.
+  Do not edit the copy inside a reel; change reels/_brand/ and re-install.
+  CLEAR ZONE: y 90-250 (the whole width) belongs to the frame. No content may enter it: no headline, sticker, stat, and no head or hair
+  breaking out of a picture frame. Check it with: node scripts/brand-zone-sheet.mjs <reel.mp4> (owner rule, 11 Dec 2026).
+-->
+<template>
+  <style>
+    #brand { position: absolute; inset: 0; pointer-events: none; }
+    #brand .bf-row { position: absolute; top: 130px; left: 84px; right: 84px; display: flex; justify-content: space-between; align-items: center; }
+    #brand .bf-pill { display: flex; align-items: center; gap: 16px; background: rgba(13, 17, 23, 0.86); border: 1px solid rgba(120, 140, 160, 0.35); border-radius: 999px; padding: 8px 24px 8px 8px; }
+    #brand .bf-sg { width: 54px; height: 54px; border-radius: 12px; background: #1b222b; border: 1px solid rgba(120, 140, 160, 0.45); display: flex; align-items: center; justify-content: center; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 22px; }
+    #brand .bf-sg b { background: linear-gradient(120deg, #2fe6c4 0%, #22d3ee 55%, #5fb8f5 100%); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: 0.12em; margin-right: -0.12em; }
+    #brand .bf-name { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 30px; letter-spacing: -0.02em; color: #f0f3f6; }
+    #brand .bf-tag { font-family: "IBM Plex Mono", monospace; font-weight: 500; font-size: 22px; letter-spacing: 0.2em; color: #e8edf2; background: rgba(13, 17, 23, 0.86); border: 1px solid rgba(120, 140, 160, 0.35); border-radius: 999px; padding: 14px 22px 13px 26px; }
+  </style>
+  <div id="brand" data-composition-id="brand" data-width="1080" data-height="1920"
+       data-composition-variables='[{"id":"tag","type":"string","label":"Site section (LISTS, RADAR, TACTICS LAB...)","default":"LISTS"}]'>
+    <div class="bf-row">
+      <div class="bf-pill"><div class="bf-sg"><b>SG</b></div><div class="bf-name">Scout Gamer</div></div>
+      <div class="bf-tag" data-var-text="tag">LISTS</div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    window.__timelines["brand"] = gsap.timeline({ paused: true });
+  </script>
+</template>

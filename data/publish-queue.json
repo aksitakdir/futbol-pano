@@ -52,13 +52,24 @@
       "published_at": "2026-12-07T20:48:10.789Z"
     },
     {
+      "article_id": 185,
+      "slug": "alphadjo-cisse-ten-goals-for-milan-at-20-and-a-66-in-fc-27",
+      "title": "Alphadjo Cissè: Ten Goals for Milan at 20, and a 66 in FC 27",
+      "category": "radar",
+      "date": "2026-12-09",
+      "added": "2026-12-08",
+      "status": "done",
+      "published_at": "2026-12-08T21:04:05.450Z"
+    },
+    {
       "article_id": 179,
       "slug": "morocco-s-best-young-players-right-now",
       "title": "Morocco's Best Young Players Right Now",
       "category": "lists",
       "date": "2026-12-11",
       "added": "2026-12-05",
-      "status": "queued"
+      "status": "done",
+      "published_at": "2026-12-10T20:14:23.667Z"
     },
     {
       "article_id": 180,

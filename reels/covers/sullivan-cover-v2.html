@@ -1,0 +1,32 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1600px; height: 900px; }
+body { background: linear-gradient(135deg, #060f1e 0%, #0d2338 100%); position: relative; overflow: hidden; }
+.hatch { position: absolute; inset: 0; opacity: .05; background-image: repeating-linear-gradient(-45deg, #fff 0 1px, transparent 1px 22px); }
+/* text-free: a blank player card, tilted, and a pitch half drawn in Union navy and gold, weighted right so the title on the left stays clean */
+svg { position: absolute; inset: 0; }
+</style></head><body>
+<div class="hatch"></div>
+<svg viewBox="0 0 1600 900" width="1600" height="900">
+  <g stroke="#b88a3a" stroke-opacity=".45" stroke-width="3" fill="none">
+    <rect x="900" y="80" width="620" height="740" rx="6"/>
+    <line x1="900" y1="450" x2="1520" y2="450"/>
+    <circle cx="1210" cy="450" r="110"/>
+    <rect x="1080" y="80" width="260" height="130"/>
+    <rect x="1080" y="690" width="260" height="130"/>
+    <rect x="1150" y="80" width="120" height="50"/>
+    <rect x="1150" y="770" width="120" height="50"/>
+  </g>
+  <g transform="translate(1065 215) rotate(-8)">
+    <rect x="0" y="0" width="330" height="460" rx="26" fill="#14263c" stroke="#2fe6c4" stroke-opacity=".55" stroke-width="3"/>
+    <rect x="28" y="28" width="274" height="404" rx="16" fill="none" stroke="#ffffff" stroke-opacity=".08" stroke-width="2"/>
+    <rect x="70" y="300" width="190" height="10" rx="5" fill="#2fe6c4" fill-opacity=".35"/>
+    <rect x="100" y="330" width="130" height="10" rx="5" fill="#ffffff" fill-opacity=".12"/>
+    <rect x="100" y="356" width="130" height="10" rx="5" fill="#ffffff" fill-opacity=".12"/>
+  </g>
+  <g fill="#FFB81C">
+    <path d="M1415 150 l12 26 28 3 -21 19 6 28 -25 -14 -25 14 6 -28 -21 -19 28 -3z" fill-opacity=".9"/>
+  </g>
+</svg>
+</body></html>

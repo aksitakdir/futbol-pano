@@ -1,0 +1,17 @@
+  warning  verification["Antoni Milambo"].drift is set but fc_players agrees.
+  warning  verification["Noah Sadiki"].drift is set but fc_players agrees.
+  note     After publishing: confirm the page is in /sitemap.xml, that at least two published articles link to it, and submit it in Search Console. A page with none of these stays invisible no matter how good it is.
+  preflight OK
+
+  note     Revalidated /, /lists, /lists/the-best-young-central-midfielders-in-world-football-right-now — the change is live now, not in 24 hours.
+  note     Freshness baseline data/freshness/154.json (8 player(s) tracked); before publishing: node scripts/freshness-check.mjs diff 154
+{
+  "ok": true,
+  "updated": true,
+  "id": 154,
+  "slug": "the-best-young-central-midfielders-in-world-football-right-now",
+  "category": "lists",
+  "status": "published",
+  "blocks": 45,
+  "admin_edit": "/admin/edit/154"
+}

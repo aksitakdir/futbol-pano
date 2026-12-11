@@ -1,0 +1,71 @@
+{
+ "title": "Alphadjo Cissè: Ten Goals for Milan at 20, and a 66 in FC 27",
+ "category": "radar",
+ "accent": "emerald",
+ "hero_variant": "cover-image",
+ "player_name": "Alphadjo Cissè",
+ "news_query": "Alphadjo Cisse Milan",
+ "youtube_query_1": "Alphadjo Cisse hat-trick Salzburg",
+ "status": "pending",
+ "markup": "@lead: At 19 years and 358 days, Alphadjo Cissè scored a hat-trick in Milan's 4-0 win at RB Salzburg on 15 October, and became the youngest Italian to do it in a major European club competition. He was the first Milan player with a European hat-trick since Filippo Inzaghi in 2002. Seven weeks on he has ten goals in all competitions, six in Serie A and four in the Europa League. EA FC 27 rates him 66, with 61 for shooting. *(Figures as of 8 December 2026.)*\n\n@vs: The Card | The Pitch\nEA FC 27 base card | AC Milan, 2026-27\n- Overall: 66 | Goals: 10 in all competitions\n- Shooting: 61 | Serie A: a goal every 83 minutes\n- Position: CAM | Role: one of the two behind the striker\n- Age: 19 | Age: 20, born 22 October 2006\n\n@section: Ten Goals in Two Competitions\nEvery one of them, in order. The record night in Salzburg is the third line, not the first.\n\n@table: Alphadjo Cissè's goals for Milan, as of 8 December 2026. Serie A minutes from match box scores; Europa League goals from the match reports.\nDate | Opponent | Competition | Started? | Goals\n23 Aug | Torino (away) | Serie A | Yes | 1\n6 Sep | Juventus (away) | Serie A | No, 29 minutes | 1\n15 Oct | RB Salzburg (away) | Europa League | Yes | 3\n28 Oct | Bologna (home) | Serie A | Yes, 90 minutes | 2\n8 Nov | Genoa (away) | Serie A | Yes | 1\n22 Nov | Frosinone (home) | Serie A | No, 39 minutes | 1\n26 Nov | Olympiacos (away) | Europa League | Yes | 1\n\nThe Torino game was his first start for Milan, and he scored in it. Since then the pattern has held: six Serie A goals in 498 minutes across twelve appearances, and four Europa League goals in five starts. The header at Olympiacos came in a 4-2 win from two goals down, and made him the youngest player to reach four European goals for Milan.\n\n@callout: **Five starts in twelve Serie A games.** Since the goal at Genoa on 8 November, Cissè has come off the bench in three league games in a row: 39 minutes against Frosinone, 18 at Cagliari and 34 against Parma on 6 December, a 1-0 win settled by Ardon Jashari in the 83rd minute. In the Europa League he starts; in the league he waits.\n\n@section: Where Rúben Amorim Plays Him\nThe card's position is the one thing it gets right.\n\nAmorim, appointed in June, has mostly used a 3-4-2-1, and all five of Cissè's Serie A starts have come in the attacking-midfield line behind the striker, including the 4-2-3-1 against Bologna, where he scored twice. EA lists him as a CAM, and on the team sheets that is what he is: a ten who arrives in the box, not a centre-forward. Some coverage has already called him the striker Milan need; the line-ups say Amorim sees him a step behind.\n\nHe spent 2025-26 on loan at Catanzaro in Serie B, so this is his first season in Milan's first team.\n\n@player: Alphadjo Cissè\n\n**Scout Gamer Read** — EA FC 27: 66 (PAC 79, DRI 71). Real-level: ten goals for Milan at 20, in 835 minutes across Serie A and the Europa League. **Tier: Ready Now.**\n\n@stat: Card vs Pitch, as of 8 December 2026\n- 10 | Goals | Serie A and Europa League\n- 83 | Minutes per Serie A goal | 6 goals in 498 minutes\n- 66 | EA FC 27 base card | Set before Salzburg\n\n## What a 66 Could Not Have Known\n\nFC 27's ratings were set for its launch at the end of September. By then Cissè had two Serie A goals, both in his first three league games, and the Salzburg hat-trick was still two weeks away. The card is not wrong about the player it saw; it saw a substitute. Ultimate Team has since noticed: a Star Performer special card rates him 85. The base card, the one Career Mode uses, is still 66.\n\nIt is the same gap the series keeps finding. [Yassir Zabiri](/radar/yassir-zabiri-racing-santander-s-goals-and-the-fc-27-card-that-missed-them) carries a 66 too, and has scored all autumn in La Liga; [Gustavo Varela](/radar/gustavo-varela-nine-in-nine-for-monza-and-a-68-in-fc-27) was a 68 with nine goals in nine. What makes Cissè different is the club: this is Milan, and the minutes are the open question, not the talent. It is the story of [Italy's young players](/lists/italy-s-best-young-footballers-the-talent-is-there-the-minutes-are-not) in one season.\n\n@faq: Alphadjo Cissè: Quick Reference\nHow old is Alphadjo Cissè? 20. He was born on 22 October 2006.\nWhat is his EA FC 27 rating? 66 overall, listed as a CAM, with 79 pace and 61 shooting.\nHow many goals has he scored this season? Ten as of 8 December 2026: six in Serie A and four in the Europa League.\nWhat record did he set? At 19 years and 358 days he became the youngest Italian to score a hat-trick in a major European club competition, at RB Salzburg on 15 October.\nWhere did he play last season? On loan at Catanzaro in Serie B.\n\n@divider: gradient\n\n> Verdict: underrated. EA rated a Milan substitute at launch; by December he had ten goals and a European record, and the only thing left to settle is how often Amorim starts him.",
+ "verification": {
+  "Alphadjo Cissè": {
+   "club": "AC Milan",
+   "role": "One of the two attacking midfielders behind the striker in a 3-4-2-1; off the bench in the last three Serie A games",
+   "last_match_position": "CAM",
+   "age": 20,
+   "source": "Highlightly 2026-12-08 box scores and lineups (Serie A starts: Torino, Venezia, Lazio, Bologna, Genoa) and season stats; ESPN/Opta Salzburg 0-4 Milan 15 Oct; Livescore Olympiacos 2-4 Milan 26 Nov; acmilan.com Milan 1-0 Parma 6 Dec",
+   "as_of": "2026-12-08",
+   "drift": true
+  }
+ },
+ "verification_managers": [
+  {
+   "name": "Rúben Amorim",
+   "club": "AC Milan",
+   "as_of": "2026-12-08",
+   "source": "acmilan.com official line-ups, Milan v Parma, 6 Dec 2026 (appointed June 2026, Reuters via The Star)"
+  }
+ ],
+ "sources": [
+  {
+   "claim": "youngest Italian hat-trick in a major European club competition, 19y358d; first Milan European hat-trick since Inzaghi 2002",
+   "source": "ESPN match report RB Salzburg 0-4 Milan (Opta)",
+   "as_of": "2026-12-08"
+  },
+  {
+   "claim": "youngest Milan player to four European goals, header in 4-2 win at Olympiacos",
+   "source": "Livescore / Goal, Olympiacos 2-4 AC Milan",
+   "as_of": "2026-12-08"
+  },
+  {
+   "claim": "Milan 1-0 Parma, Jashari 83rd minute",
+   "source": "acmilan.com match report 6 Dec 2026",
+   "as_of": "2026-12-08"
+  },
+  {
+   "claim": "2025-26 loan at Catanzaro",
+   "source": "Wikipedia, Alphadjo Cissè",
+   "as_of": "2026-12-08"
+  },
+  {
+   "claim": "base card 66 CAM (PAC 79, SHO 61) and Star Performer special 85",
+   "source": "ea.com FC 27 player ratings page (278326); fut.gg card listings",
+   "as_of": "2026-12-08"
+  }
+ ],
+ "claims": [
+  {
+   "quote": "youngest Italian to do it",
+   "exempt": "External Opta record about European competitions, not a ranking of players in this piece."
+  },
+  {
+   "quote": "youngest player to reach four European goals for Milan",
+   "exempt": "External club record (Livescore/Goal), not a ranking within this piece."
+  },
+  {
+   "quote": "youngest Italian to score a hat-trick",
+   "exempt": "Same external Opta record, in the FAQ."
+  }
+ ]
+}

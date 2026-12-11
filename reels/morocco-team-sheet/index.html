@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Space Grotesk"; src: url("assets/fonts/space-grotesk.ttf"); font-weight: 300 700; }
+      :root { --red: #c1272d; --green: #006233; --paper: #f2ebdd; --ink: #141414; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #101010; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #101010; font-family: "Space Grotesk", sans-serif; color: var(--ink); }
+      #root::after { content: ""; position: absolute; inset: 0; opacity: 0.07; z-index: 70; pointer-events: none;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+      .scene { position: absolute; inset: 0; overflow: hidden; perspective: 2000px; }
+      .bg-red { background: var(--red); } .bg-green { background: var(--green); } .bg-ink { background: #161616; } .bg-paper { background: var(--paper); }
+      /* the shot: the owner's drawing, untouched, in a paper frame; the cutout lets the head break out of the top */
+      .shot { position: absolute; inset: 0; transform-style: preserve-3d; }
+      .frame { position: absolute; overflow: hidden; box-shadow: 0 0 0 14px var(--paper), 0 40px 70px rgba(0,0,0,0.45); background: #222; }
+      .pop { position: absolute; overflow: hidden; }
+      .frame img, .pop img { position: absolute; max-width: none; }
+      /* brand-frame clear zone (y 90-250): the big shots sit 110 px lower so no head breaks into it */
+      #shot1, #shot3, #shot4, #shot9 { top: 110px; }
+      /* name label */
+      .label { position: absolute; left: 46px; background: var(--ink); color: #fff; padding: 20px 30px 18px; box-shadow: 0 16px 34px rgba(0,0,0,0.35); }
+      .label b { display: block; font-weight: 700; font-size: 66px; letter-spacing: -0.03em; line-height: 0.95; }
+      .label small { display: block; margin-top: 10px; font-weight: 500; font-size: 28px; letter-spacing: 0.16em; color: var(--paper); opacity: 0.85; }
+      .stat { position: absolute; right: 70px; color: #fff; padding: 18px 28px 16px; transform: rotate(-4deg); box-shadow: 0 16px 34px rgba(0,0,0,0.35); text-align: right; }
+      .stat b { display: block; font-weight: 700; font-size: 150px; line-height: 1; letter-spacing: -0.05em; }
+      .stat small { display: block; font-weight: 700; font-size: 32px; letter-spacing: 0.12em; margin-top: 16px; }
+      /* headline strap */
+      .strap { position: absolute; left: 60px; right: 60px; top: 1280px; background: var(--ink); color: #fff; padding: 26px 34px 22px; transform: rotate(-2deg); box-shadow: 0 18px 40px rgba(0,0,0,0.35); }
+      .strap b { display: block; font-weight: 700; font-size: 100px; line-height: 0.92; letter-spacing: -0.04em; }
+      /* ballot card */
+      .card { position: absolute; left: 70px; width: 940px; top: 1270px; background: var(--paper); padding: 26px 36px 22px; box-shadow: 0 30px 60px rgba(0,0,0,0.45); transform-style: preserve-3d; backface-visibility: hidden; }
+      .card .hd { font-weight: 700; font-size: 28px; letter-spacing: 0.16em; color: #5a5146; border-bottom: 3px solid var(--ink); padding-bottom: 10px; display: flex; justify-content: space-between; }
+      .card .tt { font-weight: 700; font-size: 46px; letter-spacing: -0.02em; margin: 14px 0 4px; line-height: 1; }
+      .row { position: relative; display: flex; align-items: center; gap: 18px; font-weight: 700; font-size: 42px; padding: 9px 0; border-bottom: 2px dashed rgba(20,20,20,0.35); }
+      .row i { font-style: normal; font-size: 28px; letter-spacing: 0.14em; color: #5a5146; }
+      .box { width: 46px; height: 46px; border: 5px solid var(--ink); flex: none; position: relative; }
+      .tick { position: absolute; left: 5px; top: -14px; font-size: 60px; color: var(--green); line-height: 1; }
+      .tag { margin-left: auto; font-size: 28px; letter-spacing: 0.14em; color: #fff; padding: 8px 14px; }
+      /* team sheet */
+      .sheet-hd { position: absolute; left: 70px; right: 70px; top: 290px; font-weight: 700; font-size: 30px; letter-spacing: 0.16em; color: #5a5146; border-bottom: 4px solid var(--ink); padding-bottom: 14px; display: flex; justify-content: space-between; }
+      .sheet-tt { position: absolute; left: 70px; right: 70px; top: 370px; font-weight: 700; font-size: 84px; line-height: 0.95; letter-spacing: -0.035em; }
+      .ten { position: absolute; left: 40px; top: 600px; font-weight: 700; font-size: 560px; line-height: 0.8; letter-spacing: -0.08em; color: var(--red); }
+      .roster { position: absolute; left: 650px; right: 60px; top: 580px; }
+      .nm { font-weight: 700; font-size: 40px; padding: 5px 0; border-bottom: 2px dashed rgba(20,20,20,0.3); white-space: nowrap; }
+      .nm s { text-decoration: none; color: var(--red); display: inline-block; width: 56px; }
+      .stamp { position: absolute; font-weight: 700; letter-spacing: 0.04em; border: 9px solid currentColor; padding: 6px 24px 2px; line-height: 1.05; border-radius: 12px; mix-blend-mode: multiply; background: rgba(242,235,221,0.5); }
+      /* the 17 */
+      .seventeen { position: absolute; left: 50px; top: 250px; font-weight: 700; font-size: 760px; line-height: 0.82; letter-spacing: -0.08em; color: var(--red); }
+      .ouaz { position: absolute; left: 80px; right: 80px; top: 930px; font-weight: 700; }
+      .ouaz b { display: block; font-size: 88px; letter-spacing: -0.03em; line-height: 1; }
+      .ouaz small { display: block; margin-top: 12px; font-size: 32px; letter-spacing: 0.16em; color: #5a5146; }
+      .ouaz span { display: inline-block; margin-top: 26px; font-size: 38px; letter-spacing: 0.06em; background: var(--ink); color: #fff; padding: 10px 20px; }
+      /* LED board: one band under every scene, scrolls exactly two items in 26 s so the loop is seamless */
+      #led { position: absolute; left: 0; right: 0; top: 1585px; height: 118px; background: #0d0d0d; overflow: hidden; z-index: 40; border-top: 4px solid var(--red); border-bottom: 4px solid var(--green); }
+      #led-row { position: absolute; left: 0; top: 0; display: flex; }
+      #led-row span { flex: none; width: 2600px; line-height: 110px; font-weight: 700; font-size: 50px; letter-spacing: 0.06em; color: var(--paper); white-space: nowrap; }
+      #led-row span i { font-style: normal; color: var(--red); margin: 0 26px; }
+      /* payoff */
+      .big { position: absolute; left: 70px; right: 70px; font-weight: 700; letter-spacing: -0.045em; line-height: 0.9; }
+      .sub { position: absolute; left: 70px; right: 70px; font-weight: 500; font-size: 34px; letter-spacing: 0.14em; }
+      .cta { position: absolute; left: 70px; right: 70px; font-weight: 700; }
+      .lock { display: flex; align-items: center; gap: 20px; }
+      .lock .sg { width: 96px; height: 96px; border-radius: 22px; background: var(--ink); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 42px; }
+      .lock .sg b { background: linear-gradient(135deg, #3fe0a8, #5fd8ee); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .lock .w { font-weight: 700; font-size: 68px; letter-spacing: -0.03em; }
+    </style>
+  </head>
+  <body>
+    <!-- 26 s perfect loop, 13 bars at 120 bpm. The owner's three drawings are used as drawn (no generated pixels).
+         Last frame = first frame: Bouaddi, "MOROCCO LOST THE VOTE." -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="26" data-width="1080" data-height="1920">
+
+      <!-- S1 the vote (Bouaddi) -->
+      <div id="s1" class="clip scene bg-red" data-start="0" data-duration="5.35" data-track-index="1">
+        <div id="shot1" class="shot">
+          <div class="frame" style="left:70px; top:270px; width:940px; height:849px"><img id="p1" src="assets/img/bouaddi.png" alt="" style="left:-670px; top:-130px; width:1747px; height:979px; transform-origin:1122px 170px" /></div>
+          <div class="pop" style="left:70px; top:0; width:940px; height:1119px"><img id="c1" src="assets/img/bouaddi-cut.png" alt="" style="left:-670px; top:140px; width:1747px; height:979px; transform-origin:1122px 170px" /></div>
+        </div>
+        <div id="lab1" class="label" style="top:1120px"><b>Ayyoub Bouaddi</b><small>MOROCCO · MANCHESTER CITY · 19</small></div>
+        <div id="strap1" class="strap"><b>MOROCCO LOST THE VOTE.</b></div>
+        <div id="card1" class="card">
+          <div class="hd"><span>CAF AWARDS 2026</span><span>LAGOS · 2 DEC</span></div>
+          <div class="tt">Young Player of the Year</div>
+          <div id="r1" class="row"><div class="box"><span id="tk1" class="tick">✓</span></div>Yan Diomandé <i>IVORY COAST</i><span id="win1" class="tag" style="background: var(--green)">WINNER</span></div>
+          <div id="r2" class="row"><div class="box"></div>Ayyoub Bouaddi <i>MOROCCO</i><span id="fin1" class="tag" style="background: #5a5146">FINALIST</span></div>
+        </div>
+      </div>
+
+      <!-- S2 the team sheet: ten aged 21 or under, most play every week -->
+      <div id="s2" class="clip scene bg-paper" data-start="5.35" data-duration="6.05" data-track-index="1">
+        <div id="sh-hd" class="sheet-hd"><span>MOROCCO · TEAM SHEET</span><span>DEC 2026</span></div>
+        <div id="sh-tt" class="sheet-tt">But look at Morocco's team sheet.</div>
+        <div id="ten" class="ten">10</div>
+        <div id="roster" class="roster">
+          <div id="m1" class="nm"><s>1</s>Bouaddi</div><div id="m2" class="nm"><s>2</s>Oufkir</div><div id="m3" class="nm"><s>3</s>Zabiri</div>
+          <div id="m4" class="nm"><s>4</s>Yassine</div><div id="m5" class="nm"><s>5</s>Ouazane</div><div id="m6" class="nm"><s>6</s>El Mourabet</div>
+          <div id="m7" class="nm"><s>7</s>Aït Boudlal</div><div id="m8" class="nm"><s>8</s>Talbi</div><div id="m9" class="nm"><s>9</s>Maamma</div>
+          <div id="m10" class="nm"><s>10</s>Maamar</div>
+        </div>
+        <div id="st21" class="stamp" style="color: var(--red); font-size: 74px; left: 70px; top: 1275px; transform: rotate(-6deg)">AGED 21 OR UNDER</div>
+        <div id="stwk" class="stamp" style="color: var(--green); font-size: 74px; left: 110px; top: 1400px; transform: rotate(4deg)">MOST PLAY EVERY WEEK</div>
+      </div>
+
+      <!-- S3 proof one: Zabiri -->
+      <div id="s3" class="clip scene bg-ink" data-start="11.4" data-duration="2.4" data-track-index="1">
+        <div id="shot3" class="shot">
+          <div class="frame" style="left:70px; top:270px; width:940px; height:849px"><img id="p3" src="assets/img/zabiri.png" alt="" style="left:-550px; top:-130px; width:1747px; height:979px; transform-origin:1121px 162px" /></div>
+          <div class="pop" style="left:70px; top:0; width:940px; height:1119px"><img id="c3" src="assets/img/zabiri-cut.png" alt="" style="left:-550px; top:140px; width:1747px; height:979px; transform-origin:1121px 162px" /></div>
+        </div>
+        <div id="lab3" class="label" style="top:1120px"><b>Yassir Zabiri</b><small>RACING SANTANDER · 21</small></div>
+        <div id="stat3" class="stat" style="top:1280px; background: var(--red)"><b>12</b><small>LA LIGA GOALS</small></div>
+      </div>
+
+      <!-- S4 proof two: Yassine -->
+      <div id="s4" class="clip scene bg-green" data-start="13.8" data-duration="2.75" data-track-index="1">
+        <div id="shot4" class="shot">
+          <div class="frame" style="left:70px; top:270px; width:940px; height:849px"><img id="p4" src="assets/img/yassine.png" alt="" style="left:-730px; top:-130px; width:1747px; height:979px; transform-origin:1123px 144px" /></div>
+          <div class="pop" style="left:70px; top:0; width:940px; height:1119px"><img id="c4" src="assets/img/yassine-cut.png" alt="" style="left:-730px; top:140px; width:1747px; height:979px; transform-origin:1123px 144px" /></div>
+        </div>
+        <div id="lab4" class="label" style="top:1120px"><b>Gessime Yassine</b><small>STRASBOURG · 21</small></div>
+        <div id="stat4" class="stat" style="top:1280px; background: var(--ink)"><b>13/13</b><small>LIGUE 1 STARTS</small></div>
+      </div>
+
+      <!-- S5 proof three: Ouazane, 17. Named only, no image (under 18) -->
+      <div id="s5" class="clip scene bg-paper" data-start="16.55" data-duration="2.05" data-track-index="1">
+        <div id="n17" class="seventeen">17</div>
+        <div id="ouaz" class="ouaz"><b>Abdellah Ouazane</b><small>AJAX · AGED 17</small><span id="ouaz-s">SCORED THE WINNER · NIGER 0-1 MOROCCO</span></div>
+      </div>
+
+      <!-- S6 Ivory Coast have a star -->
+      <div id="s6" class="clip scene bg-ink" data-start="18.6" data-duration="1.6" data-track-index="1">
+        <div id="star" style="position:absolute; left:70px; top:430px; font-size:300px; line-height:1; color:#f2c14e">★</div>
+        <div id="ic-big" class="big" style="top:800px; font-size:122px; color:#fff">Ivory Coast have a star.</div>
+        <div id="ic-sub" class="sub" style="top:1100px; color: var(--paper)">YAN DIOMANDÉ · CAF YOUNG PLAYER OF THE YEAR</div>
+      </div>
+
+      <!-- S7 Morocco have a generation: the three drawings side by side, heads breaking out -->
+      <div id="s7" class="clip scene bg-green" data-start="20.2" data-duration="3.4" data-track-index="1">
+        <div id="g-big" class="big" style="top:300px; font-size:118px; color:#fff">Morocco have a generation.</div>
+        <div id="tri1" class="shot">
+          <div class="frame" style="left:66px; top:640px; width:300px; height:493px"><img src="assets/img/bouaddi.png" alt="" style="left:-523px; top:-95px; width:1048px; height:588px" /></div>
+          <div class="pop" style="left:66px; top:0; width:300px; height:1133px"><img src="assets/img/bouaddi-cut.png" alt="" style="left:-523px; top:545px; width:1048px; height:588px" /></div>
+        </div>
+        <div id="tri2" class="shot">
+          <div class="frame" style="left:390px; top:640px; width:300px; height:493px"><img src="assets/img/zabiri.png" alt="" style="left:-522px; top:-95px; width:1048px; height:588px" /></div>
+          <div class="pop" style="left:390px; top:0; width:300px; height:1133px"><img src="assets/img/zabiri-cut.png" alt="" style="left:-522px; top:545px; width:1048px; height:588px" /></div>
+        </div>
+        <div id="tri3" class="shot">
+          <div class="frame" style="left:714px; top:640px; width:300px; height:493px"><img src="assets/img/yassine.png" alt="" style="left:-524px; top:-95px; width:1048px; height:588px" /></div>
+          <div class="pop" style="left:714px; top:0; width:300px; height:1133px"><img src="assets/img/yassine-cut.png" alt="" style="left:-524px; top:545px; width:1048px; height:588px" /></div>
+        </div>
+        <div id="prize" class="big" style="top:1200px; font-size:74px; line-height:1.2; padding-bottom:10px; color: var(--paper)">Maybe that's the real prize.</div>
+      </div>
+
+      <!-- S8 the CTA: the article by name, dated, and where to read it -->
+      <div id="s8" class="clip scene bg-paper" data-start="23.6" data-duration="1.7" data-track-index="1">
+        <div id="cta-k" class="sub" style="top:330px; font-family:'IBM Plex Mono', monospace; font-size:30px; letter-spacing:0.3em; font-weight:500; color: var(--green)">THE FULL READ</div>
+        <div id="cta-a" class="big" style="top:400px; font-size:150px; color: var(--red)">All ten, ranked.</div>
+        <div id="cta-t" class="big" style="top:720px; font-size:60px; line-height:1.08; letter-spacing:-0.03em; color: var(--ink)">Morocco's Best Young Players Right Now</div>
+        <div id="cta-d" class="sub" style="top:880px; font-family:'IBM Plex Mono', monospace; font-size:26px; letter-spacing:0.2em; font-weight:500; color:#5a5146">FIGURES AS OF 10 DECEMBER 2026</div>
+        <div id="cta-b" class="cta" style="top:960px; font-size:104px; letter-spacing:-0.04em; line-height:1.15"><span style="background: var(--ink); color:#fff; padding: 4px 24px 14px">scoutgamer.com</span></div>
+      </div>
+
+      <!-- S9 back to the vote: lands on frame 0 -->
+      <div id="s9" class="clip scene bg-red" data-start="25.3" data-duration="0.7" data-track-index="1">
+        <div id="shot9" class="shot">
+          <div class="frame" style="left:70px; top:270px; width:940px; height:849px"><img src="assets/img/bouaddi.png" alt="" style="left:-670px; top:-130px; width:1747px; height:979px" /></div>
+          <div class="pop" style="left:70px; top:0; width:940px; height:1119px"><img src="assets/img/bouaddi-cut.png" alt="" style="left:-670px; top:140px; width:1747px; height:979px" /></div>
+        </div>
+        <div id="lab9" class="label" style="top:1120px"><b>Ayyoub Bouaddi</b><small>MOROCCO · MANCHESTER CITY · 19</small></div>
+        <div id="strap9" class="strap"><b>MOROCCO LOST THE VOTE.</b></div>
+      </div>
+
+      <!-- Scout Gamer brand frame, the house standard (reels/_brand, installed by scripts/reel-brand.mjs) -->
+      <div id="brand" class="clip" data-composition-id="brand" data-composition-src="compositions/brand-frame.html" data-variable-values='{"tag":"LISTS"}' data-start="0" data-duration="26" data-track-index="3" data-track-kind="graphics" style="position:absolute; inset:0; z-index:60"></div>
+
+      <div id="led" class="clip" data-start="0" data-duration="26" data-track-index="2"><div id="led-row"><span>MOROCCO <i>·</i> TEN AGED 21 OR UNDER <i>·</i> FULL LIST ON SCOUTGAMER.COM <i>·</i></span><span>MOROCCO <i>·</i> TEN AGED 21 OR UNDER <i>·</i> FULL LIST ON SCOUTGAMER.COM <i>·</i></span><span>MOROCCO <i>·</i> TEN AGED 21 OR UNDER <i>·</i> FULL LIST ON SCOUTGAMER.COM <i>·</i></span></div></div>
+
+      <audio id="vo" src="assets/audio/vo2-tight.wav" data-start="0" data-duration="25.27" data-volume="1" data-track-index="4"></audio>
+      <audio id="music" src="assets/audio/music26.wav" data-start="0" data-duration="26" data-volume="0.22" data-track-index="5"></audio>
+      <audio id="sx-card" src="assets/sfx/flip.mp3" data-start="1.5" data-duration="0.48" data-volume="0.55" data-track-index="6"></audio>
+      <audio id="sx-win" src="assets/sfx/stamp.mp3" data-start="4.0" data-duration="0.48" data-volume="0.55" data-track-index="7"></audio>
+      <audio id="sx-flip1" src="assets/sfx/flip.mp3" data-start="5.2" data-duration="0.48" data-volume="0.6" data-track-index="6"></audio>
+      <audio id="sx-ten" src="assets/sfx/stamp.mp3" data-start="7.1" data-duration="0.48" data-volume="0.95" data-track-index="7"></audio>
+      <audio id="sx-21" src="assets/sfx/stamp.mp3" data-start="8.5" data-duration="0.48" data-volume="0.75" data-track-index="6"></audio>
+      <audio id="sx-wk" src="assets/sfx/stamp.mp3" data-start="9.75" data-duration="0.48" data-volume="0.75" data-track-index="7"></audio>
+      <audio id="sx-cut3" src="assets/sfx/flip.mp3" data-start="11.38" data-duration="0.48" data-volume="0.5" data-track-index="6"></audio>
+      <audio id="sx-12" src="assets/sfx/stamp.mp3" data-start="12.15" data-duration="0.48" data-volume="0.8" data-track-index="7"></audio>
+      <audio id="sx-cut4" src="assets/sfx/flip.mp3" data-start="13.78" data-duration="0.48" data-volume="0.5" data-track-index="6"></audio>
+      <audio id="sx-13" src="assets/sfx/stamp.mp3" data-start="14.72" data-duration="0.48" data-volume="0.8" data-track-index="7"></audio>
+      <audio id="sx-17" src="assets/sfx/stamp.mp3" data-start="16.7" data-duration="0.48" data-volume="0.9" data-track-index="6"></audio>
+      <audio id="sx-star" src="assets/sfx/flip.mp3" data-start="18.6" data-duration="0.48" data-volume="0.5" data-track-index="7"></audio>
+      <audio id="sx-gen" src="assets/sfx/stamp.mp3" data-start="21.05" data-duration="0.48" data-volume="1" data-track-index="6"></audio>
+      <audio id="sx-cta" src="assets/sfx/flip.mp3" data-start="23.6" data-duration="0.48" data-volume="0.5" data-track-index="7"></audio>
+      <audio id="sx-back" src="assets/sfx/flip.mp3" data-start="25.3" data-duration="0.48" data-volume="0.6" data-track-index="6"></audio>
+      <audio id="sx-seam" src="assets/sfx/stamp.mp3" data-start="25.5" data-duration="0.5" data-volume="0.85" data-track-index="7"></audio>
+    </div>
+
+    <script>
+      (function () {
+        var tl = gsap.timeline({ paused: true });
+        var hit = function (sel, at, from) { tl.fromTo(sel, from || { scale: 1.8, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.13, ease: "power4.in" }, at); };
+
+        // slow push-in on every big shot: plate and cutout share size and origin, so they stay locked together
+        [["#p1", "#c1", 0, 5.35], ["#p3", "#c3", 11.4, 2.4], ["#p4", "#c4", 13.8, 2.75]].forEach(function (s) {
+          tl.fromTo([s[0], s[1]], { scale: 1.0 }, { scale: 1.07, duration: s[3], ease: "none" }, s[2]);
+        });
+
+        // S1: frame 0 = shot + label + strap. The strap leaves, the ballot rises, the winner is named with respect
+        tl.to("#strap1", { x: -1200, duration: 0.25, ease: "power3.in" }, 1.45);
+        tl.fromTo("#card1", { y: 900 }, { y: 0, duration: 0.3, ease: "power4.out" }, 1.5);
+        tl.fromTo("#r1", { x: -50, opacity: 0 }, { x: 0, opacity: 1, duration: 0.2, ease: "power3.out" }, 2.0);
+        tl.fromTo("#r2", { x: -50, opacity: 0 }, { x: 0, opacity: 1, duration: 0.2, ease: "power3.out" }, 2.5);
+        tl.fromTo("#tk1", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.15, ease: "back.out(3)" }, 3.25);
+        hit("#win1", 4.0);
+        tl.fromTo("#fin1", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 4.5);
+        tl.to("#shot1", { y: -20, duration: 5.35, ease: "none" }, 0);
+        tl.to("#card1", { rotationY: 90, duration: 0.17, ease: "power2.in" }, 5.18);
+        tl.to(["#shot1", "#lab1"], { opacity: 0.0, duration: 0.17 }, 5.18);
+
+        // S2: the sheet; 10 on "ten", names write themselves in, the two stamps on the beat
+        tl.fromTo(["#sh-hd", "#sh-tt"], { rotationY: -90 }, { rotationY: 0, duration: 0.2, ease: "power2.out" }, 5.35);
+        hit("#ten", 7.1, { scale: 1.7, opacity: 0 });
+        for (var i = 1; i <= 10; i++) tl.fromTo("#m" + i, { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.1, ease: "power3.out" }, 7.45 + (i - 1) * 0.1);
+        hit("#st21", 8.5, { scale: 2.4, opacity: 0, rotation: -16 });
+        tl.to("#st21", { rotation: -6, duration: 0.13 }, 8.5);
+        hit("#stwk", 9.75, { scale: 2.4, opacity: 0, rotation: 14 });
+        tl.to("#stwk", { rotation: 4, duration: 0.13 }, 9.75);
+        tl.to("#ten", { x: -30, duration: 4.3, ease: "none" }, 7.1);
+        tl.to("#roster", { y: -24, duration: 4.0, ease: "none" }, 7.4);
+
+        // S3 Zabiri: frame rises in from below (never through the brand zone), label wipes, the 12 slams
+        tl.fromTo("#shot3", { y: 320, rotation: 3 }, { y: 0, rotation: 0, duration: 0.3, ease: "power4.out" }, 11.4);
+        tl.fromTo("#lab3", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.3, ease: "power3.out" }, 11.55);
+        hit("#stat3", 12.15, { scale: 2.2, opacity: 0, rotation: -14 });
+        tl.to("#stat3", { rotation: -4, duration: 0.13 }, 12.15);
+
+        // S4 Yassine
+        tl.fromTo("#shot4", { y: 320, rotation: -3 }, { y: 0, rotation: 0, duration: 0.3, ease: "power4.out" }, 13.8);
+        tl.fromTo("#lab4", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.3, ease: "power3.out" }, 13.95);
+        hit("#stat4", 14.72, { scale: 2.2, opacity: 0, rotation: 12 });
+        tl.to("#stat4", { rotation: -4, duration: 0.13 }, 14.72);
+
+        // S5 Ouazane, named only
+        hit("#n17", 16.7, { scale: 1.6, opacity: 0 });
+        tl.fromTo("#ouaz b, #ouaz small", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25, stagger: 0.1, ease: "power3.out" }, 16.85);
+        tl.fromTo("#ouaz-s", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.3, ease: "power3.out" }, 17.2);
+        tl.to("#n17", { x: -40, duration: 2.0, ease: "none" }, 16.6);
+
+        // S6 Ivory Coast have a star
+        tl.fromTo("#star", { scale: 0, rotation: -90, opacity: 0 }, { scale: 1, rotation: 0, opacity: 1, duration: 0.3, ease: "back.out(2)" }, 18.62);
+        tl.fromTo("#ic-big", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25, ease: "power3.out" }, 18.65);
+        tl.fromTo("#ic-sub", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 18.8);
+        tl.to("#star", { rotation: 20, duration: 1.25, ease: "none" }, 18.93);
+
+        // S7 Morocco have a generation: three frames rise on the beats, the line slams on "generation"
+        ["#tri1", "#tri2", "#tri3"].forEach(function (id, i) {
+          tl.fromTo(id, { y: 900 }, { y: 0, duration: 0.3, ease: "power4.out" }, 20.2 + i * 0.3);
+        });
+        hit("#g-big", 21.0, { scale: 1.5, opacity: 0 });
+        tl.fromTo("#s7", { x: 0 }, { x: 14, duration: 0.05, yoyo: true, repeat: 3 }, 21.13);
+        tl.fromTo("#prize", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.45, ease: "power2.out" }, 22.02);
+        tl.to(["#tri1", "#tri2", "#tri3"], { y: -18, duration: 2.0, ease: "none", stagger: 0.1 }, 21.4);
+
+        // S8 the CTA
+        tl.fromTo("#cta-k", { opacity: 0 }, { opacity: 1, duration: 0.15 }, 23.6);
+        hit("#cta-a", 23.62, { scale: 1.4, opacity: 0 });
+        tl.fromTo(["#cta-t", "#cta-d"], { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.22, stagger: 0.08, ease: "power3.out" }, 23.78);
+        hit("#cta-b", 24.0, { scale: 1.4, opacity: 0 });
+        tl.to("#cta-a", { x: -20, duration: 1.6, ease: "none" }, 23.7);
+
+        // S9: the frame turns back in, the strap slams on the last beat and holds as frame 0
+        tl.fromTo("#shot9", { rotationY: 80, opacity: 0 }, { rotationY: 0, opacity: 1, duration: 0.2, ease: "power2.out" }, 25.3);
+        tl.fromTo("#lab9", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.15, ease: "power3.out" }, 25.38);
+        tl.fromTo("#strap9", { x: -1200 }, { x: 0, duration: 0.13, ease: "power4.in" }, 25.4);
+        tl.fromTo("#s9", { y: 0 }, { y: 10, duration: 0.05, yoyo: true, repeat: 1 }, 25.53);
+
+        // LED board: x 0 -> -2600 (one item) over the whole film; frame 26 = frame 0
+        tl.fromTo("#led-row", { x: 0 }, { x: -2600, duration: 25.9667, ease: "none" }, 0);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["main"] = tl;
+        tl.seek(0);
+      })();
+    </script>
+  </body>
+</html>

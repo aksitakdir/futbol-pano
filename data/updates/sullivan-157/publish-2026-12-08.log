@@ -1,0 +1,16 @@
+  note     After publishing: confirm the page is in /sitemap.xml, that at least two published articles link to it, and submit it in Search Console. A page with none of these stays invisible no matter how good it is.
+  preflight OK
+
+  note     Revalidated /, /radar, /radar/cavan-sullivan-the-sixteen-year-old-manchester-city-already-bought — the change is live now, not in 24 hours.
+  freshness note     the brief has no verification block; taking the players from the article
+  note     Freshness baseline data/freshness/157.json (0 player(s) tracked); before publishing: node scripts/freshness-check.mjs diff 157
+{
+  "ok": true,
+  "updated": true,
+  "id": 157,
+  "slug": "cavan-sullivan-the-sixteen-year-old-manchester-city-already-bought",
+  "category": "radar",
+  "status": "published",
+  "blocks": 20,
+  "admin_edit": "/admin/edit/157"
+}

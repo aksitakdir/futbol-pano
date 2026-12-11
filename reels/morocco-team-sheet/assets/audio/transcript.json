@@ -1,0 +1,410 @@
+[
+  {
+    "text": "Morocco",
+    "start": 0.05,
+    "end": 0.54,
+    "id": "w0"
+  },
+  {
+    "text": "lost",
+    "start": 0.54,
+    "end": 0.85,
+    "id": "w1"
+  },
+  {
+    "text": "the",
+    "start": 0.85,
+    "end": 1.08,
+    "id": "w2"
+  },
+  {
+    "text": "vote.",
+    "start": 1.08,
+    "end": 1.55,
+    "id": "w3"
+  },
+  {
+    "text": "Africa's",
+    "start": 1.55,
+    "end": 1.95,
+    "id": "w4"
+  },
+  {
+    "text": "Young",
+    "start": 1.95,
+    "end": 2.19,
+    "id": "w5"
+  },
+  {
+    "text": "Player",
+    "start": 2.32,
+    "end": 2.52,
+    "id": "w6"
+  },
+  {
+    "text": "Award",
+    "start": 2.52,
+    "end": 2.91,
+    "id": "w7"
+  },
+  {
+    "text": "went",
+    "start": 2.91,
+    "end": 3.08,
+    "id": "w8"
+  },
+  {
+    "text": "to",
+    "start": 3.08,
+    "end": 3.19,
+    "id": "w9"
+  },
+  {
+    "text": "Ivory",
+    "start": 3.25,
+    "end": 3.53,
+    "id": "w10"
+  },
+  {
+    "text": "Coast's",
+    "start": 3.54,
+    "end": 3.94,
+    "id": "w11"
+  },
+  {
+    "text": "Yandio",
+    "start": 4.03,
+    "end": 4.52,
+    "id": "w12"
+  },
+  {
+    "text": "Mande.",
+    "start": 4.52,
+    "end": 4.97,
+    "id": "w13"
+  },
+  {
+    "text": "But",
+    "start": 5.17,
+    "end": 5.32,
+    "id": "w14"
+  },
+  {
+    "text": "look",
+    "start": 5.32,
+    "end": 5.58,
+    "id": "w15"
+  },
+  {
+    "text": "at",
+    "start": 5.58,
+    "end": 5.71,
+    "id": "w16"
+  },
+  {
+    "text": "Morocco's",
+    "start": 5.71,
+    "end": 6.3,
+    "id": "w17"
+  },
+  {
+    "text": "team",
+    "start": 6.3,
+    "end": 6.38,
+    "id": "w18"
+  },
+  {
+    "text": "sheet.",
+    "start": 6.57,
+    "end": 7.12,
+    "id": "w19"
+  },
+  {
+    "text": "10",
+    "start": 7.12,
+    "end": 7.58,
+    "id": "w20"
+  },
+  {
+    "text": "players",
+    "start": 7.58,
+    "end": 8.12,
+    "id": "w21"
+  },
+  {
+    "text": "aged",
+    "start": 8.12,
+    "end": 8.42,
+    "id": "w22"
+  },
+  {
+    "text": "21",
+    "start": 8.42,
+    "end": 8.88,
+    "id": "w23"
+  },
+  {
+    "text": "or",
+    "start": 8.88,
+    "end": 9.03,
+    "id": "w24"
+  },
+  {
+    "text": "under,",
+    "start": 9.03,
+    "end": 9.53,
+    "id": "w25"
+  },
+  {
+    "text": "and",
+    "start": 9.53,
+    "end": 9.68,
+    "id": "w26"
+  },
+  {
+    "text": "most",
+    "start": 9.68,
+    "end": 9.91,
+    "id": "w27"
+  },
+  {
+    "text": "of",
+    "start": 9.92,
+    "end": 10,
+    "id": "w28"
+  },
+  {
+    "text": "them",
+    "start": 10,
+    "end": 10.09,
+    "id": "w29"
+  },
+  {
+    "text": "play",
+    "start": 10.39,
+    "end": 10.56,
+    "id": "w30"
+  },
+  {
+    "text": "every",
+    "start": 10.56,
+    "end": 10.88,
+    "id": "w31"
+  },
+  {
+    "text": "week.",
+    "start": 10.88,
+    "end": 11.36,
+    "id": "w32"
+  },
+  {
+    "text": "Zabiri.",
+    "start": 11.41,
+    "end": 12.16,
+    "id": "w33"
+  },
+  {
+    "text": "12",
+    "start": 12.16,
+    "end": 12.62,
+    "id": "w34"
+  },
+  {
+    "text": "La",
+    "start": 12.81,
+    "end": 12.86,
+    "id": "w35"
+  },
+  {
+    "text": "Liga",
+    "start": 12.86,
+    "end": 13.21,
+    "id": "w36"
+  },
+  {
+    "text": "goals.",
+    "start": 13.21,
+    "end": 13.76,
+    "id": "w37"
+  },
+  {
+    "text": "Yassine.",
+    "start": 13.76,
+    "end": 14.72,
+    "id": "w38"
+  },
+  {
+    "text": "13",
+    "start": 14.72,
+    "end": 15.14,
+    "id": "w39"
+  },
+  {
+    "text": "starts",
+    "start": 15.14,
+    "end": 15.56,
+    "id": "w40"
+  },
+  {
+    "text": "from",
+    "start": 15.56,
+    "end": 15.84,
+    "id": "w41"
+  },
+  {
+    "text": "13.",
+    "start": 15.84,
+    "end": 16.35,
+    "id": "w42"
+  },
+  {
+    "text": "And",
+    "start": 16.63,
+    "end": 16.65,
+    "id": "w43"
+  },
+  {
+    "text": "a",
+    "start": 16.65,
+    "end": 16.7,
+    "id": "w44"
+  },
+  {
+    "text": "17-year-old",
+    "start": 16.7,
+    "end": 17.54,
+    "id": "w45"
+  },
+  {
+    "text": "scored",
+    "start": 17.54,
+    "end": 17.92,
+    "id": "w46"
+  },
+  {
+    "text": "the",
+    "start": 17.92,
+    "end": 18.08,
+    "id": "w47"
+  },
+  {
+    "text": "winner.",
+    "start": 18.08,
+    "end": 18.56,
+    "id": "w48"
+  },
+  {
+    "text": "Ivory",
+    "start": 18.61,
+    "end": 18.92,
+    "id": "w49"
+  },
+  {
+    "text": "Coast",
+    "start": 18.96,
+    "end": 19.3,
+    "id": "w50"
+  },
+  {
+    "text": "have",
+    "start": 19.3,
+    "end": 19.58,
+    "id": "w51"
+  },
+  {
+    "text": "a",
+    "start": 19.59,
+    "end": 19.66,
+    "id": "w52"
+  },
+  {
+    "text": "star.",
+    "start": 19.66,
+    "end": 20.15,
+    "id": "w53"
+  },
+  {
+    "text": "Morocco",
+    "start": 20.2,
+    "end": 20.69,
+    "id": "w54"
+  },
+  {
+    "text": "have",
+    "start": 20.69,
+    "end": 20.98,
+    "id": "w55"
+  },
+  {
+    "text": "a",
+    "start": 20.98,
+    "end": 21.05,
+    "id": "w56"
+  },
+  {
+    "text": "generation.",
+    "start": 21.05,
+    "end": 22.08,
+    "id": "w57"
+  },
+  {
+    "text": "Maybe",
+    "start": 22.08,
+    "end": 22.33,
+    "id": "w58"
+  },
+  {
+    "text": "that's",
+    "start": 22.33,
+    "end": 22.63,
+    "id": "w59"
+  },
+  {
+    "text": "the",
+    "start": 22.63,
+    "end": 22.8,
+    "id": "w60"
+  },
+  {
+    "text": "real",
+    "start": 22.8,
+    "end": 23.04,
+    "id": "w61"
+  },
+  {
+    "text": "prize.",
+    "start": 23.04,
+    "end": 23.51,
+    "id": "w62"
+  },
+  {
+    "text": "All",
+    "start": 23.83,
+    "end": 23.84,
+    "id": "w63"
+  },
+  {
+    "text": "10",
+    "start": 23.84,
+    "end": 24.12,
+    "id": "w64"
+  },
+  {
+    "text": "on",
+    "start": 24.17,
+    "end": 24.27,
+    "id": "w65"
+  },
+  {
+    "text": "Scout",
+    "start": 24.27,
+    "end": 24.56,
+    "id": "w66"
+  },
+  {
+    "text": "Gamer.",
+    "start": 24.56,
+    "end": 25.2,
+    "id": "w67"
+  }
+]

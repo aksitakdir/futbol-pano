@@ -1,0 +1,130 @@
+{
+  "article_id": 154,
+  "slug": "the-best-young-central-midfielders-in-world-football-right-now",
+  "title": "The Best Young Central Midfielders in World Football Right Now",
+  "date": "2026-12-08",
+  "taken_at": "2026-12-08T20:22:06.472Z",
+  "verified_as_of": "2026-12-08",
+  "seasons": [
+    "26/27",
+    "2026"
+  ],
+  "players": [
+    {
+      "name": "Aleksandar Pavlović",
+      "from": "brief",
+      "id": 52813467,
+      "hl_name": "Aleksandar Pavlović",
+      "birth_date": "2004-05-03",
+      "profile_club": "FC Bayern Munich",
+      "club": "FC Bayern Munich",
+      "rows": [
+        { "season": "26/27", "club": "FC Bayern Munich", "league": "Bundesliga", "type": "national league", "apps": 11, "starts": 11, "minutes": 904, "goals": 2, "assists": 1 },
+        { "season": "26/27", "club": "FC Bayern Munich", "league": "DFB-Pokal", "type": "national cup", "apps": 3, "starts": 1, "minutes": 122, "goals": 3, "assists": 1 },
+        { "season": "26/27", "club": "FC Bayern Munich", "league": "Franz-Beckenbauer-Supercup", "type": "national cup", "apps": 1, "starts": 1, "minutes": 90, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "FC Bayern Munich", "league": "UEFA Champions League", "type": "international competition", "apps": 3, "starts": 3, "minutes": 270, "goals": 0, "assists": 0 }
+      ]
+    },
+    {
+      "name": "Ayyoub Bouaddi",
+      "from": "brief",
+      "id": 70628922,
+      "hl_name": "Ayyoub Bouaddi",
+      "birth_date": "2007-10-02",
+      "profile_club": "Manchester City",
+      "club": "Manchester City",
+      "rows": [
+        { "season": "26/27", "club": "Manchester City", "league": "Premier League", "type": "national league", "apps": 9, "starts": 5, "minutes": 477, "goals": 0, "assists": 1 },
+        { "season": "26/27", "club": "LOSC Lille", "league": "Ligue 1", "type": "national league", "apps": 0, "starts": 0, "minutes": 0, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "Manchester City", "league": "EFL Cup", "type": "national cup", "apps": 2, "starts": 2, "minutes": 135, "goals": 0, "assists": 1 },
+        { "season": "26/27", "club": "Manchester City", "league": "UEFA Champions League", "type": "international competition", "apps": 4, "starts": 2, "minutes": 217, "goals": 1, "assists": 1 }
+      ]
+    },
+    {
+      "name": "Ngal'ayel Mukau",
+      "from": "brief",
+      "id": 60471432,
+      "hl_name": "Ngal'ayel Mukau",
+      "birth_date": "2004-11-03",
+      "profile_club": "LOSC Lille",
+      "club": "LOSC Lille",
+      "rows": [
+        { "season": "26/27", "club": "LOSC Lille", "league": "Ligue 1", "type": "national league", "apps": 12, "starts": 9, "minutes": 772, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "LOSC Lille", "league": "UEFA Champions League", "type": "international competition", "apps": 5, "starts": 4, "minutes": 360, "goals": 0, "assists": 0 }
+      ]
+    },
+    {
+      "name": "Lucas Bergvall",
+      "from": "brief",
+      "id": 55918030,
+      "hl_name": "Lucas Erik Holger Bergvall",
+      "birth_date": "2006-02-02",
+      "profile_club": "Tottenham Hotspur",
+      "club": "Tottenham Hotspur",
+      "rows": [
+        { "season": "26/27", "club": "Tottenham Hotspur", "league": "Premier League", "type": "national league", "apps": 7, "starts": 2, "minutes": 234, "goals": 1, "assists": 0 },
+        { "season": "26/27", "club": "Tottenham Hotspur", "league": "EFL Cup", "type": "national cup", "apps": 2, "starts": 2, "minutes": 180, "goals": 0, "assists": 0 }
+      ]
+    },
+    {
+      "name": "Tom Bischof",
+      "from": "brief",
+      "id": 52482129,
+      "hl_name": "Tom Bischof",
+      "birth_date": "2005-06-28",
+      "profile_club": "FC Bayern Munich",
+      "club": "FC Bayern Munich",
+      "rows": [
+        { "season": "26/27", "club": "FC Bayern Munich", "league": "Bundesliga", "type": "national league", "apps": 11, "starts": 4, "minutes": 511, "goals": 0, "assists": 3 },
+        { "season": "26/27", "club": "FC Bayern Munich", "league": "DFB-Pokal", "type": "national cup", "apps": 3, "starts": 2, "minutes": 192, "goals": 1, "assists": 1 },
+        { "season": "26/27", "club": "FC Bayern Munich", "league": "Franz-Beckenbauer-Supercup", "type": "national cup", "apps": 1, "starts": 0, "minutes": 1, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "FC Bayern Munich", "league": "UEFA Champions League", "type": "international competition", "apps": 5, "starts": 4, "minutes": 356, "goals": 0, "assists": 1 }
+      ]
+    },
+    {
+      "name": "Senny Mayulu",
+      "from": "brief",
+      "id": 65883930,
+      "hl_name": "Senny Mayulu",
+      "birth_date": "2006-05-17",
+      "profile_club": "Paris Saint-Germain",
+      "club": "Paris Saint-Germain",
+      "rows": [
+        { "season": "26/27", "club": "Paris Saint-Germain", "league": "Ligue 1", "type": "national league", "apps": 7, "starts": 5, "minutes": 419, "goals": 4, "assists": 2 },
+        { "season": "26/27", "club": "Paris Saint-Germain", "league": "Trophée des Champions", "type": "national cup", "apps": 1, "starts": 0, "minutes": 20, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "Paris Saint-Germain", "league": "UEFA Champions League", "type": "international competition", "apps": 4, "starts": 2, "minutes": 165, "goals": 1, "assists": 1 },
+        { "season": "26/27", "club": "Paris Saint-Germain", "league": "UEFA Super Cup", "type": "international competition", "apps": 1, "starts": 0, "minutes": 3, "goals": 0, "assists": 0 }
+      ]
+    },
+    {
+      "name": "Antoni Milambo",
+      "from": "brief",
+      "id": 51442391,
+      "hl_name": "Antoni-Djibu Milambo",
+      "birth_date": "2005-04-03",
+      "profile_club": "Brentford FC",
+      "club": "FC Brentford U21",
+      "rows": [
+        { "season": "26/27", "club": "Brentford FC", "league": "Premier League", "type": "national league", "apps": 0, "starts": 0, "minutes": 0, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "FC Brentford U21", "league": "Premier League 2", "type": "national league", "apps": 1, "starts": 1, "minutes": 45, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "FC Brentford U21", "league": "Premier League Cup", "type": "national cup", "apps": 1, "starts": 1, "minutes": 46, "goals": 1, "assists": 0 },
+        { "season": "26/27", "club": "Brentford FC", "league": "EFL Cup", "type": "national cup", "apps": 0, "starts": 0, "minutes": 0, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "FC Brentford U21", "league": "EFL Trophy", "type": "national cup", "apps": 1, "starts": 1, "minutes": 45, "goals": 0, "assists": 0 }
+      ]
+    },
+    {
+      "name": "Noah Sadiki",
+      "from": "brief",
+      "id": 58818445,
+      "hl_name": "Noah Junior Sadiki",
+      "birth_date": "2004-12-17",
+      "profile_club": "Sunderland AFC",
+      "club": "Sunderland AFC",
+      "rows": [
+        { "season": "26/27", "club": "Sunderland AFC", "league": "Premier League", "type": "national league", "apps": 14, "starts": 14, "minutes": 1199, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "Sunderland AFC", "league": "EFL Cup", "type": "national cup", "apps": 0, "starts": 0, "minutes": 0, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "Sunderland AFC", "league": "UEFA Europa League", "type": "international competition", "apps": 5, "starts": 3, "minutes": 297, "goals": 1, "assists": 0 }
+      ]
+    }
+  ]
+}

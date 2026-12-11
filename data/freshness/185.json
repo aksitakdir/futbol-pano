@@ -1,0 +1,27 @@
+{
+  "article_id": 185,
+  "slug": "alphadjo-cisse-ten-goals-for-milan-at-20-and-a-66-in-fc-27",
+  "title": "Alphadjo Cissè: Ten Goals for Milan at 20, and a 66 in FC 27",
+  "date": "2026-12-08",
+  "taken_at": "2026-12-08T19:32:00.213Z",
+  "verified_as_of": "2026-12-08",
+  "seasons": [
+    "26/27",
+    "2026"
+  ],
+  "players": [
+    {
+      "name": "Alphadjo Cissè",
+      "from": "brief",
+      "id": 57815254,
+      "hl_name": "Alphadjo Cissè",
+      "birth_date": "2006-10-22",
+      "profile_club": "AC Milan",
+      "club": "AC Milan",
+      "rows": [
+        { "season": "26/27", "club": "AC Milan", "league": "Serie A", "type": "national league", "apps": 12, "starts": 5, "minutes": 497, "goals": 6, "assists": 0 },
+        { "season": "26/27", "club": "AC Milan", "league": "UEFA Europa League", "type": "international competition", "apps": 5, "starts": 5, "minutes": 337, "goals": 4, "assists": 0 }
+      ]
+    }
+  ]
+}
