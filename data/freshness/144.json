@@ -1,0 +1,121 @@
+{
+  "article_id": 144,
+  "slug": "spain-s-best-young-footballers-the-ones-you-have-not-heard-of-yet",
+  "title": "The Best Young Spanish Players Beyond the Famous Names",
+  "date": "2026-12-12",
+  "taken_at": "2026-12-11T22:13:27.532Z",
+  "verified_as_of": "2026-12-12",
+  "seasons": [
+    "26/27",
+    "2026"
+  ],
+  "players": [
+    {
+      "name": "Jorge Salinas",
+      "from": "brief",
+      "id": 77677663,
+      "hl_name": "Jorge Salinas Viadero",
+      "birth_date": "2007-04-03",
+      "profile_club": "Racing Santander",
+      "club": "Racing Santander",
+      "rows": [
+        { "season": "26/27", "club": "Racing Santander", "league": "LaLiga", "type": "national league", "apps": 14, "starts": 13, "minutes": 1113, "goals": 0, "assists": 2 },
+        { "season": "26/27", "club": "Racing Santander", "league": "Copa del Rey", "type": "national cup", "apps": 1, "starts": 0, "minutes": 29, "goals": 0, "assists": 1 }
+      ]
+    },
+    {
+      "name": "Jon Martín",
+      "from": "brief",
+      "id": 65216907,
+      "hl_name": "Jon Martín Vicente",
+      "birth_date": "2006-04-23",
+      "profile_club": "Real Sociedad",
+      "club": "Real Sociedad",
+      "rows": [
+        { "season": "26/27", "club": "Real Sociedad", "league": "LaLiga", "type": "national league", "apps": 14, "starts": 13, "minutes": 1148, "goals": 1, "assists": 1 },
+        { "season": "26/27", "club": "Real Sociedad", "league": "UEFA Europa League", "type": "international competition", "apps": 5, "starts": 4, "minutes": 386, "goals": 0, "assists": 0 }
+      ]
+    },
+    {
+      "name": "Marc Bernal",
+      "from": "brief",
+      "id": 69776910,
+      "hl_name": "Marc Bernal Casas",
+      "birth_date": "2007-05-26",
+      "profile_club": "FC Barcelona",
+      "club": "FC Barcelona",
+      "rows": [
+        { "season": "26/27", "club": "FC Barcelona", "league": "LaLiga", "type": "national league", "apps": 11, "starts": 5, "minutes": 520, "goals": 0, "assists": 2 },
+        { "season": "26/27", "club": "FC Barcelona", "league": "UEFA Champions League", "type": "international competition", "apps": 5, "starts": 1, "minutes": 169, "goals": 0, "assists": 0 }
+      ]
+    },
+    {
+      "name": "Jesús Rodríguez",
+      "from": "brief",
+      "id": 71349236,
+      "hl_name": "Jesús Rodríguez Caraballo",
+      "birth_date": "2005-11-21",
+      "profile_club": "Como 1907",
+      "club": "Como 1907",
+      "rows": [
+        { "season": "26/27", "club": "Como 1907", "league": "Serie A", "type": "national league", "apps": 4, "starts": 1, "minutes": 175, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "Como 1907", "league": "Italy Cup", "type": "national cup", "apps": 0, "starts": 0, "minutes": 0, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "Como 1907", "league": "UEFA Champions League", "type": "international competition", "apps": 1, "starts": 0, "minutes": 67, "goals": 0, "assists": 0 }
+      ]
+    },
+    {
+      "name": "Jan Virgili",
+      "from": "brief",
+      "id": 79091082,
+      "hl_name": "Jan Virgili Tenas",
+      "birth_date": "2006-07-26",
+      "profile_club": "Club Brugge KV",
+      "club": "Club Brugge KV",
+      "rows": [
+        { "season": "26/27", "club": "Club Brugge KV", "league": "Jupiler Pro League", "type": "national league", "apps": 10, "starts": 5, "minutes": 483, "goals": 2, "assists": 1 },
+        { "season": "26/27", "club": "Club Brugge KV", "league": "Croky Cup", "type": "national cup", "apps": 2, "starts": 1, "minutes": 103, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "Club Brugge KV", "league": "UEFA Champions League", "type": "international competition", "apps": 4, "starts": 4, "minutes": 278, "goals": 0, "assists": 1 }
+      ]
+    },
+    {
+      "name": "Mella",
+      "from": "brief",
+      "id": 54051074,
+      "hl_name": "David Mella Boullón",
+      "birth_date": "2005-05-23",
+      "profile_club": "Deportivo A Coruña",
+      "club": "Deportivo A Coruña",
+      "rows": [
+        { "season": "26/27", "club": "Deportivo A Coruña", "league": "LaLiga", "type": "national league", "apps": 9, "starts": 7, "minutes": 505, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "Deportivo A Coruña", "league": "Copa del Rey", "type": "national cup", "apps": 2, "starts": 0, "minutes": 40, "goals": 0, "assists": 0 }
+      ]
+    },
+    {
+      "name": "Antoñito Cordero",
+      "from": "brief",
+      "id": 70513485,
+      "hl_name": "Antonio José Cordero Campillo",
+      "birth_date": "2006-11-14",
+      "profile_club": "Cádiz CF",
+      "club": "Cádiz CF",
+      "rows": [
+        { "season": "26/27", "club": "Cádiz CF", "league": "LaLiga2", "type": "national league", "apps": 17, "starts": 15, "minutes": 1292, "goals": 6, "assists": 4 },
+        { "season": "26/27", "club": "Cádiz CF", "league": "Copa del Rey", "type": "national cup", "apps": 0, "starts": 0, "minutes": 0, "goals": 0, "assists": 0 }
+      ]
+    },
+    {
+      "name": "Samu Aghehowa",
+      "from": "player_name",
+      "id": null,
+      "error": "ambiguous",
+      "candidates": [
+        "Samuel Omorodion Aghehowa (#57739262)",
+        "Samuel Rodríguez Noya (#19776428)",
+        "Fábio Samuel Amorim da Silva (#6649937)",
+        "Samuel António Silva (#20969599)",
+        "Samuel Brás de Ceita (#68884165)",
+        "Samuel Antonio Ramos Linares (#29945027)"
+      ]
+    }
+  ]
+}
