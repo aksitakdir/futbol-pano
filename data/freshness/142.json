@@ -1,0 +1,128 @@
+{
+  "article_id": 142,
+  "slug": "france-s-best-young-footballers-the-depth-no-other-nation-has",
+  "title": "France's Best Young Footballers: The Depth No Other Nation Has",
+  "date": "2026-12-12",
+  "taken_at": "2026-12-11T22:58:08.994Z",
+  "verified_as_of": "2026-12-12",
+  "seasons": [
+    "26/27",
+    "2026"
+  ],
+  "players": [
+    {
+      "name": "Jaydee Canvot",
+      "from": "brief",
+      "id": 66454353,
+      "hl_name": "Jaydee Canvot",
+      "birth_date": "2006-07-29",
+      "profile_club": "Crystal Palace",
+      "club": "Crystal Palace",
+      "rows": [
+        { "season": "26/27", "club": "Crystal Palace", "league": "Premier League", "type": "national league", "apps": 11, "starts": 10, "minutes": 917, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "Crystal Palace", "league": "EFL Cup", "type": "national cup", "apps": 0, "starts": 0, "minutes": 0, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "Crystal Palace", "league": "UEFA Europa League", "type": "international competition", "apps": 5, "starts": 4, "minutes": 365, "goals": 0, "assists": 0 }
+      ]
+    },
+    {
+      "name": "Désiré Doué",
+      "from": "brief",
+      "id": 55227501,
+      "hl_name": "Désiré Doué",
+      "birth_date": "2005-06-03",
+      "profile_club": "Paris Saint-Germain",
+      "club": "Paris Saint-Germain",
+      "rows": [
+        { "season": "26/27", "club": "Paris Saint-Germain", "league": "Ligue 1", "type": "national league", "apps": 10, "starts": 7, "minutes": 570, "goals": 2, "assists": 1 },
+        { "season": "26/27", "club": "Paris Saint-Germain", "league": "Trophée des Champions", "type": "national cup", "apps": 1, "starts": 1, "minutes": 90, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "Paris Saint-Germain", "league": "UEFA Champions League", "type": "international competition", "apps": 3, "starts": 3, "minutes": 218, "goals": 3, "assists": 2 },
+        { "season": "26/27", "club": "Paris Saint-Germain", "league": "UEFA Super Cup", "type": "international competition", "apps": 1, "starts": 1, "minutes": 87, "goals": 1, "assists": 1 }
+      ]
+    },
+    {
+      "name": "Warren Zaïre-Emery",
+      "from": "brief",
+      "id": 54201931,
+      "hl_name": "Warren Zaïre-Emery",
+      "birth_date": "2006-03-08",
+      "profile_club": "Paris Saint-Germain",
+      "club": "Paris Saint-Germain",
+      "rows": [
+        { "season": "26/27", "club": "Paris Saint-Germain", "league": "Ligue 1", "type": "national league", "apps": 13, "starts": 12, "minutes": 1018, "goals": 0, "assists": 1 },
+        { "season": "26/27", "club": "Paris Saint-Germain", "league": "Trophée des Champions", "type": "national cup", "apps": 1, "starts": 1, "minutes": 82, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "Paris Saint-Germain", "league": "UEFA Champions League", "type": "international competition", "apps": 4, "starts": 2, "minutes": 217, "goals": 0, "assists": 1 },
+        { "season": "26/27", "club": "Paris Saint-Germain", "league": "UEFA Super Cup", "type": "international competition", "apps": 1, "starts": 1, "minutes": 90, "goals": 0, "assists": 0 }
+      ]
+    },
+    {
+      "name": "Jérémy Jacquet",
+      "from": "brief",
+      "id": 59189550,
+      "hl_name": "Jérémy Jacquet",
+      "birth_date": "2005-07-13",
+      "profile_club": "Liverpool FC",
+      "club": "Liverpool FC",
+      "rows": [
+        { "season": "26/27", "club": "Liverpool FC", "league": "Premier League", "type": "national league", "apps": 14, "starts": 14, "minutes": 1225, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "Liverpool FC", "league": "EFL Cup", "type": "national cup", "apps": 2, "starts": 0, "minutes": 63, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "Liverpool FC", "league": "UEFA Champions League", "type": "international competition", "apps": 6, "starts": 6, "minutes": 496, "goals": 0, "assists": 0 }
+      ]
+    },
+    {
+      "name": "Senny Mayulu",
+      "from": "brief",
+      "id": 65883930,
+      "hl_name": "Senny Mayulu",
+      "birth_date": "2006-05-17",
+      "profile_club": "Paris Saint-Germain",
+      "club": "Paris Saint-Germain",
+      "rows": [
+        { "season": "26/27", "club": "Paris Saint-Germain", "league": "Ligue 1", "type": "national league", "apps": 7, "starts": 5, "minutes": 419, "goals": 4, "assists": 2 },
+        { "season": "26/27", "club": "Paris Saint-Germain", "league": "Trophée des Champions", "type": "national cup", "apps": 1, "starts": 0, "minutes": 20, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "Paris Saint-Germain", "league": "UEFA Champions League", "type": "international competition", "apps": 5, "starts": 3, "minutes": 226, "goals": 1, "assists": 1 },
+        { "season": "26/27", "club": "Paris Saint-Germain", "league": "UEFA Super Cup", "type": "international competition", "apps": 1, "starts": 0, "minutes": 3, "goals": 0, "assists": 0 }
+      ]
+    },
+    {
+      "name": "Leny Yoro",
+      "from": "brief",
+      "id": 55218324,
+      "hl_name": "Leny Yoro",
+      "birth_date": "2005-11-13",
+      "profile_club": "Manchester United",
+      "club": "Manchester United",
+      "rows": [
+        { "season": "26/27", "club": "Manchester United", "league": "Premier League", "type": "national league", "apps": 11, "starts": 9, "minutes": 633, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "Manchester United", "league": "EFL Cup", "type": "national cup", "apps": 1, "starts": 1, "minutes": 90, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "Manchester United", "league": "UEFA Champions League", "type": "international competition", "apps": 4, "starts": 4, "minutes": 344, "goals": 0, "assists": 0 }
+      ]
+    },
+    {
+      "name": "Ethan Mbappé",
+      "from": "brief",
+      "id": 62192361,
+      "hl_name": "Ethan Mbappé Lottin",
+      "birth_date": "2006-12-29",
+      "profile_club": "LOSC Lille",
+      "club": "LOSC Lille",
+      "rows": [
+        { "season": "26/27", "club": "LOSC Lille", "league": "Ligue 1", "type": "national league", "apps": 12, "starts": 10, "minutes": 735, "goals": 2, "assists": 1 },
+        { "season": "26/27", "club": "LOSC Lille", "league": "UEFA Champions League", "type": "international competition", "apps": 2, "starts": 2, "minutes": 133, "goals": 0, "assists": 2 }
+      ]
+    },
+    {
+      "name": "Rayan Fofana",
+      "from": "brief",
+      "id": 71416373,
+      "hl_name": "Rayan Fofana",
+      "birth_date": "2006-02-12",
+      "profile_club": "Le Havre AC",
+      "club": "Le Havre AC",
+      "rows": [
+        { "season": "26/27", "club": "Le Havre AC", "league": "Ligue 1", "type": "national league", "apps": 10, "starts": 5, "minutes": 507, "goals": 2, "assists": 2 },
+        { "season": "26/27", "club": "RC Lens", "league": "Ligue 1", "type": "national league", "apps": 0, "starts": 0, "minutes": 0, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "RC Lens", "league": "Trophée des Champions", "type": "national cup", "apps": 1, "starts": 0, "minutes": 15, "goals": 0, "assists": 0 }
+      ]
+    }
+  ]
+}
