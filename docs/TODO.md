@@ -26,7 +26,7 @@ Reel'ler ayrı mantık: CTA/keşif için A grubundan (`docs/ARTICLE-THESES.md` s
 | Pzt 14 Ara | GSC yeniden ölçüm (sahip export alır: 7g + 28g + 3a) | ölçüm | 8 Ara canonical + CB/Strikers giriş değişikliği |
 | ~~Sal 15 Ara~~ | **#144 İspanya tazeleme: YAPILDI 12 Ara** (--significant). 21 ve altı korundu; Salinas, Jon Martín, Virgili girdi; Samu, Fer López, Fresneda "Graduated" bölümünde. Brief: `data/updates/refresh-144/144-brief-2026-12-12.json` | ülke | 28 gün sonra (~9 Oca) GSC ile ölç |
 | ~~Cum 18 Ara~~ | **#142 Fransa tazeleme: YAPILDI 12 Ara** (--significant). 21 ve altı; Jacquet, Ethan Mbappé, Canvot, Fofana girdi; Cherki "Graduated", Ndjantou ve Vaz "Lost Ground". Yoro 5 Ara'da sakatlandı (en az 6 hafta). Brief: `data/updates/refresh-142/142-brief-2026-12-12.json` | ülke | 28 gün sonra (~9 Oca) GSC ile ölç |
-| **Sal 22 Ara** | **#133 Almanya tazeleme** (Temmuz'dan beri dokunulmadı) | ülke | 89 tıklama; "germany/german" 3. ülke sorgusu |
+| ~~Sal 22 Ara~~ | **#133 Almanya: BAŞTAN YAZILDI 12 Ara** (--significant). Dünya Kupası son 32 (Paraguay) + Klopp çerçevesi; 21 ve altı 8 oyuncu (Baum, Karl, El Mala, Mohya, Coulibaly, Jeltsch, Bischof, Ibrahimović); Wirtz, Musiala, Pavlović, Woltemade "Graduated". Brief: `data/updates/refresh-133/133-brief-2026-12-12.json` | ülke | 28 gün sonra (~9 Oca) GSC ile ölç |
 | ~23 Ara | Arjantin giriş cümlesi ölçümü (25 Kas değişikliği, 28 gün) | ölçüm | en güçlü ülke sorgusu (1.727 gösterim) |
 | **Sal 29 Ara** | **Born in January** (#182, pending, kart yok). Ayın tek deneme yazısı: tür kanıtlanmadı, 28 günde ölçülür | veri (deneme) | — |
 | **Oca 1. hafta** | **#141 Japonya tazeleme** (Temmuz verisi) | ülke | 74 tıklama, 3.696 gösterim |
