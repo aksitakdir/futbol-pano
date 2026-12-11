@@ -1,0 +1,100 @@
+{
+  "article_id": 141,
+  "slug": "japan-s-best-young-footballers-the-deepest-generation-yet",
+  "title": "Japanese Wonderkids: Japan's Best Young Footballers Right Now",
+  "date": "2026-12-12",
+  "taken_at": "2026-12-11T23:50:11.457Z",
+  "verified_as_of": "2026-12-12",
+  "seasons": [
+    "26/27",
+    "2026"
+  ],
+  "players": [
+    {
+      "name": "Yudai Shimamoto",
+      "from": "brief",
+      "id": 79775976,
+      "hl_name": "Yudai Shimamoto",
+      "birth_date": "2006-10-26",
+      "profile_club": "Shimizu S-Pulse",
+      "club": "Shimizu S-Pulse",
+      "rows": [
+        { "season": "26/27", "club": "Shimizu S-Pulse", "league": "J1 League", "type": "national league", "apps": 16, "starts": 11, "minutes": 1029, "goals": 1, "assists": 1 },
+        { "season": "2026", "club": "Shimizu S-Pulse", "league": "Emperor's Cup", "type": "national cup", "apps": 1, "starts": 0, "minutes": 55, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "Shimizu S-Pulse", "league": "J. League Cup", "type": "national cup", "apps": 1, "starts": 1, "minutes": 85, "goals": 0, "assists": 1 },
+        { "season": "2026", "club": "Shimizu S-Pulse", "league": "J1 100 Year Vision League", "type": "national cup", "apps": 12, "starts": 10, "minutes": 831, "goals": 3, "assists": 0 }
+      ]
+    },
+    {
+      "name": "Shunsuke Saito",
+      "from": "brief",
+      "id": 73604363,
+      "hl_name": "Shunsuke Saito",
+      "birth_date": "2005-04-26",
+      "profile_club": "KVC Westerlo",
+      "club": "KVC Westerlo",
+      "rows": [
+        { "season": "26/27", "club": "KVC Westerlo", "league": "Jupiler Pro League", "type": "national league", "apps": 13, "starts": 12, "minutes": 948, "goals": 6, "assists": 1 },
+        { "season": "26/27", "club": "KVC Westerlo", "league": "Croky Cup", "type": "national cup", "apps": 2, "starts": 2, "minutes": 180, "goals": 2, "assists": 1 }
+      ]
+    },
+    {
+      "name": "Nelson Ishiwatari",
+      "from": "brief",
+      "id": 57431108,
+      "hl_name": "Nelson Ishiwatari",
+      "birth_date": "2005-05-10",
+      "profile_club": "Sint-Truidense VV",
+      "club": "Sint-Truidense VV",
+      "rows": [
+        { "season": "26/27", "club": "Sint-Truidense VV", "league": "Jupiler Pro League", "type": "national league", "apps": 12, "starts": 8, "minutes": 754, "goals": 2, "assists": 2 },
+        { "season": "26/27", "club": "Sint-Truidense VV", "league": "Croky Cup", "type": "national cup", "apps": 2, "starts": 2, "minutes": 180, "goals": 0, "assists": 0 },
+        { "season": "2026", "club": "Cerezo Osaka", "league": "J1 100 Year Vision League", "type": "national cup", "apps": 17, "starts": 14, "minutes": 1277, "goals": 0, "assists": 3 },
+        { "season": "26/27", "club": "Sint-Truidense VV", "league": "UEFA Conference League", "type": "international competition", "apps": 5, "starts": 5, "minutes": 439, "goals": 1, "assists": 1 },
+        { "season": "26/27", "club": "Sint-Truidense VV", "league": "UEFA Europa League Qualifying", "type": "international competition", "apps": 2, "starts": 2, "minutes": 151, "goals": 0, "assists": 0 }
+      ]
+    },
+    {
+      "name": "Keita Kosugi",
+      "from": "brief",
+      "id": 68230183,
+      "hl_name": "Keita Kosugi",
+      "birth_date": "2006-03-18",
+      "profile_club": "Eintracht Frankfurt",
+      "club": "Eintracht Frankfurt",
+      "rows": [
+        { "season": "26/27", "club": "Eintracht Frankfurt", "league": "Bundesliga", "type": "national league", "apps": 8, "starts": 8, "minutes": 630, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "Eintracht Frankfurt", "league": "DFB-Pokal", "type": "national cup", "apps": 2, "starts": 1, "minutes": 130, "goals": 0, "assists": 3 }
+      ]
+    },
+    {
+      "name": "Kazunari Kita",
+      "from": "brief",
+      "id": 66145555,
+      "hl_name": "Kazunari Kita",
+      "birth_date": "2005-09-16",
+      "profile_club": "Real Sociedad B",
+      "club": "Real Sociedad B",
+      "rows": [
+        { "season": "26/27", "club": "Real Sociedad B", "league": "LaLiga2", "type": "national league", "apps": 14, "starts": 14, "minutes": 1173, "goals": 1, "assists": 0 },
+        { "season": "26/27", "club": "Real Sociedad", "league": "LaLiga", "type": "national league", "apps": 0, "starts": 0, "minutes": 0, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "Real Sociedad B", "league": "Premier League International Cup U21", "type": "international competition", "apps": 0, "starts": 0, "minutes": 0, "goals": 0, "assists": 0 }
+      ]
+    },
+    {
+      "name": "Yotaro Nakajima",
+      "from": "brief",
+      "id": 68231632,
+      "hl_name": "Yotaro Nakajima",
+      "birth_date": "2006-04-22",
+      "profile_club": "Sanfrecce Hiroshima",
+      "club": "Sanfrecce Hiroshima",
+      "rows": [
+        { "season": "26/27", "club": "Sanfrecce Hiroshima", "league": "J1 League", "type": "national league", "apps": 16, "starts": 13, "minutes": 843, "goals": 0, "assists": 1 },
+        { "season": "2026", "club": "Sanfrecce Hiroshima", "league": "Emperor's Cup", "type": "national cup", "apps": 2, "starts": 2, "minutes": 135, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "Sanfrecce Hiroshima", "league": "J. League Cup", "type": "national cup", "apps": 2, "starts": 2, "minutes": 121, "goals": 0, "assists": 0 },
+        { "season": "2026", "club": "Sanfrecce Hiroshima", "league": "J1 100 Year Vision League", "type": "national cup", "apps": 8, "starts": 4, "minutes": 303, "goals": 0, "assists": 0 }
+      ]
+    }
+  ]
+}

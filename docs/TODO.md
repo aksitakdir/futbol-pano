@@ -29,7 +29,7 @@ Reel'ler ayrı mantık: CTA/keşif için A grubundan (`docs/ARTICLE-THESES.md` s
 | ~~Sal 22 Ara~~ | **#133 Almanya: BAŞTAN YAZILDI 12 Ara** (--significant). Dünya Kupası son 32 (Paraguay) + Klopp çerçevesi; 21 ve altı 8 oyuncu (Baum, Karl, El Mala, Mohya, Coulibaly, Jeltsch, Bischof, Ibrahimović); Wirtz, Musiala, Pavlović, Woltemade "Graduated". Brief: `data/updates/refresh-133/133-brief-2026-12-12.json` | ülke | 28 gün sonra (~9 Oca) GSC ile ölç |
 | ~23 Ara | Arjantin giriş cümlesi ölçümü (25 Kas değişikliği, 28 gün) | ölçüm | en güçlü ülke sorgusu (1.727 gösterim) |
 | **Sal 29 Ara** | **Born in January** (#182, pending, kart yok). Ayın tek deneme yazısı: tür kanıtlanmadı, 28 günde ölçülür | veri (deneme) | — |
-| **Oca 1. hafta** | **#141 Japonya tazeleme** (Temmuz verisi) | ülke | 74 tıklama, 3.696 gösterim |
+| ~~Oca 1. hafta~~ | **#141 Japonya tazeleme: YAPILDI 12 Ara** (--significant). 21 ve altı 6 oyuncu (Shimamoto, Saito, Ishiwatari, Kosugi, Kita, Nakajima); Suzuki, Takai, Fukui "Graduated"; Ichihara, Hiraga, Sato "Lost Ground". Brief: `data/updates/refresh-141/141-brief-2026-12-12.json` | ülke | 28 gün sonra (~9 Oca) GSC ile ölç |
 | **Oca 2. hafta** | **Yeni ülke listesi #1** (sahip seçer: Belçika / ABD / Hırvatistan / Danimarka / Kolombiya / Uruguay) | ülke (yeni) | tür ortalaması 89 tıklama/sayfa |
 | **Oca 2. hafta** | **#169 Defenders tazeleme** (29 Eki verisi) | mevki | 49 tıklama; "best young defenders" 1.226 gösterim |
 | **Oca 3. hafta** | **Yeni ülke listesi #2** · **#168 Wingers tazeleme** (savı B: puan ≥75 ile seçilmiş küme, futbol savıyla yeniden kurulur) | ülke · mevki | — |
