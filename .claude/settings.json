@@ -9,6 +9,15 @@
             "command": "node \"$CLAUDE_PROJECT_DIR/scripts/kit-check.mjs\" --hook"
           }
         ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/scripts/reel-gate.mjs\""
+          }
+        ]
       }
     ]
   }

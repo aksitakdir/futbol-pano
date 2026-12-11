@@ -64,3 +64,5 @@ reels/*/.hyperframes/
 reels/*/node_modules/
 reels/*/assets/src/
 reels/*/_v2/
+reels/*/_rejected-*/
+media/

@@ -83,12 +83,18 @@ Rules that follow from it:
 
 Reels and post kits follow the house standard in `video/out/ready-to-post/POSTS.md` (header + latest section),
 `docs/SOCIAL-STRATEGY.md` §8 (visual identity) and §10.6c (UTM). Use the `social-kit` skill. Every kit ends with
-`node scripts/kit-check.mjs <name> [--project reels/<dir>]`, which exits non-zero on: missing Instagram 9:16 / X 16:9
-files or covers, loudness outside -21..-12 LUFS, a link in the X main post or in a reply line, an untagged
+`node scripts/kit-check.mjs <name>`, which exits non-zero on: missing Instagram 9:16 / X 16:9
+files or covers, an Instagram reel that is not a perfect loop (first vs last frame, unless POSTS.md says "No loop: <reason>"), a picture that sits still for 2 s, an ending that fades out, loudness outside -21..-12 LUFS, a link in the X main post or in a reply line, an untagged
 scoutgamer.com link, a hashtag count off the standard, no Valid-until or AI label, copy for platforms we are not on
-(Instagram and X only), fonts outside Space Grotesk / Inter Tight / IBM Plex Mono. A PreToolUse hook in
-`.claude/settings.json` runs it before any kit file is sent and blocks video files from `social-out/`.
-Added 2026-12-08 after the Netherlands reel shipped breaking most of these rules.
+(Instagram and X only), fonts outside Space Grotesk / Inter Tight / IBM Plex Mono, an on-screen "AI-generated" band,
+and a reel without the canonical brand frame (`reels/_brand/`, installed by `scripts/reel-brand.mjs`, on screen for the whole film) or without "scoutgamer.com" on screen, a REVIEW.md without `Brand zone clear: yes <date>` (nothing may touch the frame; `scripts/brand-zone-sheet.mjs`), a source project (`Project: reels/<dir>` in the POSTS.md section) without `BRIEF.md` (claim, frame 0, seam hit,
+the brand voice Brian, the owner's approval date) or `REVIEW.md` (the owner's OK on the render). PreToolUse hooks in
+`.claude/settings.json` run it before any kit file is sent, block video files from `social-out/`, and
+(`scripts/reel-gate.mjs`) refuse a HyperFrames render until the brief is approved.
+Added 2026-12-08 after the Netherlands reel shipped breaking most of these rules; the creative half (brief, voice,
+motion, review) on 2026-12-09 after the Cissè reel passed every packaging rule and was still empty.
+The brand frame on 2026-12-11: the move to HyperFrames had silently dropped the Remotion template's site name and
+section label from three reels in a row.
 
 ## Layout
 

@@ -17,6 +17,33 @@ written down and none was read.
 3. `docs/CONTENT-STRATEGY-V2.md` §5.3 (AI images of real players) and the memory notes on reels
    (format, loop craft, AI player images, video reply lines, UTM, read-standards-first).
 
+## 0b. Discuss the piece with the owner first
+
+Every reel gets its own visual world, derived from that article's own dynamics, and every piece is discussed
+on its own content before anything is built (owner, 8 Dec 2026). Bring a short note: the article's dynamic in
+one line, what the reel should make the viewer feel or ask, 2–3 candidate worlds that dramatise exactly that
+dynamic (each must fail the test "would it fit another piece just as well?"), and the facts the reel would
+carry. Build only after the owner has picked or reshaped one.
+
+## 0c. Write BRIEF.md and get the owner's OK (a render is blocked without it)
+
+`scripts/reel-gate.mjs` (PreToolUse hook on Bash) refuses any HyperFrames render until `reels/<dir>/BRIEF.md`
+has these lines, and kit-check checks them again at packaging:
+
+```
+Claim: <the article's own thesis, quoted from its lead/callout/verdict — the reel carries it, it does not invent a new angle; never a game-card number>
+Frame 0: <the hook text on the first frame: the claim, not a bare number>
+Seam hit: <what lands as the loop closes: a stamp/drop/flip, never a fade or a trailing line>
+World: <the device derived from the article's dynamic>
+Voice: Brian (nPczCjzI2devNBz1zQrb)      # the brand voice; "none" for a music-only reel; any other voice is the owner's call
+Motion floor: <what this reel does at least as well as the previous one: custom device, cutouts on depth layers, beat-locked hits>
+Approved by owner: YYYY-MM-DD            # only the owner's OK in chat counts; never write it yourself ahead of that
+```
+
+Constants that came out of the rejected Cissè reel (9 Dec 2026): a claim on frame 0 and a payoff hit at the seam;
+Brian's voice; no on-screen "AI-generated" band (disclosure = the platform AI label + the caption and first reply);
+the previous reel's motion design is the floor, not an option; something changes every 2 s (kit-check measures it).
+
 ## 1. Facts
 
 Every name, number and club comes from the published article (read it from the database or the live page)
@@ -24,18 +51,37 @@ and is dated. A "Valid until" block lists the games that would make a line stale
 
 ## 2. Picture and sound (HyperFrames + ElevenLabs)
 
+- Perfect loop is required: the last frame is the first frame, the music loops on a bar line, the voice hands its last line into its first; kit-check measures it.
 - Vertical 9:16 full-bleed plates (extend 16:9 art to 9:16; never letterbox), text inside the safe zone
   (y 288–1248, x 120–888), perfect loop when the piece allows, music as the clock, effects on visible actions.
-- Brand: Space Grotesk (display), Inter Tight (body), IBM Plex Mono (labels); the Scout Gamer lockup on screen;
-  the §8 frame (top stripe #00d4aa→#22d3ee→#FFB81C, leg label such as THE LIST / CARD VS REALITY).
+- Brand: Space Grotesk (display), Inter Tight (body), IBM Plex Mono (labels).
+- **The brand frame is not optional and not hand-built.** Install it first: `node scripts/reel-brand.mjs reels/<dir> --tag LISTS`
+  (the article's site section: LISTS, RADAR, TACTICS LAB, TRANSFERS…) and mount the host it prints for the whole film. It is
+  the Remotion template's frame (SG badge + "Scout Gamer" top-left, the section top-right) at the old safe positions, from one
+  canonical file in `reels/_brand/`; the X cut mounts `brand-frame-wide.html`. kit-check refuses a reel without an exact copy.
+  It was lost when the reels moved to HyperFrames (6 Dec) and nobody noticed for three reels.
+- **The brand frame's clear zone belongs to the frame** (9:16: y 90–250; 16:9: y 30–150; full width). No headline, sticker,
+  stat, and no head or hair breaking out of a picture may enter it, not even in passing during an entrance: entrances come from
+  below or the side, never down through the top. Before review run `node scripts/brand-zone-sheet.mjs <file.mp4>` on the
+  Instagram and the X file, look at every strip, and write `Brand zone clear: yes YYYY-MM-DD` in REVIEW.md (kit-check requires it;
+  owner rule, 11 Dec 2026).
+- The closing card names the article (its title), dates it (FIGURES AS OF …) and shows **scoutgamer.com**; a running line
+  with the address (an LED board, a ticker) is the default for list pieces. kit-check refuses a reel that never shows the address.
 - Loudness -16..-14 LUFS target (gate allows -21..-12).
 - Two renders: Instagram 1080×1920 and X 1920×1080 (recomposed, not cropped).
+
+## 2b. The owner watches it before it is packaged
+
+Send the rendered reel from `reels/<dir>/out/` together with the previous reel, and say what this one does
+better. Nothing goes into `video/out/ready-to-post/` until the owner says OK; then write `reels/<dir>/REVIEW.md`
+with `Owner OK: YYYY-MM-DD` and what he asked to change. kit-check refuses a kit without it.
 
 ## 3. Package (exact names)
 
 In `video/out/ready-to-post/`:
 `scoutgamer-<name>-instagram.mp4`, `scoutgamer-<name>-instagram-cover.png` (1080×1920),
 `scoutgamer-<name>-x.mp4`, `scoutgamer-<name>-x-cover.png` (1920×1080), and a new `## ` section in POSTS.md with:
+- a line `Project: reels/<dir>` (kit-check finds the brief, review and source through it)
 - `### Instagram Reel (5 hashtags)` — code block, exactly 5 hashtags, AI label line
 - `### X — main post` — ≤280 weighted chars, ≤2 hashtags, **no link**
 - `### X — our first reply` — the article link, `?utm_source=x&utm_medium=social&utm_campaign=<leg>&utm_content=<slug>`
@@ -47,7 +93,7 @@ Platforms: Instagram and X only. Never @mention a player or club.
 ## 4. Gate
 
 ```bash
-node scripts/kit-check.mjs <name> --project reels/<dir>
+node scripts/kit-check.mjs <name>
 ```
 
 It must print `✓`. Then send the files.

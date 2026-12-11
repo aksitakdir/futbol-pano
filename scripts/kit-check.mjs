@@ -13,24 +13,39 @@
  *   node scripts/kit-check.mjs --hook                 # PreToolUse hook mode (reads the tool call on stdin)
  *
  * What it checks
- *   files     video/out/ready-to-post/scoutgamer-<kit>-instagram.mp4 1080x1920 · -x.mp4 1920x1080 ·
+ *   files     video/out/ready-to-post/scoutgamer-<kit>-instagram.mp4 1080x1920, a perfect loop (first frame
+ *             = last frame, SSIM >= 0.97, unless POSTS.md says "No loop: <reason>") · -x.mp4 1920x1080 ·
  *             both covers (PNG/JPG, same sizes) · audio on both · loudness -16..-12 LUFS · <= 90 s
  *   POSTS.md  a section naming the kit's files, with: Instagram block (exactly 5 hashtags),
  *             "X — main post" (<= 280 weighted chars, <= 2 hashtags, NO link), "X — our first reply"
  *             (scoutgamer.com link with utm_source=x&utm_medium=social&utm_campaign&utm_content),
  *             three reply lines A/B/C (no link, no @, no #), a "Valid until" block, the AI label line;
  *             every scoutgamer.com link UTM-tagged; no @mentions; Instagram and X only
- *   project   (with --project) font families limited to the brand set; "Scout Gamer" on screen
+ *   project   the POSTS.md section names its source ("Project: reels/<dir>"); in it: font families limited
+ *             to the brand set; "Scout Gamer" on screen; no on-screen "AI-generated" band (disclosure is the
+ *             platform label + caption); BRIEF.md with the claim, frame 0, the seam hit, the brand voice and
+ *             the owner's approval date; REVIEW.md with the owner's OK on the rendered video
+ *   motion    the Instagram file never sits still for 2 s or more, and does not end on a fade
+ *   zone      REVIEW.md records "Brand zone clear: yes YYYY-MM-DD" from scripts/brand-zone-sheet.mjs: nothing touches the
+ *             brand frame (owner rule, 11 Dec 2026)
+ *   frame     the project mounts the canonical Scout Gamer brand frame (reels/_brand, scripts/reel-brand.mjs) for
+ *             the whole film with a site-section tag, and "scoutgamer.com" is on screen (added 11 Dec 2026)
+ *
+ * Added 9 Dec 2026 after the Cissè reel: it passed every packaging rule and still had no claim, a
+ * swapped voice, a trailing fade-out ending, a permanent AI band and none of the NL reel's motion.
+ * The creative rules were in memory and were not followed; these make them refusals.
  */
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const KITS = path.join(ROOT, "video/out/ready-to-post");
 const POSTS = path.join(KITS, "POSTS.md");
 const BRAND_FONTS = ["space grotesk", "inter tight", "ibm plex mono"];
+// the brand voice: Brian (ElevenLabs premade). "none" is allowed for a music-only reel. Changing it is the owner's call.
+const BRAND_VOICE = "nPczCjzI2devNBz1zQrb";
 const PLATFORMS_NOT_OURS = /\b(tiktok|youtube|yt shorts|shorts)\b/i;
 
 function probe(file) {
@@ -49,12 +64,49 @@ function require_spawn(file) {
     return execFileSync("sh", ["-c", `ffmpeg -hide_banner -nostats -i "${file}" -af ebur128 -f null - 2>&1`], { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
   } catch (e) { return String(e.stdout || ""); }
 }
+
+// perfect loop: the last frame must be the first frame (SSIM over the two stills)
+function loopScore(file) {
+  const dir = fs.mkdtempSync(path.join(require_tmp(), "kitloop-"));
+  const a = path.join(dir, "first.png"), b = path.join(dir, "last.png");
+  try {
+    // compared at phone-thumbnail scale with a light blur, so codec noise on a painted
+    // picture does not count; a real cut or a different end state still scores ~0.6
+    execFileSync("ffmpeg", ["-v", "error", "-y", "-i", file, "-vf", "select=eq(n\\,0),scale=270:-1,gblur=sigma=1.5", "-frames:v", "1", a]);
+    execFileSync("ffmpeg", ["-v", "error", "-y", "-sseof", "-0.05", "-i", file, "-vf", "scale=270:-1,gblur=sigma=1.5", "-update", "1", "-frames:v", "1", b]);
+    const out = execFileSync("sh", ["-c", `ffmpeg -i "${a}" -i "${b}" -lavfi ssim -f null - 2>&1`], { encoding: "utf8" });
+    const m = out.match(/All:([\d.]+)/);
+    return m ? parseFloat(m[1]) : null;
+  } catch { return null; } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+}
+function require_tmp() { return process.env.TMPDIR || "/tmp"; }
 function imgSize(file) {
   const out = execFileSync("sips", ["-g", "pixelWidth", "-g", "pixelHeight", file], { encoding: "utf8" });
   return { w: +out.match(/pixelWidth: (\d+)/)[1], h: +out.match(/pixelHeight: (\d+)/)[1] };
 }
 const xLength = (s) => s.replace(/https?:\/\/\S+/g, "x".repeat(23)).length;
 const codeBlocks = (s) => [...s.matchAll(/```[a-z]*\n([\s\S]*?)```/g)].map((m) => m[1].trim());
+
+// any stretch of 2 s or more where the picture does not change
+function frozenStretches(file) {
+  try {
+    const out = execFileSync("sh", ["-c", `ffmpeg -hide_banner -nostats -i "${file}" -vf "scale=270:-1,freezedetect=n=0.002:d=2" -map 0:v -f null - 2>&1`], { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
+    return [...out.matchAll(/freeze_start: ([\d.]+)[\s\S]*?freeze_duration: ([\d.]+)/g)].map((m) => [+m[1], +m[2]]);
+  } catch { return null; }
+}
+// RMS of the last 0.5 s against the whole file: a fade-out or a voice tail trailing into silence
+function tailDrop(file, dur) {
+  const rms = (args) => {
+    const out = execFileSync("sh", ["-c", `ffmpeg -hide_banner -nostats ${args} -i "${file}" -af astats=measure_overall=RMS_level:measure_perchannel=none -f null - 2>&1`], { encoding: "utf8" });
+    const m = out.match(/RMS level dB:\s*(-?[\d.inf]+)/);
+    return m ? parseFloat(m[1]) : null;
+  };
+  try {
+    const all = rms(""), tail = rms(`-ss ${(dur - 0.5).toFixed(2)}`);
+    return all == null || tail == null ? null : all - (Number.isFinite(tail) ? tail : -120);
+  } catch { return null; }
+}
+const field = (t, name) => (t.match(new RegExp(`^\\**${name}\\**\\s*:\\s*(.+)$`, "im")) || [])[1]?.trim() || "";
 
 function sectionFor(kit) {
   if (!fs.existsSync(POSTS)) return null;
@@ -82,6 +134,12 @@ export function checkKit(kit, { project } = {}) {
     if (p.dur > 90.5) errs.push(`${s}: ${p.dur.toFixed(1)} s, longer than 90 s`);
     const L = loudness(file);
     if (L == null) errs.push(`${s}: could not measure loudness`);
+    // reels are perfect loops unless the POSTS.md section says "No loop:" with a reason
+    if (s === "instagram.mp4" && !/no loop:/i.test(sectionFor(kit) || "")) {
+      const q = loopScore(file);
+      if (q == null) errs.push(`${s}: could not compare the first and last frames`);
+      else if (q < 0.97) errs.push(`${s}: not a perfect loop — first vs last frame SSIM ${q.toFixed(3)} (needs >= 0.97; or write "No loop: <reason>" in the POSTS.md section)`);
+    }
     else if (L < -21.5 || L > -11.5) errs.push(`${s}: ${L} LUFS, outside -21..-12 (house kits sit at -20; HyperFrames aims -16..-14)`);
   }
   for (const [s, w, h] of [["instagram-cover", 1080, 1920], ["x-cover", 1920, 1080]]) {
@@ -139,8 +197,35 @@ export function checkKit(kit, { project } = {}) {
     if (/(^|\s)@\w/.test(copy)) errs.push("copy has an @mention (never @mention players or clubs)");
     if (PLATFORMS_NOT_OURS.test(sec)) errs.push("copy mentions a platform we are not on (we post on Instagram and X only)");
   }
-  // ---- source project (fonts)
-  if (project) {
+  // ---- motion (Instagram file)
+  const igFile = f("instagram.mp4");
+  if (fs.existsSync(igFile)) {
+    const p = probe(igFile);
+    const fr = frozenStretches(igFile);
+    if (fr == null) errs.push("instagram.mp4: could not measure motion");
+    else for (const [a, d] of fr) errs.push(`instagram.mp4: the picture sits still for ${d.toFixed(1)} s from ${a.toFixed(1)} s (something must change every 2 s)`);
+    const drop = tailDrop(igFile, p.dur);
+    if (drop != null && drop > 10) errs.push(`instagram.mp4: the last 0.5 s is ${drop.toFixed(1)} dB below the rest: it ends on a fade or a trailing line; the seam must land on a hit`);
+  }
+  // ---- source project: named in the POSTS.md section, required
+  const secP = sectionFor(kit) || "";
+  const named = (secP.match(/^\**Project\**\s*:\s*`?(reels\/[\w.-]+)`?/im) || [])[1];
+  project = project || named;
+  if (!project) errs.push('POSTS.md section does not name its source project: add a line "Project: reels/<dir>"');
+  if (project && !fs.existsSync(path.resolve(ROOT, project))) errs.push(`source project ${project} does not exist`);
+  if (project && fs.existsSync(path.resolve(ROOT, project))) {
+    const dir = path.resolve(ROOT, project);
+    for (const e of briefErrors(dir)) errs.push(e);
+    const rv = path.join(dir, "REVIEW.md");
+    if (!fs.existsSync(rv)) errs.push(`${project}/REVIEW.md missing: the owner watches the rendered reel (next to the previous reel) before it is packaged; record "Owner OK: YYYY-MM-DD"`);
+    else if (!/^\d{4}-\d{2}-\d{2}/.test(field(fs.readFileSync(rv, "utf8"), "Owner OK"))) errs.push(`${project}/REVIEW.md has no "Owner OK: YYYY-MM-DD" line (only the owner's OK in chat counts)`);
+    if (fs.existsSync(rv)) {
+      const bz = field(fs.readFileSync(rv, "utf8"), "Brand zone clear");
+      if (!/^(yes \d{4}-\d{2}-\d{2}|accepted by owner \d{4}-\d{2}-\d{2})/i.test(bz)) errs.push(`${project}/REVIEW.md has no "Brand zone clear: yes YYYY-MM-DD" line: run node scripts/brand-zone-sheet.mjs on the Instagram file and the X file, look at every strip, and record it (nothing may touch the SG lockup or the section tag; "accepted by owner YYYY-MM-DD: <what>" only when the owner has said so)`);
+    }
+  }
+  // ---- source project (fonts, lockup, no AI band)
+  if (project && fs.existsSync(path.resolve(ROOT, project))) {
     const dir = path.resolve(ROOT, project);
     const files = [];
     const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).forEach((e) => {
@@ -159,7 +244,55 @@ export function checkKit(kit, { project } = {}) {
     const off = [...fams].filter((x) => x && !BRAND_FONTS.includes(x) && !/^(inherit|sans-serif|monospace)$/.test(x));
     if (off.length) errs.push(`fonts outside the brand set (${BRAND_FONTS.join(", ")}): ${off.join(", ")}`);
     if (!brand) errs.push("no 'Scout Gamer' lockup anywhere in the project");
+    for (const e of brandFrameErrors(dir)) errs.push(e);
+    const band = files.filter((p) => /AI[\s-]*generated/i.test(fs.readFileSync(p, "utf8").replace(/<!--[\s\S]*?-->/g, "")));
+    if (band.length) errs.push(`on-screen "AI-generated" text in ${band.map((p) => path.relative(ROOT, p)).join(", ")}: disclosure is the platform AI label + the caption, not a band in the picture`);
   }
+  return errs;
+}
+
+// The house brand frame (SG lockup top-left, the site section top-right), as the Remotion template carried it.
+// Lost when the reels moved to HyperFrames on 6 Dec 2026 (Netherlands, Cissè, Morocco v1-v3 shipped without it);
+// restored on 11 Dec as one canonical component, reels/_brand/, installed by scripts/reel-brand.mjs.
+const SECTIONS = ["LISTS", "RADAR", "TACTICS LAB", "TRANSFERS", "ARTICLES", "ARENA"];
+export function brandFrameErrors(dir) {
+  const errs = [], rel = path.relative(ROOT, dir);
+  const idx = path.join(dir, "index.html");
+  if (!fs.existsSync(idx)) return [`${rel}/index.html missing`];
+  const html = fs.readFileSync(idx, "utf8").replace(/<!--[\s\S]*?-->/g, "");
+  const fix = `run: node scripts/reel-brand.mjs ${rel} --tag LISTS (or the article's section) and mount the host it prints`;
+  for (const f of ["brand-frame.html", "brand-frame-wide.html"]) {
+    const mine = path.join(dir, "compositions", f), canon = path.join(ROOT, "reels/_brand", f);
+    if (!fs.existsSync(mine)) errs.push(`${rel}/compositions/${f} missing: every reel carries the Scout Gamer brand frame (${fix})`);
+    else if (fs.readFileSync(mine, "utf8") !== fs.readFileSync(canon, "utf8")) errs.push(`${rel}/compositions/${f} differs from reels/_brand/${f}: change the canonical file, then re-install (${fix})`);
+  }
+  const host = html.match(/<div\b[^>]*data-composition-src="compositions\/brand-frame\.html"[^>]*>/);
+  if (!host) errs.push(`${rel}/index.html does not mount the brand frame (${fix})`);
+  else {
+    const h = host[0];
+    const rootDur = (html.match(/data-composition-id="main"[^>]*data-duration="([\d.]+)"/) || html.match(/id="root"[^>]*data-duration="([\d.]+)"/) || [])[1];
+    if (!/data-start="0"/.test(h)) errs.push("brand frame host must start at 0 (on screen for the whole film)");
+    const d = (h.match(/data-duration="([\d.]+)"/) || [])[1];
+    if (!rootDur || d !== rootDur) errs.push(`brand frame host lasts ${d || "?"} s, the film ${rootDur || "?"} s: it must cover the whole film`);
+    const tag = (h.match(/"tag"\s*:\s*"([^"]+)"/) || [])[1];
+    if (!tag || !SECTIONS.includes(tag)) errs.push(`brand frame tag "${tag || ""}" is not a site section (${SECTIONS.join(", ")})`);
+    if (/display\s*:\s*none|opacity\s*:\s*0[;"]|data-hidden/.test(h)) errs.push("brand frame host is hidden");
+  }
+  const visible = html.replace(/<style[\s\S]*?<\/style>|<script[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, " ");
+  if (!/scoutgamer\.com/i.test(visible)) errs.push(`${rel}/index.html never shows "scoutgamer.com" on screen: the closing card (and ideally a running line) names the site`);
+  return errs;
+}
+
+// BRIEF.md: agreed with the owner BEFORE building or rendering (reel-gate.mjs reads it too)
+export function briefErrors(dir) {
+  const errs = [], rel = path.relative(ROOT, dir), b = path.join(dir, "BRIEF.md");
+  if (!fs.existsSync(b)) return [`${rel}/BRIEF.md missing: write the claim, frame 0, the seam hit and the voice, and get the owner's OK before building`];
+  const t = fs.readFileSync(b, "utf8");
+  for (const k of ["Claim", "Frame 0", "Seam hit", "Voice"]) if (!field(t, k)) errs.push(`${rel}/BRIEF.md has no "${k}:" line`);
+  const v = field(t, "Voice");
+  if (v && !v.includes(BRAND_VOICE) && !/^none\b/i.test(v)) errs.push(`${rel}/BRIEF.md: voice "${v}" is not the brand voice (Brian, ${BRAND_VOICE}); changing it is the owner's call, recorded in memory first`);
+  if (/(?<!no |never a |not a )\bfade/i.test(field(t, "Seam hit"))) errs.push(`${rel}/BRIEF.md: the seam hit is a fade; the loop lands on a hit`);
+  if (!/^\d{4}-\d{2}-\d{2}/.test(field(t, "Approved by owner"))) errs.push(`${rel}/BRIEF.md has no "Approved by owner: YYYY-MM-DD" line (only the owner's OK in chat counts)`);
   return errs;
 }
 
@@ -186,8 +319,10 @@ async function hook() {
   process.exit(0);
 }
 
-const argv = process.argv.slice(2);
-if (argv.includes("--hook")) await hook();
+const direct = process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href;
+const argv = direct ? process.argv.slice(2) : ["--imported"];
+if (argv[0] === "--imported") { /* used as a module by reel-gate.mjs */ }
+else if (argv.includes("--hook")) await hook();
 else if (argv[0]) {
   const pi = argv.indexOf("--project");
   const errs = checkKit(argv[0], { project: pi >= 0 ? argv[pi + 1] : null });
