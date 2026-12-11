@@ -81,7 +81,8 @@ Rules that follow from it:
 
 ## Social video kits: the gate
 
-Reels and post kits follow the house standard in `video/out/ready-to-post/POSTS.md` (header + latest section),
+Reels and post kits follow the house standard in `video/out/ready-to-post/POSTS.md` (header + latest section; kits sit one
+folder each under `to-post/`, `on-hold/`, `posted/`, `archive/`, with a `posts.md` from `scripts/kit-posts.mjs`),
 `docs/SOCIAL-STRATEGY.md` §8 (visual identity) and §10.6c (UTM). Use the `social-kit` skill. Every kit ends with
 `node scripts/kit-check.mjs <name>`, which exits non-zero on: missing Instagram 9:16 / X 16:9
 files or covers, an Instagram reel that is not a perfect loop (first vs last frame, unless POSTS.md says "No loop: <reason>"), a picture that sits still for 2 s, an ending that fades out, loudness outside -21..-12 LUFS, a link in the X main post or in a reply line, an untagged

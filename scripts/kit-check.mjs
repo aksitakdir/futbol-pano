@@ -13,7 +13,8 @@
  *   node scripts/kit-check.mjs --hook                 # PreToolUse hook mode (reads the tool call on stdin)
  *
  * What it checks
- *   files     video/out/ready-to-post/scoutgamer-<kit>-instagram.mp4 1080x1920, a perfect loop (first frame
+ *   files     video/out/ready-to-post/<status>/<kit>/scoutgamer-<kit>-instagram.mp4 1080x1920 (status = to-post,
+ *             on-hold, posted, archive; see its README.md), a perfect loop (first frame
  *             = last frame, SSIM >= 0.97, unless POSTS.md says "No loop: <reason>") · -x.mp4 1920x1080 ·
  *             both covers (PNG/JPG, same sizes) · audio on both · loudness -16..-12 LUFS · <= 90 s
  *   POSTS.md  a section naming the kit's files, with: Instagram block (exactly 5 hashtags),
@@ -108,6 +109,14 @@ function tailDrop(file, dur) {
 }
 const field = (t, name) => (t.match(new RegExp(`^\\**${name}\\**\\s*:\\s*(.+)$`, "im")) || [])[1]?.trim() || "";
 
+// Kits live one folder each, by status: to-post/, on-hold/, posted/, archive/ (11 Dec 2026). A flat file in
+// ready-to-post/ (the old layout) is still found.
+export const KIT_STATUS = ["to-post", "on-hold", "posted", "archive"];
+export function kitDir(kit) {
+  for (const s of KIT_STATUS) { const d = path.join(KITS, s, kit); if (fs.existsSync(d)) return d; }
+  return KITS;
+}
+
 function sectionFor(kit) {
   if (!fs.existsSync(POSTS)) return null;
   const md = fs.readFileSync(POSTS, "utf8");
@@ -122,7 +131,8 @@ function sub(section, re) {
 
 export function checkKit(kit, { project } = {}) {
   const errs = [];
-  const f = (s) => path.join(KITS, `scoutgamer-${kit}-${s}`);
+  const dir = kitDir(kit);
+  const f = (s) => path.join(dir, `scoutgamer-${kit}-${s}`);
   // ---- files
   const want = [["instagram.mp4", 1080, 1920], ["x.mp4", 1920, 1080]];
   for (const [s, w, h] of want) {
@@ -306,7 +316,7 @@ async function hook() {
   for (const fp of files) {
     const abs = path.resolve(ROOT, fp);
     if (abs.includes(`${path.sep}social-out${path.sep}`) && /\.(mp4|mov)$/i.test(abs)) {
-      errs.push(`${path.relative(ROOT, abs)}: video kits do not go in social-out/. Put them in video/out/ready-to-post as scoutgamer-<name>-instagram.mp4 / -x.mp4 with a POSTS.md section, then run node scripts/kit-check.mjs <name>.`);
+      errs.push(`${path.relative(ROOT, abs)}: video kits do not go in social-out/. Put them in video/out/ready-to-post/to-post/<name>/ as scoutgamer-<name>-instagram.mp4 / -x.mp4 with a POSTS.md section, then run node scripts/kit-check.mjs <name>.`);
       continue;
     }
     const m = abs.startsWith(KITS) && path.basename(abs).match(/^scoutgamer-(.+?)-(instagram|x)(-cover)?\.(mp4|png|jpg)$/);

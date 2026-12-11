@@ -37,6 +37,7 @@ Seam hit: <what lands as the loop closes: a stamp/drop/flip, never a fade or a t
 World: <the device derived from the article's dynamic>
 Voice: Brian (nPczCjzI2devNBz1zQrb)      # the brand voice; "none" for a music-only reel; any other voice is the owner's call
 Motion floor: <what this reel does at least as well as the previous one: custom device, cutouts on depth layers, beat-locked hits>
+Left for the site: <what the reel deliberately withholds: the full ranking, the other names, the minutes. A reel that tells the whole article gives no reason to click (the Wonderkids reel was never posted for this)>
 Approved by owner: YYYY-MM-DD            # only the owner's OK in chat counts; never write it yourself ahead of that
 ```
 
@@ -78,7 +79,7 @@ with `Owner OK: YYYY-MM-DD` and what he asked to change. kit-check refuses a kit
 
 ## 3. Package (exact names)
 
-In `video/out/ready-to-post/`:
+In `video/out/ready-to-post/to-post/<name>/` (one folder per post; `README.md` there explains `to-post/ on-hold/ posted/ archive/`):
 `scoutgamer-<name>-instagram.mp4`, `scoutgamer-<name>-instagram-cover.png` (1080×1920),
 `scoutgamer-<name>-x.mp4`, `scoutgamer-<name>-x-cover.png` (1920×1080), and a new `## ` section in POSTS.md with:
 - a line `Project: reels/<dir>` (kit-check finds the brief, review and source through it)
@@ -89,6 +90,9 @@ In `video/out/ready-to-post/`:
 - `### X — reply lines` — three code blocks A/B/C, no link, no @, no #, with when to use each
 - `### Valid until` — the games/dates that make the copy stale
 Platforms: Instagram and X only. Never @mention a player or club.
+
+Then `node scripts/kit-posts.mjs` writes the folder's `posts.md` from POSTS.md (the owner posts from that file). After the
+owner posts, move the folder to `posted/`, mark its POSTS.md section POSTED with the date, and run kit-posts again.
 
 ## 4. Gate
 
