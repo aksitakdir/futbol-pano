@@ -1,0 +1,153 @@
+{
+  "article_id": 163,
+  "slug": "italy-s-best-young-footballers-the-talent-is-there-the-minutes-are-not",
+  "title": "Italy's Best Young Footballers: The Talent Is There. The Minutes Are Not.",
+  "date": "2026-12-12",
+  "taken_at": "2026-12-12T00:16:16.042Z",
+  "verified_as_of": "2026-12-12",
+  "seasons": [
+    "26/27",
+    "2026"
+  ],
+  "players": [
+    {
+      "name": "Pietro Comuzzo",
+      "from": "brief",
+      "id": 63858711,
+      "hl_name": "Pietro Comuzzo",
+      "birth_date": "2005-02-20",
+      "profile_club": "Torino FC",
+      "club": "Torino FC",
+      "rows": [
+        { "season": "26/27", "club": "Torino FC", "league": "Serie A", "type": "national league", "apps": 13, "starts": 13, "minutes": 1145, "goals": 1, "assists": 1 },
+        { "season": "26/27", "club": "Torino FC", "league": "Italy Cup", "type": "national cup", "apps": 2, "starts": 2, "minutes": 158, "goals": 0, "assists": 0 }
+      ]
+    },
+    {
+      "name": "Francesco Pio Esposito",
+      "from": "brief",
+      "id": 55675242,
+      "hl_name": "Francesco Pio Esposito",
+      "birth_date": "2005-06-28",
+      "profile_club": "Inter Milan",
+      "club": "Inter Milan",
+      "rows": [
+        { "season": "26/27", "club": "Inter Milan", "league": "Serie A", "type": "national league", "apps": 14, "starts": 9, "minutes": 722, "goals": 8, "assists": 2 },
+        { "season": "26/27", "club": "Inter Milan", "league": "Italy Cup", "type": "national cup", "apps": 1, "starts": 1, "minutes": 90, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "Inter Milan", "league": "UEFA Champions League", "type": "international competition", "apps": 4, "starts": 2, "minutes": 225, "goals": 1, "assists": 0 }
+      ]
+    },
+    {
+      "name": "Alphadjo Cissè",
+      "from": "brief",
+      "id": 57815254,
+      "hl_name": "Alphadjo Cissè",
+      "birth_date": "2006-10-22",
+      "profile_club": "AC Milan",
+      "club": "AC Milan",
+      "rows": [
+        { "season": "26/27", "club": "AC Milan", "league": "Serie A", "type": "national league", "apps": 12, "starts": 5, "minutes": 497, "goals": 6, "assists": 0 },
+        { "season": "26/27", "club": "AC Milan", "league": "UEFA Europa League", "type": "international competition", "apps": 6, "starts": 6, "minutes": 427, "goals": 4, "assists": 0 }
+      ]
+    },
+    {
+      "name": "Davide Bartesaghi",
+      "from": "brief",
+      "id": 60271953,
+      "hl_name": "Davide Bartesaghi",
+      "birth_date": "2005-12-29",
+      "profile_club": "AC Milan",
+      "club": "AC Milan",
+      "rows": [
+        { "season": "26/27", "club": "AC Milan", "league": "Serie A", "type": "national league", "apps": 8, "starts": 5, "minutes": 382, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "AC Milan", "league": "UEFA Europa League", "type": "international competition", "apps": 5, "starts": 4, "minutes": 349, "goals": 0, "assists": 1 }
+      ]
+    },
+    {
+      "name": "Luca Lipani",
+      "from": "brief",
+      "id": 55313636,
+      "hl_name": "Luca Lipani",
+      "birth_date": "2005-05-18",
+      "profile_club": "US Sassuolo",
+      "club": "US Sassuolo",
+      "rows": [
+        { "season": "26/27", "club": "US Sassuolo", "league": "Serie A", "type": "national league", "apps": 9, "starts": 3, "minutes": 314, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "US Sassuolo", "league": "Italy Cup", "type": "national cup", "apps": 3, "starts": 2, "minutes": 163, "goals": 1, "assists": 0 }
+      ]
+    },
+    {
+      "name": "Marco Palestra",
+      "from": "brief",
+      "id": 61666052,
+      "hl_name": "Marco Palestra",
+      "birth_date": "2005-03-03",
+      "profile_club": "Chelsea FC",
+      "club": "Chelsea FC",
+      "rows": [
+        { "season": "26/27", "club": "Chelsea FC", "league": "Premier League", "type": "national league", "apps": 7, "starts": 3, "minutes": 252, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "Chelsea FC", "league": "EFL Cup", "type": "national cup", "apps": 1, "starts": 0, "minutes": 22, "goals": 0, "assists": 0 }
+      ]
+    },
+    {
+      "name": "Mattia Liberali",
+      "from": "brief",
+      "id": 66073910,
+      "hl_name": "Mattia Liberali",
+      "birth_date": "2007-04-06",
+      "profile_club": "Como 1907",
+      "club": "Como 1907",
+      "rows": [
+        { "season": "26/27", "club": "Como 1907", "league": "Serie A", "type": "national league", "apps": 7, "starts": 2, "minutes": 218, "goals": 1, "assists": 0 },
+        { "season": "26/27", "club": "Como 1907", "league": "Italy Cup", "type": "national cup", "apps": 1, "starts": 1, "minutes": 90, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "Como 1907", "league": "UEFA Champions League", "type": "international competition", "apps": 2, "starts": 0, "minutes": 43, "goals": 1, "assists": 2 }
+      ]
+    },
+    {
+      "name": "Honest Ahanor",
+      "from": "brief",
+      "id": 73079020,
+      "hl_name": "Honest Ahanor",
+      "birth_date": "2008-02-23",
+      "profile_club": "Crystal Palace",
+      "club": "Crystal Palace",
+      "rows": [
+        { "season": "26/27", "club": "Crystal Palace", "league": "Premier League", "type": "national league", "apps": 3, "starts": 2, "minutes": 161, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "Atalanta BC", "league": "Serie A", "type": "national league", "apps": 0, "starts": 0, "minutes": 0, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "Crystal Palace", "league": "EFL Cup", "type": "national cup", "apps": 2, "starts": 2, "minutes": 180, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "Crystal Palace", "league": "UEFA Europa League", "type": "international competition", "apps": 2, "starts": 2, "minutes": 165, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "Atalanta BC", "league": "UEFA Conference League Qualifying", "type": "international competition", "apps": 0, "starts": 0, "minutes": 0, "goals": 0, "assists": 0 }
+      ]
+    },
+    {
+      "name": "Samuele Inácio",
+      "from": "brief",
+      "id": 77117705,
+      "hl_name": "Samuele Inácio Piá",
+      "birth_date": "2008-04-02",
+      "profile_club": "Borussia Dortmund",
+      "club": "Borussia Dortmund II",
+      "rows": [
+        { "season": "26/27", "club": "Borussia Dortmund", "league": "Bundesliga", "type": "national league", "apps": 2, "starts": 0, "minutes": 6, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "Borussia Dortmund II", "league": "Regionalliga West", "type": "national league", "apps": 2, "starts": 2, "minutes": 120, "goals": 1, "assists": 0 },
+        { "season": "26/27", "club": "Borussia Dortmund", "league": "DFB-Pokal", "type": "national cup", "apps": 1, "starts": 1, "minutes": 77, "goals": 2, "assists": 0 },
+        { "season": "26/27", "club": "Borussia Dortmund", "league": "Franz-Beckenbauer-Supercup", "type": "national cup", "apps": 1, "starts": 1, "minutes": 45, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "Borussia Dortmund", "league": "UEFA Champions League", "type": "international competition", "apps": 1, "starts": 1, "minutes": 60, "goals": 0, "assists": 0 }
+      ]
+    },
+    {
+      "name": "Giovanni Leoni",
+      "from": "brief",
+      "id": 65856721,
+      "hl_name": "Giovanni Leoni",
+      "birth_date": "2006-12-21",
+      "profile_club": "Liverpool FC",
+      "club": "Liverpool FC",
+      "rows": [
+        { "season": "26/27", "club": "Liverpool FC", "league": "Premier League", "type": "national league", "apps": 0, "starts": 0, "minutes": 0, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "Liverpool FC", "league": "EFL Cup", "type": "national cup", "apps": 0, "starts": 0, "minutes": 0, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "Liverpool FC", "league": "UEFA Champions League", "type": "international competition", "apps": 0, "starts": 0, "minutes": 0, "goals": 0, "assists": 0 }
+      ]
+    }
+  ]
+}
