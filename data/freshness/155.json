@@ -1,0 +1,145 @@
+{
+  "article_id": 155,
+  "slug": "portugal-s-best-young-footballers-seven-of-the-nine-have-already-left",
+  "title": "Portugal's Best Young Footballers: Seven of the Nine Have Already Left",
+  "date": "2026-12-12",
+  "taken_at": "2026-12-12T00:20:59.009Z",
+  "verified_as_of": "2026-12-12",
+  "seasons": [
+    "26/27",
+    "2026"
+  ],
+  "players": [
+    {
+      "name": "Rodrigo Mora",
+      "from": "brief",
+      "id": 65059771,
+      "hl_name": "Rodrigo Mora de Carvalho",
+      "birth_date": "2007-05-05",
+      "profile_club": "AS Roma",
+      "club": "AS Roma",
+      "rows": [
+        { "season": "26/27", "club": "AS Roma", "league": "Serie A", "type": "national league", "apps": 12, "starts": 8, "minutes": 616, "goals": 5, "assists": 1 },
+        { "season": "26/27", "club": "FC Porto", "league": "Liga Portugal", "type": "national league", "apps": 1, "starts": 0, "minutes": 15, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "FC Porto", "league": "Supercup Candido de Oliveira", "type": "national cup", "apps": 0, "starts": 0, "minutes": 0, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "AS Roma", "league": "UEFA Champions League", "type": "international competition", "apps": 5, "starts": 3, "minutes": 241, "goals": 0, "assists": 2 }
+      ]
+    },
+    {
+      "name": "Afonso Moreira",
+      "from": "brief",
+      "id": 55607622,
+      "hl_name": "Afonso Bastardo Moreira",
+      "birth_date": "2005-03-19",
+      "profile_club": "Bayer 04 Leverkusen",
+      "club": "Bayer 04 Leverkusen",
+      "rows": [
+        { "season": "26/27", "club": "Bayer 04 Leverkusen", "league": "Bundesliga", "type": "national league", "apps": 12, "starts": 11, "minutes": 889, "goals": 2, "assists": 2 },
+        { "season": "26/27", "club": "Bayer 04 Leverkusen", "league": "DFB-Pokal", "type": "national cup", "apps": 3, "starts": 3, "minutes": 225, "goals": 0, "assists": 1 },
+        { "season": "26/27", "club": "Bayer 04 Leverkusen", "league": "UEFA Europa League", "type": "international competition", "apps": 5, "starts": 2, "minutes": 239, "goals": 1, "assists": 1 }
+      ]
+    },
+    {
+      "name": "Mateus Mané",
+      "from": "brief",
+      "id": 73449320,
+      "hl_name": "Mateus Bula Dami Mané",
+      "birth_date": "2007-09-16",
+      "profile_club": "Wolverhampton Wanderers",
+      "club": "Wolverhampton Wanderers",
+      "rows": [
+        { "season": "26/27", "club": "Wolverhampton Wanderers", "league": "Championship", "type": "national league", "apps": 20, "starts": 15, "minutes": 1287, "goals": 2, "assists": 4 },
+        { "season": "26/27", "club": "Wolverhampton Wanderers", "league": "EFL Cup", "type": "national cup", "apps": 2, "starts": 1, "minutes": 116, "goals": 0, "assists": 0 }
+      ]
+    },
+    {
+      "name": "Dário Essugo",
+      "from": "brief",
+      "id": 49697312,
+      "hl_name": "Dário Cassia Luís Essugo",
+      "birth_date": "2005-03-14",
+      "profile_club": "RC Strasbourg Alsace",
+      "club": "RC Strasbourg Alsace",
+      "rows": [
+        { "season": "26/27", "club": "RC Strasbourg Alsace", "league": "Ligue 1", "type": "national league", "apps": 9, "starts": 6, "minutes": 518, "goals": 2, "assists": 1 },
+        { "season": "26/27", "club": "Chelsea FC", "league": "Premier League", "type": "national league", "apps": 0, "starts": 0, "minutes": 0, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "Chelsea FC", "league": "EFL Cup", "type": "national cup", "apps": 0, "starts": 0, "minutes": 0, "goals": 0, "assists": 0 }
+      ]
+    },
+    {
+      "name": "Geovany Quenda",
+      "from": "brief",
+      "id": 67552856,
+      "hl_name": "Geovany Tcherno Quenda",
+      "birth_date": "2007-04-30",
+      "profile_club": "Chelsea FC",
+      "club": "Chelsea FC",
+      "rows": [
+        { "season": "26/27", "club": "Chelsea FC", "league": "Premier League", "type": "national league", "apps": 8, "starts": 1, "minutes": 134, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "Chelsea FC", "league": "EFL Cup", "type": "national cup", "apps": 0, "starts": 0, "minutes": 0, "goals": 0, "assists": 0 }
+      ]
+    },
+    {
+      "name": "Gustavo Sá",
+      "from": "brief",
+      "id": 61177739,
+      "hl_name": "Gustavo Filipe Alves de Freitas Azevedo e Sá",
+      "birth_date": "2004-11-11",
+      "profile_club": "Olympiacos Piraeus",
+      "club": "Olympiacos Piraeus",
+      "rows": [
+        { "season": "26/27", "club": "Olympiacos Piraeus", "league": "Super League 1", "type": "national league", "apps": 10, "starts": 3, "minutes": 274, "goals": 0, "assists": 1 },
+        { "season": "26/27", "club": "Olympiacos Piraeus", "league": "Kypello Elladas", "type": "national cup", "apps": 3, "starts": 3, "minutes": 260, "goals": 1, "assists": 1 },
+        { "season": "26/27", "club": "Olympiacos Piraeus", "league": "UEFA Europa League", "type": "international competition", "apps": 4, "starts": 2, "minutes": 184, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "Olympiacos Piraeus", "league": "UEFA Champions League Qualifying", "type": "international competition", "apps": 1, "starts": 1, "minutes": 61, "goals": 0, "assists": 0 }
+      ]
+    },
+    {
+      "name": "João Simões",
+      "from": "brief",
+      "id": 64482103,
+      "hl_name": "João Pedro Arnauth Barrocas Simões",
+      "birth_date": "2007-01-06",
+      "profile_club": "Sporting CP",
+      "club": "Sporting CP",
+      "rows": [
+        { "season": "26/27", "club": "Sporting CP", "league": "Liga Portugal", "type": "national league", "apps": 4, "starts": 1, "minutes": 98, "goals": 0, "assists": 1 },
+        { "season": "26/27", "club": "Sporting CP B", "league": "Liga Portugal 2 ", "type": "national league", "apps": 1, "starts": 0, "minutes": 27, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "Sporting CP", "league": "Taça de Portugal", "type": "national cup", "apps": 1, "starts": 1, "minutes": 90, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "Sporting CP", "league": "Allianz Cup", "type": "national cup", "apps": 1, "starts": 1, "minutes": 85, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "Sporting CP", "league": "UEFA Champions League", "type": "international competition", "apps": 4, "starts": 2, "minutes": 147, "goals": 0, "assists": 0 }
+      ]
+    },
+    {
+      "name": "Martim Fernandes",
+      "from": "brief",
+      "id": 54192110,
+      "hl_name": "Martim Moreira Moutinho Fernandes",
+      "birth_date": "2006-01-18",
+      "profile_club": "FC Porto",
+      "club": "FC Porto",
+      "rows": [
+        { "season": "26/27", "club": "FC Porto", "league": "Liga Portugal", "type": "national league", "apps": 8, "starts": 3, "minutes": 375, "goals": 1, "assists": 0 },
+        { "season": "26/27", "club": "FC Porto", "league": "Taça de Portugal", "type": "national cup", "apps": 1, "starts": 1, "minutes": 55, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "FC Porto", "league": "Allianz Cup", "type": "national cup", "apps": 1, "starts": 1, "minutes": 90, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "FC Porto", "league": "Supercup Candido de Oliveira", "type": "national cup", "apps": 1, "starts": 0, "minutes": 7, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "FC Porto", "league": "UEFA Champions League", "type": "international competition", "apps": 5, "starts": 3, "minutes": 223, "goals": 0, "assists": 0 }
+      ]
+    },
+    {
+      "name": "Roger Fernandes",
+      "from": "brief",
+      "id": 52351719,
+      "hl_name": "Roger Fernandes",
+      "birth_date": "2005-11-21",
+      "profile_club": "Al-Ittihad Club",
+      "club": "Al-Ittihad Club",
+      "rows": [
+        { "season": "26/27", "club": "Al-Ittihad Club", "league": "Saudi Pro League", "type": "national league", "apps": 0, "starts": 0, "minutes": 0, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "Al-Ittihad Club", "league": "King's Cup", "type": "national cup", "apps": 0, "starts": 0, "minutes": 0, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "Al-Ittihad Club", "league": "AFC Champions League Elite", "type": "international competition", "apps": 0, "starts": 0, "minutes": 0, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "Al-Ittihad Club", "league": "AFC Champions League Elite Qualifying", "type": "international competition", "apps": 0, "starts": 0, "minutes": 0, "goals": 0, "assists": 0 }
+      ]
+    }
+  ]
+}
