@@ -1,6 +1,6 @@
 # Scout Gamer — To-Do
 
-Son güncelleme: 2026-12-10
+Son güncelleme: 2026-12-12
 
 Liste burada yaşar, hafızada değil. Tamamlananı silmeyin: işaretleyin, ay sonunda arşive taşıyın.
 **Arşiv:** `docs/TODO-ARCHIVE.md` (7 Aralık'a kadarki tam liste, Ekim–Kasım maddeleri ve gerekçeleri).
@@ -15,6 +15,13 @@ oyun kartı listeleri %0,5, etkinlik/ödül %1,4, lig listeleri %0,2. Oyun terim
 **Kural:** ana iş mevki + ülke listeleri (yeni ve tazeleme); her yazı futbol savıyla açılır, kart puanı başlığa ve
 sava girmez (destekleyici blok olarak kalır). Haftada 3–4 yayın, kapaklar sahipten. Yayın öncesi akşam `freshness-check diff`.
 Reel'ler ayrı mantık: CTA/keşif için A grubundan (`docs/ARTICLE-THESES.md` sonundaki sıra).
+
+**Tazeleme kuralı (12 Ara, sahip onayı):** içerik sürekli tazelenmez; tarihli fotoğraf olarak kalır ("Figures as of …").
+Bir yazı yalnız şu üç durumda tazelenir: (1) transfer penceresi kapandığında (Şubat başı, Eylül başı), yalnız trafik alan
+yazılar ve yalnız `freshness-check diff` kulüp değişikliği gösteriyorsa; (2) yazıdaki bir olgu yanlışa döndüğünde (uzun
+sakatlık, kulüp değişikliği, yaş sınırı aşımı); (3) GSC düşüş gösterdiğinde. Yaşı geçen oyuncu "Graduated" bölümüne girer.
+12 Ara'daki altı ülke tazelemesi birikmiş borçtu (Temmuz–Ekim yazıları, yaz penceresi ve Dünya Kupası sonrası); etkisi
+~9 Oca GSC ile ölçülür, sonraki tazelemeler o ölçüme göre karar verilir.
 
 | Tarih | İş | Tür | Neden (veri) |
 |---|---|---|---|
@@ -33,8 +40,8 @@ Reel'ler ayrı mantık: CTA/keşif için A grubundan (`docs/ARTICLE-THESES.md` s
 | ~~12 Ara~~ | **#163 İtalya tazeleme: YAPILDI 12 Ara** (--significant). Aynı 10 oyuncu, dakikalar 1.242 → 3.697; Esposito 8 gol, Cissè 10 gol, Leoni U21'de döndü. Brief: `data/updates/refresh-163/163-brief-2026-12-12.json` | ülke | 28 gün sonra (~9 Oca) GSC ile ölç |
 | ~~12 Ara~~ | **#155 Portekiz tazeleme: YAPILDI 12 Ara** (--significant). Aynı 9 oyuncu; kalan iki oyuncu (Simões 98, Martim 375 dk) kulüplerinin sattığı herkesten az oynadı. Brief: `data/updates/refresh-155/155-brief-2026-12-12.json` | ülke | 28 gün sonra (~9 Oca) GSC ile ölç |
 | **Oca 2. hafta** | **Yeni ülke listesi #1** (sahip seçer: Belçika / ABD / Hırvatistan / Danimarka / Kolombiya / Uruguay) | ülke (yeni) | tür ortalaması 89 tıklama/sayfa |
-| **Oca 2. hafta** | **#169 Defenders tazeleme** (29 Eki verisi) | mevki | 49 tıklama; "best young defenders" 1.226 gösterim |
-| **Oca 3. hafta** | **Yeni ülke listesi #2** · **#168 Wingers tazeleme** (savı B: puan ≥75 ile seçilmiş küme, futbol savıyla yeniden kurulur) | ülke · mevki | — |
+| ⏸ Oca 2. hafta | **#169 Defenders tazeleme: BEKLEMEDE** (9 Oca GSC ölçümüne kadar; tazeleme kuralına bak) (29 Eki verisi) | mevki | 49 tıklama; "best young defenders" 1.226 gösterim |
+| **Oca 3. hafta** | **Yeni ülke listesi #2** · ⏸ **#168 Wingers tazeleme: BEKLEMEDE** (9 Oca ölçümüne kadar) (savı B: puan ≥75 ile seçilmiş küme, futbol savıyla yeniden kurulur) | ülke · mevki | — |
 | Oca | **#146 Full-Backs teşhis**: mevki listesi ama GSC'de full-back sorgusu 0 tıklama/21 gösterim; savı bir puana (77) dayanıyor. Neden sıralanmadığına bakılır, sonra yeniden yazım kararı | mevki | tek başarısız mevki listesi |
 
 **Rafa kalkanlar (sahip isterse geri döner; yazılmış olanlar kuyrukta bekler):**
