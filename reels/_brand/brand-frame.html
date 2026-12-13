@@ -1,9 +1,15 @@
 <!--
   Scout Gamer brand frame for HyperFrames reels (Instagram 9:16, 1080x1920).
-  The house standard carried over from the Remotion pipeline (video/src/parts.tsx Brand, theme.ts safe/wide):
-  SG badge + "Scout Gamer" top-left, the site section (LISTS, RADAR, TACTICS LAB...) top-right in IBM Plex Mono,
-  at the old position (safe.top - 70 = 130, safe.x 84). Each half sits on a dark pill so it reads on any background.
-  Canonical copy: reels/_brand/. Install with: node scripts/reel-brand.mjs <reel-dir> --tag LISTS
+  Matches the static social cards exactly (app/api/social-card/route.tsx: top accent bar, Logo, category pill), rebuilt
+  13 Dec 2026 at the owner's request after two wrong versions (11 Dec: both halves on dark pills; 13 Dec morning: the old
+  Remotion lockup with a plain grey tag). The static cards are the reference, not the old reels:
+  - the accent stripe across the top edge (#00d4aa, #22d3ee, #FFB81C), 8px;
+  - top-left: the SG keycap (raised dark key, mint "SG") and the site-header wordmark "Scout Gamer" over
+    "FOOTBALL × GAME CULTURE" in mono;
+  - top-right: the section as an amber outlined pill (amber tint, #FFD479 mono text): SCOUT LIST, PLAYER RADAR,
+    TACTICS LAB, TRANSFERS, ARENA (the static cards' CATEGORY_LABEL).
+  - a soft dark fade from the top edge (340px) keeps it legible on bright pictures.
+  Canonical copy: reels/_brand/. Install with: node scripts/reel-brand.mjs <reel-dir> --tag "SCOUT LIST"
   kit-check refuses a reel whose index.html does not mount this file for the whole film, or whose copy differs.
   Do not edit the copy inside a reel; change reels/_brand/ and re-install.
   CLEAR ZONE: y 90-250 (the whole width) belongs to the frame. No content may enter it: no headline, sticker, stat, and no head or hair
@@ -12,18 +18,28 @@
 <template>
   <style>
     #brand { position: absolute; inset: 0; pointer-events: none; }
-    #brand .bf-row { position: absolute; top: 130px; left: 84px; right: 84px; display: flex; justify-content: space-between; align-items: center; }
-    #brand .bf-pill { display: flex; align-items: center; gap: 16px; background: rgba(13, 17, 23, 0.86); border: 1px solid rgba(120, 140, 160, 0.35); border-radius: 999px; padding: 8px 24px 8px 8px; }
-    #brand .bf-sg { width: 54px; height: 54px; border-radius: 12px; background: #1b222b; border: 1px solid rgba(120, 140, 160, 0.45); display: flex; align-items: center; justify-content: center; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 22px; }
-    #brand .bf-sg b { background: linear-gradient(120deg, #2fe6c4 0%, #22d3ee 55%, #5fb8f5 100%); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: 0.12em; margin-right: -0.12em; }
-    #brand .bf-name { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 30px; letter-spacing: -0.02em; color: #f0f3f6; }
-    #brand .bf-tag { font-family: "IBM Plex Mono", monospace; font-weight: 500; font-size: 22px; letter-spacing: 0.2em; color: #e8edf2; background: rgba(13, 17, 23, 0.86); border: 1px solid rgba(120, 140, 160, 0.35); border-radius: 999px; padding: 14px 22px 13px 26px; }
+    #brand .bf-scrim { position: absolute; left: 0; top: 0; width: 100%; height: 340px; background: linear-gradient(180deg, rgba(6, 15, 30, 0.6) 0%, rgba(6, 15, 30, 0.3) 45%, rgba(6, 15, 30, 0) 100%); }
+    #brand .bf-stripe { position: absolute; left: 0; top: 0; width: 100%; height: 8px; background: linear-gradient(90deg, #00d4aa, #22d3ee, #FFB81C); }
+    #brand .bf-row { position: absolute; top: 150px; left: 64px; right: 64px; display: flex; justify-content: space-between; align-items: center; }
+    #brand .bf-left { display: flex; align-items: center; gap: 17px; }
+    #brand .bf-key { position: relative; width: 55px; height: 55px; }
+    #brand .bf-key-base { position: absolute; inset: 0; border-radius: 11px; background: linear-gradient(180deg, #1a2738, #0c1623); box-shadow: 0 4px 0 0 #060d16, 0 7px 12px rgba(0, 0, 0, 0.55); }
+    #brand .bf-key-top { position: absolute; left: 9%; right: 9%; top: 7%; bottom: 18%; border-radius: 9px; background: linear-gradient(180deg, #233447, rgba(22, 36, 54, 0)); box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.18); display: flex; align-items: center; justify-content: center; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 21px; letter-spacing: -0.04em; color: #2fe6c4; }
+    #brand .bf-word { display: flex; flex-direction: column; }
+    #brand .bf-name { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 24px; letter-spacing: -0.025em; line-height: 1; color: #e8f4ff; text-shadow: 0 1px 10px rgba(0, 0, 0, 0.5); }
+    #brand .bf-line { font-family: "IBM Plex Mono", monospace; font-weight: 600; font-size: 12px; letter-spacing: 0.18em; color: #9fc2d8; margin-top: 5px; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6); }
+    #brand .bf-tag { font-family: "IBM Plex Mono", monospace; font-weight: 700; font-size: 18px; letter-spacing: 0.14em; color: #ffc233; background: rgba(255, 184, 28, 0.07); border: 2px solid #f5b41f; border-radius: 999px; padding: 12px 22px; }
   </style>
   <div id="brand" data-composition-id="brand" data-width="1080" data-height="1920"
-       data-composition-variables='[{"id":"tag","type":"string","label":"Site section (LISTS, RADAR, TACTICS LAB...)","default":"LISTS"}]'>
+       data-composition-variables='[{"id":"tag","type":"string","label":"Site section (SCOUT LIST, PLAYER RADAR, TACTICS LAB...)","default":"SCOUT LIST"}]'>
+    <div class="bf-scrim"></div>
+    <div class="bf-stripe"></div>
     <div class="bf-row">
-      <div class="bf-pill"><div class="bf-sg"><b>SG</b></div><div class="bf-name">Scout Gamer</div></div>
-      <div class="bf-tag" data-var-text="tag">LISTS</div>
+      <div class="bf-left">
+        <div class="bf-key"><div class="bf-key-base"></div><div class="bf-key-top">SG</div></div>
+        <div class="bf-word"><div class="bf-name">Scout Gamer</div><div class="bf-line">FOOTBALL × GAME CULTURE</div></div>
+      </div>
+      <div class="bf-tag" data-var-text="tag">SCOUT LIST</div>
     </div>
   </div>
   <script>

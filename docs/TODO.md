@@ -35,7 +35,7 @@ sakatlık, kulüp değişikliği, yaş sınırı aşımı); (3) GSC düşüş g�
 | ~~Cum 18 Ara~~ | **#142 Fransa tazeleme: YAPILDI 12 Ara** (--significant). 21 ve altı; Jacquet, Ethan Mbappé, Canvot, Fofana girdi; Cherki "Graduated", Ndjantou ve Vaz "Lost Ground". Yoro 5 Ara'da sakatlandı (en az 6 hafta). Brief: `data/updates/refresh-142/142-brief-2026-12-12.json` | ülke | 28 gün sonra (~9 Oca) GSC ile ölç |
 | ~~Sal 22 Ara~~ | **#133 Almanya: BAŞTAN YAZILDI 12 Ara** (--significant). Dünya Kupası son 32 (Paraguay) + Klopp çerçevesi; 21 ve altı 8 oyuncu (Baum, Karl, El Mala, Mohya, Coulibaly, Jeltsch, Bischof, Ibrahimović); Wirtz, Musiala, Pavlović, Woltemade "Graduated". Brief: `data/updates/refresh-133/133-brief-2026-12-12.json` | ülke | 28 gün sonra (~9 Oca) GSC ile ölç |
 | ~23 Ara | Arjantin giriş cümlesi ölçümü (25 Kas değişikliği, 28 gün) | ölçüm | en güçlü ülke sorgusu (1.727 gösterim) |
-| **Sal 29 Ara** | **Born in January** (#182, pending, kart yok). Ayın tek deneme yazısı: tür kanıtlanmadı, 28 günde ölçülür | veri (deneme) | — |
+| ~~Sal 29 Ara~~ | **Born in January (#182): YAYINDA 13 Ara.** Kapak sahibin Midjourney görseli (2008 formaları); içte marka çerçeveli grafik (`reels/_charts/birth-month`, reel kaynağı). Ayın tek deneme yazısı: 28 günde (~10 Oca) ölçülür. Gelen iç link yok: karar bekliyor | veri (deneme) | — |
 | ~~Oca 1. hafta~~ | **#141 Japonya tazeleme: YAPILDI 12 Ara** (--significant). 21 ve altı 6 oyuncu (Shimamoto, Saito, Ishiwatari, Kosugi, Kita, Nakajima); Suzuki, Takai, Fukui "Graduated"; Ichihara, Hiraga, Sato "Lost Ground". Brief: `data/updates/refresh-141/141-brief-2026-12-12.json` | ülke | 28 gün sonra (~9 Oca) GSC ile ölç |
 | ~~12 Ara~~ | **#163 İtalya tazeleme: YAPILDI 12 Ara** (--significant). Aynı 10 oyuncu, dakikalar 1.242 → 3.697; Esposito 8 gol, Cissè 10 gol, Leoni U21'de döndü. Brief: `data/updates/refresh-163/163-brief-2026-12-12.json` | ülke | 28 gün sonra (~9 Oca) GSC ile ölç |
 | ~~12 Ara~~ | **#155 Portekiz tazeleme: YAPILDI 12 Ara** (--significant). Aynı 9 oyuncu; kalan iki oyuncu (Simões 98, Martim 375 dk) kulüplerinin sattığı herkesten az oynadı. Brief: `data/updates/refresh-155/155-brief-2026-12-12.json` | ülke | 28 gün sonra (~9 Oca) GSC ile ölç |
@@ -56,7 +56,7 @@ sakatlık, kulüp değişikliği, yaş sınırı aşımı); (3) GSC düşüş g�
 
 ## 👤 Sahibin adımları ve kararları
 
-- [ ] **Kapaklar:** Fas #179 (Cum 11 Ara, öneri Gessime Yassine) · Born in January #182 (öneri: 12 aylık histogram). Rafa kalkanlar (Bundesliga, FIFA 22, Ödüller) kapak beklemiyor.
+- [x] **Kapaklar:** Fas #179 · Born in January #182 (13 Ara, sahibin Midjourney görseli). Rafa kalkanlar (Bundesliga, FIFA 22, Ödüller) kapak beklemiyor.
 - [ ] **Yaş kararı (İspanya/Fransa tazelemesi için):** 22'ye girenler notla kalsın mı, Cherki (23) çıksın mı.
 - [ ] **Yeni ülke listeleri:** Ocak için iki ülke seç (aday: Belçika, ABD, Hırvatistan, Danimarka, Kolombiya, Uruguay).
 - [ ] **GitHub deposu herkese açık:** TODO, plan belgeleri, GSC rakamları okunabiliyor. Settings → Danger Zone → Private (Vercel Hobby gizli depodan deploy eder).

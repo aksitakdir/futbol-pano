@@ -264,7 +264,8 @@ export function checkKit(kit, { project } = {}) {
 // The house brand frame (SG lockup top-left, the site section top-right), as the Remotion template carried it.
 // Lost when the reels moved to HyperFrames on 6 Dec 2026 (Netherlands, Cissè, Morocco v1-v3 shipped without it);
 // restored on 11 Dec as one canonical component, reels/_brand/, installed by scripts/reel-brand.mjs.
-const SECTIONS = ["LISTS", "RADAR", "TACTICS LAB", "TRANSFERS", "ARTICLES", "ARENA"];
+// The static social cards' CATEGORY_LABEL (app/api/social-card/route.tsx); the reel frame matches those cards (13 Dec 2026).
+const SECTIONS = ["SCOUT LIST", "PLAYER RADAR", "TACTICS LAB", "TRANSFERS", "ARENA", "WORLD CUP 2026"];
 export function brandFrameErrors(dir) {
   const errs = [], rel = path.relative(ROOT, dir);
   const idx = path.join(dir, "index.html");

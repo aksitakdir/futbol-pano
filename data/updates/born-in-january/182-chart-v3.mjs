@@ -1,0 +1,21 @@
+// Born in January (#182, pending), 13 Dec 2026: chart v3 with the restored brand frame (old lockup + top colour stripe).
+import fs from "node:fs";
+import path from "node:path";
+const ROOT = "/Users/ozgunozsoy/futbol-pano"; process.chdir(ROOT);
+const env = Object.fromEntries(fs.readFileSync(".env.local", "utf8").split("\n").filter((l) => l.includes("=")).map((l) => [l.split("=")[0].trim(), l.slice(l.indexOf("=") + 1).trim().replace(/^["']|["']$/g, "")]));
+const { createClient } = await import("@supabase/supabase-js");
+const { sectionsToHtml } = await import(path.join(ROOT, "lib/sections-to-html.mjs"));
+const sb = createClient(env.NEXT_PUBLIC_SUPABASE_URL, env.SUPABASE_SERVICE_ROLE_KEY);
+const { data: row } = await sb.from("contents").select("id,status,sections_json").eq("id", 182).single();
+if (row.status !== "pending") throw new Error("not pending");
+const name = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.png`;
+const { data, error: e1 } = await sb.storage.from("content-images").upload(name, fs.readFileSync("data/updates/born-in-january/chart-birth-month-1920x1080.png"), { contentType: "image/png" });
+if (e1) throw e1;
+const chart = sb.storage.from("content-images").getPublicUrl(data.path).data.publicUrl;
+const blocks = row.sections_json; const i = blocks.findIndex((b) => b.type === "image");
+if (i < 0) throw new Error("chart missing");
+blocks[i] = { ...blocks[i], src: chart };
+const { error } = await sb.from("contents").update({ sections_json: blocks, content_en: sectionsToHtml(blocks) }).eq("id", 182);
+if (error) throw error;
+const { data: b2 } = await sb.from("contents").select("sections_json").eq("id", 182).single();
+console.log("chart ok:", b2.sections_json[i].src === chart, (await fetch(chart, { method: "HEAD" })).status, chart);

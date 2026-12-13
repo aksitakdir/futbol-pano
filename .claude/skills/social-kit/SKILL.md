@@ -56,11 +56,15 @@ and is dated. A "Valid until" block lists the games that would make a line stale
 - Vertical 9:16 full-bleed plates (extend 16:9 art to 9:16; never letterbox), text inside the safe zone
   (y 288–1248, x 120–888), perfect loop when the piece allows, music as the clock, effects on visible actions.
 - Brand: Space Grotesk (display), Inter Tight (body), IBM Plex Mono (labels).
-- **The brand frame is not optional and not hand-built.** Install it first: `node scripts/reel-brand.mjs reels/<dir> --tag LISTS`
-  (the article's site section: LISTS, RADAR, TACTICS LAB, TRANSFERS…) and mount the host it prints for the whole film. It is
+- **The brand frame is not optional and not hand-built.** Install it first: `node scripts/reel-brand.mjs reels/<dir> --tag "SCOUT LIST"`
+  (the article's site section, as the static cards name it: SCOUT LIST, PLAYER RADAR, TACTICS LAB, TRANSFERS, ARENA) and mount the host it prints for the whole film. It is
   the Remotion template's frame (SG badge + "Scout Gamer" top-left, the section top-right) at the old safe positions, from one
   canonical file in `reels/_brand/`; the X cut mounts `brand-frame-wide.html`. kit-check refuses a reel without an exact copy.
   It was lost when the reels moved to HyperFrames (6 Dec) and nobody noticed for three reels.
+  Its look is fixed (owner, 13 Dec): the static social cards' header, exactly (app/api/social-card/route.tsx): the colour
+  stripe across the top edge, the SG keycap with the site wordmark "Scout Gamer" over "FOOTBALL × GAME CULTURE", and the
+  section as an amber outlined pill. The reference is the static cards, not the old Remotion reels (two wrong versions on
+  11 and 13 Dec came from copying the reels). Bright pictures stay legible through the frame's own soft top fade.
 - **The brand frame's clear zone belongs to the frame** (9:16: y 90–250; 16:9: y 30–150; full width). No headline, sticker,
   stat, and no head or hair breaking out of a picture may enter it, not even in passing during an entrance: entrances come from
   below or the side, never down through the top. Before review run `node scripts/brand-zone-sheet.mjs <file.mp4>` on the

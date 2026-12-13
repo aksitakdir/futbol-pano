@@ -1,0 +1,51 @@
+<template id="birth-month-chart-template">
+<style>
+#root{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;background:linear-gradient(160deg,#060f1e 0%,#0d2338 100%);font-family:"Space Grotesk",sans-serif}
+#root .kick{position:absolute;left:210px;top:178px;font-family:"IBM Plex Mono",monospace;font-size:24px;letter-spacing:4px;color:#FFD479;text-transform:uppercase}
+#root .title{position:absolute;left:206px;top:212px;font-size:92px;font-weight:700;color:#f0f3f6;letter-spacing:-2px;line-height:1}
+#root .title b{color:#2fe6c4}
+#root .sub{position:absolute;left:210px;top:318px;font-family:"IBM Plex Mono",monospace;font-size:24px;color:#8fa3b8}
+#root .grid{position:absolute;left:210px;width:1500px;height:1px;background:rgba(255,255,255,.07)}
+#root .axis{position:absolute;left:210px;top:890px;width:1500px;height:2px;background:rgba(255,255,255,.18)}
+#root .bar{position:absolute;border-radius:10px 10px 2px 2px;background:rgba(255,255,255,.13);transform-origin:50% 100%}
+#root .bar.jan{background:linear-gradient(180deg,#2fe6c4,#00d4aa 60%,#22d3ee);box-shadow:0 0 60px rgba(47,230,196,.35)}
+#root .bar.dec{background:linear-gradient(180deg,#ff6b5a,#c4473b)}
+#root .mo{position:absolute;top:912px;text-align:center;font-family:"IBM Plex Mono",monospace;font-size:24px;font-weight:600;letter-spacing:2px;color:#8b9db2}
+#root .mo.hi{color:#2fe6c4} #root .mo.lo{color:#ff6b5a}
+#root .num{position:absolute;font-size:76px;font-weight:700;line-height:1;text-align:center;width:220px}
+#root #n-jan{left:162px;top:426px;color:#2fe6c4}
+#root #n-dec{left:1538px;top:601px;color:#ff6b5a}
+#root .brk{position:absolute;left:422px;top:470px;width:1115px;height:2px;background:repeating-linear-gradient(90deg,#FFD479 0 10px,transparent 10px 18px);transform-origin:0 50%}
+#root .chip{position:absolute;left:810px;top:444px;width:300px;text-align:center;background:#FFD479;color:#060f1e;font-weight:700;font-size:30px;padding:10px 0;border-radius:999px}
+</style>
+<div id="root" data-composition-id="birth-month-chart" data-start="0" data-duration="3" data-width="1920" data-height="1080">
+<div class="kick clip" id="kick" data-start="0" data-duration="3">The calendar picks players</div>
+<div class="title clip" id="title" data-start="0" data-duration="3">Born in <b>January</b></div>
+<div class="sub clip" id="sub" data-start="0" data-duration="3">Birth month of 5,057 players · nine top divisions · Nov 2026</div>
+<div class="clip" id="chart" data-start="0" data-duration="3" style="position:absolute;inset:0">
+<div class="grid" style="top:757px"></div><div class="grid" style="top:623px"></div>
+<div class="axis"></div>
+<div class="bar jan" id="b0" style="left:226px;top:518px;width:93px;height:372px"></div><div class="bar" id="b1" style="left:351px;top:543px;width:93px;height:347px"></div><div class="bar" id="b2" style="left:476px;top:567px;width:93px;height:323px"></div><div class="bar" id="b3" style="left:601px;top:585px;width:93px;height:305px"></div><div class="bar" id="b4" style="left:726px;top:575px;width:93px;height:315px"></div><div class="bar" id="b5" style="left:851px;top:595px;width:93px;height:295px"></div><div class="bar" id="b6" style="left:976px;top:622px;width:93px;height:268px"></div><div class="bar" id="b7" style="left:1101px;top:640px;width:93px;height:250px"></div><div class="bar" id="b8" style="left:1226px;top:645px;width:93px;height:245px"></div><div class="bar" id="b9" style="left:1351px;top:657px;width:93px;height:233px"></div><div class="bar" id="b10" style="left:1476px;top:669px;width:93px;height:221px"></div><div class="bar dec" id="b11" style="left:1601px;top:693px;width:93px;height:197px"></div>
+<div class="mo hi" style="left:226px;width:93px">JAN</div><div class="mo" style="left:351px;width:93px">FEB</div><div class="mo" style="left:476px;width:93px">MAR</div><div class="mo" style="left:601px;width:93px">APR</div><div class="mo" style="left:726px;width:93px">MAY</div><div class="mo" style="left:851px;width:93px">JUN</div><div class="mo" style="left:976px;width:93px">JUL</div><div class="mo" style="left:1101px;width:93px">AUG</div><div class="mo" style="left:1226px;width:93px">SEP</div><div class="mo" style="left:1351px;width:93px">OCT</div><div class="mo" style="left:1476px;width:93px">NOV</div><div class="mo lo" style="left:1601px;width:93px">DEC</div>
+<div class="num" id="n-jan">558</div><div class="num" id="n-dec">296</div>
+<div class="brk" id="brk"></div><div class="chip" id="chip">Nearly 2 to 1</div>
+</div>
+</div>
+<script>
+(function(){
+  var tl = gsap.timeline({ paused: true });
+  tl.from("#root .kick, #root .title, #root .sub", { y: 24, opacity: 0, duration: 0.5, stagger: 0.08, ease: "power3.out" }, 0);
+  tl.from("#root .bar", { scaleY: 0, duration: 0.8, stagger: 0.06, ease: "power3.out" }, 0.35);
+  tl.from("#root .mo", { opacity: 0, duration: 0.4, stagger: 0.04 }, 0.35);
+  var c = { j: 0, d: 0 };
+  tl.to(c, { j: 558, d: 296, duration: 1.0, ease: "power2.out", onUpdate: function(){
+    document.querySelector("#root #n-jan").textContent = Math.round(c.j);
+    document.querySelector("#root #n-dec").textContent = Math.round(c.d); } }, 0.6);
+  tl.from("#root #n-jan, #root #n-dec", { opacity: 0, y: 16, duration: 0.4 }, 0.6);
+  tl.from("#root #brk", { scaleX: 0, duration: 0.5, ease: "power2.inOut" }, 1.7);
+  tl.from("#root #chip", { scale: 0.6, opacity: 0, duration: 0.4, ease: "back.out(2)" }, 2.0);
+  window.__timelines = window.__timelines || {};
+  window.__timelines["birth-month-chart"] = tl;
+})();
+</script>
+</template>

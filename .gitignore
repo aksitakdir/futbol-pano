@@ -61,6 +61,7 @@ video/public/players/
 # HyperFrames reel projects: renders, caches and generated audio stay local
 reels/*/out/
 reels/*/.hyperframes/
+reels/_charts/*/.hyperframes/
 reels/*/node_modules/
 reels/*/assets/src/
 reels/*/_v2/
