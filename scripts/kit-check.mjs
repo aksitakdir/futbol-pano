@@ -304,6 +304,26 @@ export function briefErrors(dir) {
   if (v && !v.includes(BRAND_VOICE) && !/^none\b/i.test(v)) errs.push(`${rel}/BRIEF.md: voice "${v}" is not the brand voice (Brian, ${BRAND_VOICE}); changing it is the owner's call, recorded in memory first`);
   if (/(?<!no |never a |not a )\bfade/i.test(field(t, "Seam hit"))) errs.push(`${rel}/BRIEF.md: the seam hit is a fade; the loop lands on a hit`);
   if (!/^\d{4}-\d{2}-\d{2}/.test(field(t, "Approved by owner"))) errs.push(`${rel}/BRIEF.md has no "Approved by owner: YYYY-MM-DD" line (only the owner's OK in chat counts)`);
+  // CTA (owner rules, 13 and 14 Dec 2026): a reel tells the viewer what to do and why. The brief names a question the reel
+  // leaves open (from "Left for the site") and the closing card shows it with "LINK IN BIO" and the address for >= 2 s.
+  // Applies to briefs approved from 13 Dec 2026; the Born in January reel was the first built to it.
+  const approved = (field(t, "Approved by owner").match(/^\d{4}-\d{2}-\d{2}/) || [""])[0];
+  if (approved >= "2026-12-13") {
+    if (!field(t, "CTA")) errs.push(`${rel}/BRIEF.md has no "CTA:" line: the question the reel leaves open for the site (from "Left for the site") + LINK IN BIO`);
+    if (!field(t, "Left for the site")) errs.push(`${rel}/BRIEF.md has no "Left for the site:" line`);
+    // ownership + promise (owner, 14 Dec 2026): the CTA says this is our finding and that the fuller analysis is on the site,
+    // and a voiced reel names Scout Gamer in its voice-over (the line that hands the viewer over).
+    const cta = field(t, "CTA");
+    if (cta && !/\b(we|our|scout gamer)\b/i.test(cta)) errs.push(`${rel}/BRIEF.md: the CTA does not claim the finding as ours ("we counted…", "our analysis", "Scout Gamer analysis")`);
+    if (cta && !/\b(full|whole|complete|all\b|every|analysis|ranked|ranking)/i.test(cta)) errs.push(`${rel}/BRIEF.md: the CTA does not promise what the site has beyond the reel ("the full analysis: …", "all ten, ranked")`);
+    const vsec = (t.split(/^##\s*Voice-over.*$/im)[1] || "").split(/^##\s/m)[0];
+    if (!/^none\b/i.test(field(t, "Voice")) && !/scout gamer/i.test(vsec)) errs.push(`${rel}/BRIEF.md: the "## Voice-over" section never says "Scout Gamer": the last line hands the viewer to the site`);
+    const ix = path.join(dir, "index.html");
+    if (fs.existsSync(ix)) {
+      const vis = fs.readFileSync(ix, "utf8").replace(/<style[\s\S]*?<\/style>|<script[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, " ");
+      if (!/link in bio/i.test(vis)) errs.push(`${rel}/index.html never shows "LINK IN BIO": the closing card carries the CTA question, LINK IN BIO and scoutgamer.com for at least 2 s`);
+    }
+  }
   return errs;
 }
 

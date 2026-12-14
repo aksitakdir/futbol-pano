@@ -13,7 +13,7 @@ written down and none was read.
 ## 0. Read before building (every time, no exceptions)
 
 1. `video/out/ready-to-post/POSTS.md` — the header (rules) and the latest section (the shape to copy).
-2. `docs/SOCIAL-STRATEGY.md` §8 (visual identity) and §10.6c (UTM scheme).
+2. `docs/SOCIAL-STRATEGY.md` §8 (visual identity), §10.3–10.5 (CTA by stage, where the link sits, CTA language: specific and concrete, never a formula) and §10.6c (UTM scheme). §10.5 was missing from this list until 14 Dec 2026, which is why three reels shipped with an address and no reason to go.
 3. `docs/CONTENT-STRATEGY-V2.md` §5.3 (AI images of real players) and the memory notes on reels
    (format, loop craft, AI player images, video reply lines, UTM, read-standards-first).
 
@@ -38,6 +38,7 @@ World: <the device derived from the article's dynamic>
 Voice: Brian (nPczCjzI2devNBz1zQrb)      # the brand voice; "none" for a music-only reel; any other voice is the owner's call
 Motion floor: <what this reel does at least as well as the previous one: custom device, cutouts on depth layers, beat-locked hits>
 Left for the site: <what the reel deliberately withholds: the full ranking, the other names, the minutes. A reel that tells the whole article gives no reason to click (the Wonderkids reel was never posted for this)>
+CTA: <ownership ("we counted…", "Scout Gamer analysis") + promise ("the full analysis: …") + the question the reel leaves open, taken from "Left for the site" (e.g. "Which league is the most skewed?"), shown on the closing card with LINK IN BIO (X cut: LINK BELOW) and scoutgamer.com; the running line carries it too; the caption asks the viewer something they can answer in a comment>
 Approved by owner: YYYY-MM-DD            # only the owner's OK in chat counts; never write it yourself ahead of that
 ```
 
@@ -70,6 +71,19 @@ and is dated. A "Valid until" block lists the games that would make a line stale
   below or the side, never down through the top. Before review run `node scripts/brand-zone-sheet.mjs <file.mp4>` on the
   Instagram and the X file, look at every strip, and write `Brand zone clear: yes YYYY-MM-DD` in REVIEW.md (kit-check requires it;
   owner rule, 11 Dec 2026).
+- **Every reel ends on a call to action (owner, 13 Dec 2026).** The viewer must know what to do and why: the closing card
+  (at least 2 s) asks the question from the brief's `CTA:` line, then **LINK IN BIO** (X cut: **LINK BELOW**) and the address; the
+  running line repeats the question. An address alone is not a CTA: the first Born in January cut showed scoutgamer.com for 1.5 s
+  and gave nobody a reason to go. kit-check refuses a brief (approved from 13 Dec) without `CTA:` or a reel that never shows LINK IN BIO.
+  **The CTA opens a loop, it does not list topics (owner, 14 Dec 2026, Born in January):** a card that lists what the
+  article covers ("which league, whether it fades, why England") gives no reason to click, and a reel that already answers
+  one of those items breaks its own promise. "Left for the site:" names the article's strongest twist by name (the finding
+  the viewer would ask about next: Born in January's underdog study), and the closing card and the last voice line tease
+  it as an unanswered question. Ownership is shown as the scope of the work (leagues, players, tournaments, sources),
+  because "we counted" alone did not read as a study.
+  **The CTA claims and promises (owner, 14 Dec 2026):** it says the finding is ours ("We counted 5,057 players", "Scout Gamer
+  analysis") and names what the site has beyond the reel ("The full analysis: which league…, whether…, why…"). A voiced reel's
+  last line hands over by name ("The full analysis is on Scout Gamer."). kit-check checks all three in BRIEF.md.
 - The closing card names the article (its title), dates it (FIGURES AS OF …) and shows **scoutgamer.com**; a running line
   with the address (an LED board, a ticker) is the default for list pieces. kit-check refuses a reel that never shows the address.
 - Loudness -16..-14 LUFS target (gate allows -21..-12).

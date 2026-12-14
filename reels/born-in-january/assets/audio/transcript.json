@@ -1,0 +1,452 @@
+[
+  {
+    "text": "Youth",
+    "start": 0.03,
+    "end": 0.21,
+    "id": "w0"
+  },
+  {
+    "text": "football",
+    "start": 0.38,
+    "end": 0.88,
+    "id": "w1"
+  },
+  {
+    "text": "sorts",
+    "start": 0.89,
+    "end": 1.23,
+    "id": "w2"
+  },
+  {
+    "text": "children",
+    "start": 1.23,
+    "end": 1.77,
+    "id": "w3"
+  },
+  {
+    "text": "by",
+    "start": 1.82,
+    "end": 1.91,
+    "id": "w4"
+  },
+  {
+    "text": "birth",
+    "start": 1.91,
+    "end": 2.22,
+    "id": "w5"
+  },
+  {
+    "text": "year.",
+    "start": 2.25,
+    "end": 2.56,
+    "id": "w6"
+  },
+  {
+    "text": "So",
+    "start": 2.59,
+    "end": 2.72,
+    "id": "w7"
+  },
+  {
+    "text": "a",
+    "start": 2.72,
+    "end": 2.77,
+    "id": "w8"
+  },
+  {
+    "text": "January",
+    "start": 2.81,
+    "end": 3.38,
+    "id": "w9"
+  },
+  {
+    "text": "kid",
+    "start": 3.38,
+    "end": 3.63,
+    "id": "w10"
+  },
+  {
+    "text": "is",
+    "start": 3.63,
+    "end": 3.79,
+    "id": "w11"
+  },
+  {
+    "text": "almost",
+    "start": 3.79,
+    "end": 4.28,
+    "id": "w12"
+  },
+  {
+    "text": "a",
+    "start": 4.29,
+    "end": 4.33,
+    "id": "w13"
+  },
+  {
+    "text": "year",
+    "start": 4.38,
+    "end": 4.7,
+    "id": "w14"
+  },
+  {
+    "text": "older",
+    "start": 4.7,
+    "end": 5.16,
+    "id": "w15"
+  },
+  {
+    "text": "than",
+    "start": 5.19,
+    "end": 5.37,
+    "id": "w16"
+  },
+  {
+    "text": "a",
+    "start": 5.37,
+    "end": 5.54,
+    "id": "w17"
+  },
+  {
+    "text": "December",
+    "start": 5.54,
+    "end": 6.15,
+    "id": "w18"
+  },
+  {
+    "text": "kid,",
+    "start": 6.15,
+    "end": 6.51,
+    "id": "w19"
+  },
+  {
+    "text": "and",
+    "start": 6.51,
+    "end": 6.69,
+    "id": "w20"
+  },
+  {
+    "text": "coaches",
+    "start": 6.69,
+    "end": 7.1,
+    "id": "w21"
+  },
+  {
+    "text": "pick",
+    "start": 7.1,
+    "end": 7.34,
+    "id": "w22"
+  },
+  {
+    "text": "him.",
+    "start": 7.34,
+    "end": 7.72,
+    "id": "w23"
+  },
+  {
+    "text": "Nine",
+    "start": 7.75,
+    "end": 7.93,
+    "id": "w24"
+  },
+  {
+    "text": "top",
+    "start": 8.1,
+    "end": 8.33,
+    "id": "w25"
+  },
+  {
+    "text": "leagues,",
+    "start": 8.33,
+    "end": 9.13,
+    "id": "w26"
+  },
+  {
+    "text": "558",
+    "start": 9.14,
+    "end": 9.92,
+    "id": "w27"
+  },
+  {
+    "text": "players",
+    "start": 10.28,
+    "end": 10.58,
+    "id": "w28"
+  },
+  {
+    "text": "born",
+    "start": 10.58,
+    "end": 10.94,
+    "id": "w29"
+  },
+  {
+    "text": "in",
+    "start": 10.94,
+    "end": 11.11,
+    "id": "w30"
+  },
+  {
+    "text": "January,",
+    "start": 11.11,
+    "end": 11.96,
+    "id": "w31"
+  },
+  {
+    "text": "296",
+    "start": 11.98,
+    "end": 12.87,
+    "id": "w32"
+  },
+  {
+    "text": "in",
+    "start": 12.87,
+    "end": 13.07,
+    "id": "w33"
+  },
+  {
+    "text": "December.",
+    "start": 13.07,
+    "end": 14.16,
+    "id": "w34"
+  },
+  {
+    "text": "But",
+    "start": 14.23,
+    "end": 14.41,
+    "id": "w35"
+  },
+  {
+    "text": "in",
+    "start": 14.41,
+    "end": 14.58,
+    "id": "w36"
+  },
+  {
+    "text": "England,",
+    "start": 14.58,
+    "end": 15.2,
+    "id": "w37"
+  },
+  {
+    "text": "the",
+    "start": 15.2,
+    "end": 15.32,
+    "id": "w38"
+  },
+  {
+    "text": "year",
+    "start": 15.39,
+    "end": 15.58,
+    "id": "w39"
+  },
+  {
+    "text": "starts",
+    "start": 15.58,
+    "end": 15.92,
+    "id": "w40"
+  },
+  {
+    "text": "in",
+    "start": 15.92,
+    "end": 16.05,
+    "id": "w41"
+  },
+  {
+    "text": "September.",
+    "start": 16.05,
+    "end": 16.84,
+    "id": "w42"
+  },
+  {
+    "text": "September,",
+    "start": 16.86,
+    "end": 17.89,
+    "id": "w43"
+  },
+  {
+    "text": "52.",
+    "start": 17.89,
+    "end": 18.76,
+    "id": "w44"
+  },
+  {
+    "text": "August,",
+    "start": 18.79,
+    "end": 19.55,
+    "id": "w45"
+  },
+  {
+    "text": "23.",
+    "start": 19.55,
+    "end": 20.46,
+    "id": "w46"
+  },
+  {
+    "text": "The",
+    "start": 20.49,
+    "end": 20.65,
+    "id": "w47"
+  },
+  {
+    "text": "calendar",
+    "start": 20.65,
+    "end": 21.17,
+    "id": "w48"
+  },
+  {
+    "text": "picks",
+    "start": 21.17,
+    "end": 21.48,
+    "id": "w49"
+  },
+  {
+    "text": "players.",
+    "start": 21.49,
+    "end": 22.16,
+    "id": "w50"
+  },
+  {
+    "text": "The",
+    "start": 22.19,
+    "end": 22.37,
+    "id": "w51"
+  },
+  {
+    "text": "cutoff",
+    "start": 22.37,
+    "end": 22.83,
+    "id": "w52"
+  },
+  {
+    "text": "picks",
+    "start": 22.83,
+    "end": 23.2,
+    "id": "w53"
+  },
+  {
+    "text": "the",
+    "start": 23.2,
+    "end": 23.41,
+    "id": "w54"
+  },
+  {
+    "text": "month.",
+    "start": 23.42,
+    "end": 24.04,
+    "id": "w55"
+  },
+  {
+    "text": "We",
+    "start": 24.07,
+    "end": 24.17,
+    "id": "w56"
+  },
+  {
+    "text": "check",
+    "start": 24.17,
+    "end": 24.49,
+    "id": "w57"
+  },
+  {
+    "text": "nine",
+    "start": 24.49,
+    "end": 24.76,
+    "id": "w58"
+  },
+  {
+    "text": "leagues",
+    "start": 24.76,
+    "end": 25.24,
+    "id": "w59"
+  },
+  {
+    "text": "in",
+    "start": 25.24,
+    "end": 25.4,
+    "id": "w60"
+  },
+  {
+    "text": "every",
+    "start": 25.4,
+    "end": 25.81,
+    "id": "w61"
+  },
+  {
+    "text": "World",
+    "start": 25.81,
+    "end": 26.22,
+    "id": "w62"
+  },
+  {
+    "text": "Cup",
+    "start": 26.22,
+    "end": 26.33,
+    "id": "w63"
+  },
+  {
+    "text": "squad.",
+    "start": 26.6,
+    "end": 26.92,
+    "id": "w64"
+  },
+  {
+    "text": "And",
+    "start": 26.95,
+    "end": 27.05,
+    "id": "w65"
+  },
+  {
+    "text": "the",
+    "start": 27.05,
+    "end": 27.13,
+    "id": "w66"
+  },
+  {
+    "text": "youngest",
+    "start": 27.17,
+    "end": 27.54,
+    "id": "w67"
+  },
+  {
+    "text": "who",
+    "start": 27.54,
+    "end": 27.67,
+    "id": "w68"
+  },
+  {
+    "text": "make",
+    "start": 27.67,
+    "end": 27.85,
+    "id": "w69"
+  },
+  {
+    "text": "it?",
+    "start": 27.85,
+    "end": 28.12,
+    "id": "w70"
+  },
+  {
+    "text": "That's",
+    "start": 28.15,
+    "end": 28.38,
+    "id": "w71"
+  },
+  {
+    "text": "on",
+    "start": 28.5,
+    "end": 28.59,
+    "id": "w72"
+  },
+  {
+    "text": "Scout",
+    "start": 28.69,
+    "end": 28.92,
+    "id": "w73"
+  },
+  {
+    "text": "Gamer.",
+    "start": 28.92,
+    "end": 29.32,
+    "id": "w74"
+  }
+]

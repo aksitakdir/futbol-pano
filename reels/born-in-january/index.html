@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+@font-face { font-family: "Space Grotesk"; src: url("assets/fonts/space-grotesk.ttf"); font-weight: 300 700; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #060f1e; }
+#root { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden;
+  background: radial-gradient(120% 70% at 50% 38%, #10294a 0%, #0a1830 45%, #060f1e 100%);
+  font-family: "Space Grotesk", sans-serif; color: #f0f3f6; }
+.mono { font-family: "IBM Plex Mono", monospace; }
+.layer { position: absolute; inset: 0; }
+
+/* headline at frame 0 / seam */
+#hook { position: absolute; left: 120px; top: 300px; width: 840px; font-size: 92px; font-weight: 700; line-height: 0.98; letter-spacing: -3px; }
+#hook b { color: #2fe6c4; }
+#hooksub { position: absolute; left: 124px; top: 506px; font-size: 26px; letter-spacing: 3px; color: #FFD479; }
+
+/* the calendar */
+#cal { position: absolute; left: 270px; top: 600px; width: 540px; height: 560px; perspective: 1600px; transform-origin: 50% 0%; }
+#cal .bind { position: absolute; left: 0; top: 0; width: 540px; height: 84px; border-radius: 20px 20px 6px 6px;
+  background: linear-gradient(180deg, #1f3a5a, #12263f); box-shadow: 0 10px 30px rgba(0,0,0,.45); z-index: 40;
+  display: flex; align-items: center; justify-content: center; font-size: 22px; letter-spacing: 4px; color: #9fc2d8; }
+#cal .ring { position: absolute; top: -18px; width: 26px; height: 56px; border-radius: 13px; background: linear-gradient(180deg,#cfd8e3,#7d8a99); z-index: 41; }
+#cal .page { position: absolute; left: 10px; top: 70px; width: 520px; height: 480px; border-radius: 4px 4px 18px 18px;
+  background: linear-gradient(180deg, #f6f2e8, #e9e2d2); color: #0d1b2e; transform-origin: 50% 0%;
+  box-shadow: 0 2px 0 #d6cdb9, 0 18px 40px rgba(0,0,0,.35); }
+#cal .page .m { position: absolute; left: 0; width: 100%; top: 70px; text-align: center; font-size: 210px; font-weight: 700; letter-spacing: -8px; line-height: 1; }
+#cal .page .d { position: absolute; left: 0; width: 100%; top: 300px; text-align: center; font-size: 30px; letter-spacing: 5px; color: #5b6b7d; }
+#cal .page .tag { position: absolute; left: 0; width: 100%; top: 360px; text-align: center; font-size: 24px; letter-spacing: 3px; font-weight: 700; }
+#cal .page.jan .m { color: #007a64; }
+#cal .page.dec .m { color: #d9503f; }
+#cal .page.sep .m { color: #007a64; }
+
+#ruler { position: absolute; left: 120px; top: 1010px; width: 840px; height: 40px; }
+#ruler .line { position: absolute; left: 0; top: 18px; width: 840px; height: 4px; border-radius: 2px; background: linear-gradient(90deg,#2fe6c4,#FFD479,#ff6b5a); transform-origin: 0 50%; }
+#ruler .l { position: absolute; top: -26px; font-size: 22px; letter-spacing: 3px; }
+#ruler .mid { position: absolute; left: 0; width: 840px; text-align: center; top: 30px; font-size: 24px; letter-spacing: 4px; color: #FFD479; }
+
+#picked { position: absolute; left: 560px; top: 700px; padding: 10px 26px; border: 6px solid #2fe6c4; border-radius: 14px; color: #2fe6c4;
+  font-size: 60px; font-weight: 700; letter-spacing: 4px; transform: rotate(-12deg); background: rgba(6,15,30,.55); }
+
+/* chart */
+#hdr { position: absolute; left: 390px; top: 318px; width: 570px; }
+#hdr .k { font-size: 24px; letter-spacing: 4px; color: #FFD479; }
+#hdr .t { font-size: 64px; font-weight: 700; letter-spacing: -2px; line-height: 1.02; margin-top: 8px; }
+#hdr .t b { color: #2fe6c4; }
+#hdr .s { font-size: 22px; letter-spacing: 2px; color: #8fa3b8; margin-top: 12px; }
+.axis { position: absolute; left: 120px; top: 1120px; width: 768px; height: 3px; background: rgba(255,255,255,.2); }
+.bar { position: absolute; bottom: 800px; width: 52px; border-radius: 10px 10px 2px 2px; background: rgba(255,255,255,.14); transform-origin: 50% 100%; }
+.bar.hi { background: linear-gradient(180deg,#2fe6c4,#00d4aa 60%,#22d3ee); box-shadow: 0 0 50px rgba(47,230,196,.35); }
+.bar.lo { background: linear-gradient(180deg,#ff6b5a,#c4473b); }
+.mo { position: absolute; top: 1134px; width: 60px; margin-left: -4px; text-align: center; font-size: 24px; font-weight: 600; letter-spacing: 1px; color: #8b9db2; }
+.mo.hi { color: #2fe6c4; } .mo.lo { color: #ff6b5a; }
+.num { position: absolute; width: 300px; font-size: 96px; font-weight: 700; line-height: 1; letter-spacing: -3px; }
+#chip { position: absolute; left: 330px; top: 1196px; width: 420px; text-align: center; background: #FFD479; color: #060f1e; font-weight: 700; font-size: 40px; padding: 12px 0; border-radius: 999px; }
+
+/* England */
+#eng { position: absolute; left: 390px; top: 318px; width: 570px; }
+#eng .k { font-size: 24px; letter-spacing: 4px; color: #FFD479; }
+#eng .t { font-size: 80px; font-weight: 700; letter-spacing: -2px; line-height: 1; margin-top: 8px; }
+#eng .s { font-size: 22px; letter-spacing: 2px; color: #8fa3b8; margin-top: 12px; line-height: 1.4; }
+#minical { position: absolute; left: 120px; top: 318px; width: 230px; height: 236px; }
+#minical .b { position: absolute; left: 0; top: 0; width: 230px; height: 40px; border-radius: 10px 10px 3px 3px; background: linear-gradient(180deg,#1f3a5a,#12263f); }
+#minical .p { position: absolute; left: 5px; top: 34px; width: 220px; height: 200px; border-radius: 3px 3px 10px 10px; background: linear-gradient(180deg,#f6f2e8,#e9e2d2); transform-origin: 50% 0%;
+  display: flex; align-items: center; justify-content: center; font-size: 92px; font-weight: 700; letter-spacing: -4px; color: #007a64; }
+#chip2 { position: absolute; left: 300px; top: 1196px; width: 480px; text-align: center; background: #FFD479; color: #060f1e; font-weight: 700; font-size: 40px; padding: 12px 0; border-radius: 999px; }
+
+/* closing lines */
+.big { position: absolute; left: 120px; width: 840px; font-size: 104px; font-weight: 700; line-height: 0.98; letter-spacing: -3px; }
+#l1 { top: 430px; } #l1 b { color: #2fe6c4; }
+#l2 { top: 790px; color: #FFD479; }
+
+/* end card */
+#card { position: absolute; left: 120px; top: 360px; width: 840px; }
+#card .k { font-size: 26px; letter-spacing: 5px; color: #FFD479; }
+#card .t { font-size: 86px; font-weight: 700; letter-spacing: -2.5px; line-height: 1.0; margin-top: 22px; }
+#card .q { font-size: 44px; font-weight: 600; color: #c9d6e3; margin-top: 34px; line-height: 1.25; }
+#card .bio { display: inline-block; margin-top: 40px; padding: 12px 26px; border-radius: 999px; background: #FFD479; color: #060f1e; font-size: 34px; font-weight: 700; letter-spacing: 2px; }
+#card .t b { color: #2fe6c4; font-weight: 700; }
+#card .sc { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+#card .sc span { display: inline-block; padding: 9px 16px; border-radius: 10px; border: 2px solid #2fe6c4; color: #e6fff9; background: rgba(47,230,196,0.12); font-size: 24px; letter-spacing: 2px; }
+#card .q i { font-style: normal; color: #FFD479; }
+#card .d { font-size: 22px; letter-spacing: 3px; color: #8fa3b8; margin-top: 40px; line-height: 1.5; }
+#card .url { display: block; width: max-content; margin-top: 18px; padding: 22px 44px; border-radius: 22px; background: #0b1a2e; border: 3px solid #2fe6c4;
+  font-size: 72px; font-weight: 700; letter-spacing: -1px; color: #f0f3f6; box-shadow: 0 0 60px rgba(47,230,196,.25); }
+
+/* running line */
+#tick { position: absolute; left: 0; top: 1300px; width: 1080px; height: 64px; overflow: hidden; background: rgba(4,10,20,.75); border-top: 2px solid rgba(47,230,196,.35); border-bottom: 2px solid rgba(47,230,196,.35); }
+#tick .run { position: absolute; left: 0; top: 0; height: 64px; white-space: nowrap; display: flex; }
+#tick .seg { font-size: 28px; line-height: 64px; letter-spacing: 4px; color: #FFD479; padding-right: 0; }
+#tick .seg i { font-style: normal; color: #2fe6c4; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="30" data-width="1080" data-height="1920">
+
+  <!-- scene: hook + calendar (0 - 7.8, and the seam 29.3 - 30) -->
+  <div id="s1" class="clip layer" data-start="0" data-duration="30" data-track-index="0" data-track-kind="graphics">
+    <div id="hook">THE CALENDAR<br><b>PICKS PLAYERS.</b></div>
+    <div id="hooksub" class="mono">ONE BIRTH YEAR · ONE AGE GROUP</div>
+    <div id="cal" data-layout-allow-overlap data-layout-allow-occlusion>
+      <div class="ring" style="left:120px"></div><div class="ring" style="left:394px"></div>
+      <div class="bind mono">AGE GROUP · BORN 2008</div>
+      <div data-layout-allow-occlusion data-layout-allow-overlap class="page dec" id="p11"><div class="m">DEC</div><div class="d mono">31 DECEMBER</div><div class="tag mono" style="color:#d9503f">YOUNGEST IN THE GROUP</div></div>
+      <div data-layout-allow-occlusion data-layout-allow-overlap class="page" id="p10"><div class="m">NOV</div></div>
+      <div data-layout-allow-occlusion data-layout-allow-overlap class="page" id="p9"><div class="m">OCT</div></div>
+      <div data-layout-allow-occlusion data-layout-allow-overlap class="page" id="p8"><div class="m">SEP</div></div>
+      <div data-layout-allow-occlusion data-layout-allow-overlap class="page" id="p7"><div class="m">AUG</div></div>
+      <div data-layout-allow-occlusion data-layout-allow-overlap class="page" id="p6"><div class="m">JUL</div></div>
+      <div data-layout-allow-occlusion data-layout-allow-overlap class="page" id="p5"><div class="m">JUN</div></div>
+      <div data-layout-allow-occlusion data-layout-allow-overlap class="page" id="p4"><div class="m">MAY</div></div>
+      <div data-layout-allow-occlusion data-layout-allow-overlap class="page" id="p3"><div class="m">APR</div></div>
+      <div data-layout-allow-occlusion data-layout-allow-overlap class="page" id="p2"><div class="m">MAR</div></div>
+      <div data-layout-allow-occlusion data-layout-allow-overlap class="page" id="p1"><div class="m">FEB</div></div>
+      <div data-layout-allow-occlusion data-layout-allow-overlap class="page jan" id="p0"><div class="m">JAN</div><div class="d mono">1 JANUARY</div><div class="tag mono" style="color:#007a64">OLDEST IN THE GROUP</div></div>
+    </div>
+    <div id="ruler">
+      <div class="l mono" style="left:0;color:#2fe6c4">1 JAN</div><div class="l mono" style="right:0;color:#ff6b5a">31 DEC</div>
+      <div class="line"></div>
+      <div class="mid mono">ALMOST A YEAR OLDER</div>
+    </div>
+    <div id="picked" class="mono">PICKED</div>
+  </div>
+
+  <!-- scene: nine leagues (7.75 - 14.2) -->
+  <div id="s2" class="clip layer" data-start="7.6" data-duration="6.75" data-track-index="1" data-track-kind="graphics">
+    <div id="minical2" style="position:absolute;left:120px;top:318px;width:230px;height:236px">
+      <div style="position:absolute;left:0;top:0;width:230px;height:40px;border-radius:10px 10px 3px 3px;background:linear-gradient(180deg,#1f3a5a,#12263f)"></div>
+      <div style="position:absolute;left:5px;top:34px;width:220px;height:200px;border-radius:3px 3px 10px 10px;background:linear-gradient(180deg,#f6f2e8,#e9e2d2);display:flex;align-items:center;justify-content:center;font-size:92px;font-weight:700;letter-spacing:-4px;color:#007a64">JAN</div>
+    </div>
+    <div id="hdr">
+      <div class="k mono">OUR COUNT · 9 TOP LEAGUES</div>
+      <div class="t">5,057 players.<br>Born in <b>January</b>?</div>
+      <div class="s mono">SQUAD LISTS · 26 NOV 2026</div>
+    </div>
+    <div class="axis"></div>
+    <div id="bars"></div>
+    <div id="mos"></div>
+    <div class="num" id="n-jan" style="left:120px;text-align:left;top:584px;color:#2fe6c4">558</div>
+    <div class="num" id="n-dec" style="left:588px;text-align:right;top:774px;color:#ff6b5a">296</div>
+    <div id="brk" style="position:absolute;left:176px;top:897px;width:652px;height:3px;background:repeating-linear-gradient(90deg,#FFD479 0 12px,transparent 12px 22px);transform-origin:0 50%"></div>
+    <div id="chip">NEARLY 2 TO 1</div>
+  </div>
+
+  <!-- scene: England (14.2 - 20.45) -->
+  <div id="s3" class="clip layer" data-start="14.2" data-duration="6.3" data-track-index="2" data-track-kind="graphics">
+    <div id="minical"><div class="b"></div><div class="p" id="mp">JAN</div><div class="p" id="mp2" style="transform:rotateX(90deg)">SEP</div></div>
+    <div id="eng">
+      <div class="k mono">BUT IN ENGLAND</div>
+      <div class="t">The year starts in <span style="color:#2fe6c4">September</span>.</div>
+      <div class="s mono">SCHOOL YEAR · 1 SEP TO 31 AUG<br>435 ENGLISH PLAYERS · PL + CHAMPIONSHIP</div>
+    </div>
+    <div class="axis"></div>
+    <div id="emos"></div>
+    <div class="bar hi" id="e-sep" style="left:120px;height:374px"></div>
+    <div class="bar lo" id="e-aug" style="left:836px;height:165px"></div>
+    <div class="num" id="n-sep" style="left:120px;text-align:left;top:610px;color:#2fe6c4">52</div>
+    <div class="num" id="n-aug" style="left:588px;text-align:right;top:820px;color:#ff6b5a">23</div>
+    <div id="chip2">MORE THAN 2 TO 1</div>
+  </div>
+
+  <!-- scene: the two lines (20.45 - 23.75) -->
+  <div id="s4" class="clip layer" data-start="20.4" data-duration="3.4" data-track-index="0" data-track-kind="graphics">
+    <div class="big" id="l1">THE CALENDAR<br><b>PICKS PLAYERS.</b></div>
+    <div class="big" id="l2">THE CUT-OFF<br>PICKS THE MONTH.</div>
+  </div>
+
+  <!-- closing card (23.1 - 29.5): study scope (ownership) + open loop on the underdog twist -->
+  <div id="s5" class="clip layer" data-start="23.1" data-duration="6.7" data-track-index="1" data-track-kind="graphics">
+    <div id="card">
+      <div class="k mono">SCOUT GAMER ANALYSIS</div>
+      <div class="t">We checked <b>every squad.</b></div>
+      <div class="sc mono"><span>9 LEAGUES</span><span>5,057 PLAYERS</span><span>1,248 WORLD CUP PLAYERS</span><span>FIFA YOUTH DATA</span></div>
+      <div class="q">The twist: what happens to <i>the youngest who make it.</i></div>
+      <div class="bio mono" id="bio">LINK IN BIO</div>
+      <div class="url">scoutgamer.com</div>
+      <div class="d mono">BORN IN JANUARY, OR SEPTEMBER IN ENGLAND<br>FIGURES AS OF 26 NOVEMBER 2026</div>
+    </div>
+  </div>
+
+  <!-- running line, whole film -->
+  <div id="tickhost" class="clip layer" data-start="0" data-duration="30" data-track-index="4" data-track-kind="graphics">
+    <div id="tick"><div class="run" id="run">
+      <div class="seg mono" id="seg">&nbsp;BORN IN JANUARY <i>558</i> · BORN IN DECEMBER <i>296</i> · ENGLAND: SEPTEMBER <i>52</i> · AUGUST <i>23</i> · OUR STUDY: 9 LEAGUES · 5,057 PLAYERS · WORLD CUP SQUADS · THE TWIST: LINK IN BIO · SCOUTGAMER.COM ·</div>
+      <div class="seg mono">&nbsp;BORN IN JANUARY <i>558</i> · BORN IN DECEMBER <i>296</i> · ENGLAND: SEPTEMBER <i>52</i> · AUGUST <i>23</i> · OUR STUDY: 9 LEAGUES · 5,057 PLAYERS · WORLD CUP SQUADS · THE TWIST: LINK IN BIO · SCOUTGAMER.COM ·</div>
+      <div class="seg mono">&nbsp;BORN IN JANUARY <i>558</i> · BORN IN DECEMBER <i>296</i> · ENGLAND: SEPTEMBER <i>52</i> · AUGUST <i>23</i> · OUR STUDY: 9 LEAGUES · 5,057 PLAYERS · WORLD CUP SQUADS · THE TWIST: LINK IN BIO · SCOUTGAMER.COM ·</div>
+    </div></div>
+  </div>
+
+  <div id="brand" class="clip" data-composition-id="brand" data-composition-src="compositions/brand-frame.html" data-variable-values='{"tag":"TACTICS LAB"}' data-start="0" data-duration="30" data-track-index="3" data-track-kind="graphics" style="position:absolute; inset:0; z-index:60"></div>
+
+  <audio id="vo" src="assets/audio/vo30b.wav" data-start="0" data-duration="29.36" data-volume="1" data-track-index="5"></audio>
+  <audio id="music" src="assets/audio/music30.wav" data-start="0" data-duration="30" data-volume="0.2" data-track-index="6"></audio>
+  <audio id="sx-year" src="assets/sfx/stamp.mp3" data-start="2.25" data-duration="0.48" data-volume="0.5" data-track-index="7"></audio>
+  <audio id="sx-t1" src="assets/sfx/flip.mp3" data-start="3.45" data-duration="0.48" data-volume="0.45" data-track-index="8"></audio>
+  <audio id="sx-t2" src="assets/sfx/flip.mp3" data-start="4.45" data-duration="0.48" data-volume="0.45" data-track-index="9"></audio>
+  <audio id="sx-t3" src="assets/sfx/flip.mp3" data-start="5.3" data-duration="0.48" data-volume="0.45" data-track-index="8"></audio>
+  <audio id="sx-pick" src="assets/sfx/stamp.mp3" data-start="7.1" data-duration="0.48" data-volume="0.85" data-track-index="7"></audio>
+  <audio id="sx-558" src="assets/sfx/stamp.mp3" data-start="9.15" data-duration="0.48" data-volume="0.7" data-track-index="9"></audio>
+  <audio id="sx-296" src="assets/sfx/stamp.mp3" data-start="12.0" data-duration="0.48" data-volume="0.7" data-track-index="7"></audio>
+  <audio id="sx-chip" src="assets/sfx/stamp.mp3" data-start="13.2" data-duration="0.48" data-volume="0.6" data-track-index="8"></audio>
+  <audio id="sx-sort" src="assets/sfx/flip.mp3" data-start="15.6" data-duration="0.48" data-volume="0.55" data-track-index="9"></audio>
+  <audio id="sx-52" src="assets/sfx/stamp.mp3" data-start="17.9" data-duration="0.48" data-volume="0.7" data-track-index="7"></audio>
+  <audio id="sx-23" src="assets/sfx/stamp.mp3" data-start="19.55" data-duration="0.48" data-volume="0.7" data-track-index="8"></audio>
+  <audio id="sx-l1" src="assets/sfx/stamp.mp3" data-start="20.6" data-duration="0.48" data-volume="0.75" data-track-index="9"></audio>
+  <audio id="sx-l2" src="assets/sfx/stamp.mp3" data-start="22.3" data-duration="0.48" data-volume="0.75" data-track-index="7"></audio>
+  <audio id="sx-card" src="assets/sfx/flip.mp3" data-start="23.15" data-duration="0.48" data-volume="0.5" data-track-index="8"></audio>
+  <audio id="sx-5057" src="assets/sfx/stamp.mp3" data-start="24.49" data-duration="0.48" data-volume="0.6" data-track-index="7"></audio>
+  <audio id="sx-seam" src="assets/sfx/stamp.mp3" data-start="29.6" data-duration="0.48" data-volume="0.9" data-track-index="9"></audio>
+</div>
+
+<script>
+(function () {
+  // Nine leagues, 5,057 players, squad lists as of 26 November 2026 (article #182 / results-2026-12-05.txt)
+  var MON = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+  var N = [558,520,484,458,473,442,402,375,368,349,332,296];
+  var X0 = 120, STEP = 64.7, BW = 52, SCALE = 0.72;   // 12 bars across x 120-888
+  var bars = document.getElementById("bars"), mos = document.getElementById("mos"), emos = document.getElementById("emos");
+  for (var i = 0; i < 12; i++) {
+    var b = document.createElement("div");
+    b.className = "bar" + (i === 0 ? " hi" : i === 11 ? " lo" : "");
+    b.id = "b" + i;
+    b.style.left = (X0 + i * STEP) + "px"; b.style.height = Math.round(N[i] * SCALE) + "px";
+    bars.appendChild(b);
+    var m = document.createElement("div");
+    m.className = "mo mono" + (i === 0 ? " hi" : i === 11 ? " lo" : "");
+    m.style.left = (X0 + i * STEP) + "px"; m.textContent = MON[i];
+    mos.appendChild(m);
+    var e = document.createElement("div");
+    e.className = "mo mono em"; e.id = "em" + i;
+    e.style.left = (X0 + i * STEP) + "px"; e.textContent = MON[i];
+    emos.appendChild(e);
+  }
+  // England bars sit on the slots the re-sort gives September (first) and August (last)
+  document.getElementById("e-sep").style.left = X0 + "px";
+  document.getElementById("e-aug").style.left = (X0 + 11 * STEP) + "px";
+
+  var tl = gsap.timeline({ paused: true });
+  var q = function (s) { return document.querySelectorAll(s); };
+
+  // ---------- scene 1: hook, calendar, tear-off (0 - 7.75) ----------
+  tl.to("#hooksub", { color: "#ffffff", scale: 1.04, transformOrigin: "0% 50%", duration: 0.18, yoyo: true, repeat: 1 }, 0.9);
+  tl.fromTo("#cal .bind", { scale: 1 }, { scale: 1.06, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out" }, 2.22);
+  // hook steps aside for the comparison
+  tl.to("#hook, #hooksub", { x: -1000, duration: 0.45, ease: "power3.in" }, 2.6);
+  tl.to("#cal", { y: -250, duration: 0.5, ease: "power3.inOut" }, 2.7);
+  // tear Feb..Dec: January page lifts first, then the year flies off
+  var tears = [0,1,2,3,4,5,6,7,8,9,10];
+  var t0 = 3.4, dt = 0.205;
+  tears.forEach(function (k, j) {
+    var at = t0 + j * dt;
+    tl.to("#p" + k, { rotationX: -80, y: 520, rotation: (j % 2 ? 9 : -9), opacity: 0, duration: 0.42, ease: "power2.in" }, at);
+  });
+  tl.fromTo("#ruler .line", { scaleX: 0 }, { scaleX: 1, duration: 2.2, ease: "none" }, 3.4);
+  tl.fromTo("#ruler .l, #ruler .mid", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 3.4);
+  tl.fromTo("#ruler .mid", { scale: 0.8 }, { scale: 1, duration: 0.3, ease: "back.out(2)" }, 4.42);
+  // "and coaches pick him": January comes back down over December, PICKED stamps
+  tl.fromTo("#p0", { rotationX: -80, y: 520, rotation: -9, opacity: 0 }, { rotationX: 0, y: 0, rotation: 0, opacity: 1, duration: 0.4, ease: "power3.out", immediateRender: false }, 6.6);
+  tl.fromTo("#picked", { scale: 2.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.22, ease: "power4.in" }, 6.92);
+  tl.to("#cal", { x: -8, duration: 0.05, yoyo: true, repeat: 3 }, 7.14);
+  // hand over to the chart
+  tl.to("#cal, #picked, #ruler", { x: -1100, duration: 0.45, ease: "power3.in" }, 7.5);
+
+  // ---------- scene 2: nine leagues (7.6 - 14.2) ----------
+  tl.fromTo("#minical2", { x: -400 }, { x: 0, duration: 0.45, ease: "power3.out" }, 7.75);
+  tl.fromTo("#hdr", { x: 700 }, { x: 0, duration: 0.5, ease: "power3.out" }, 7.75);
+  tl.fromTo("#s2 .axis", { scaleX: 0, transformOrigin: "0 50%" }, { scaleX: 1, duration: 0.4 }, 8.0);
+  tl.fromTo("#bars .bar", { scaleY: 0 }, { scaleY: 1, duration: 0.7, stagger: 0.07, ease: "power3.out" }, 8.1);
+  tl.fromTo("#mos .mo", { opacity: 0 }, { opacity: 1, duration: 0.3, stagger: 0.05 }, 8.1);
+  var c = { j: 0, d: 0 };
+  tl.fromTo("#n-jan", { scale: 1.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.25, ease: "power4.in" }, 9.14);
+  tl.to(c, { j: 558, duration: 0.8, ease: "power2.out", onUpdate: function () { document.getElementById("n-jan").textContent = Math.round(c.j); } }, 9.14);
+  tl.fromTo("#b0", { filter: "brightness(1)" }, { filter: "brightness(1.6)", duration: 0.2, yoyo: true, repeat: 1 }, 9.3);
+  tl.fromTo("#brk", { scaleX: 0 }, { scaleX: 1, duration: 1.0, ease: "power2.inOut" }, 10.3);
+  tl.fromTo("#bars .bar", { y: 0 }, { y: -8, duration: 1.6, ease: "sine.inOut", stagger: 0.03 }, 10.3);
+  tl.fromTo("#mos .mo.hi", { scale: 1 }, { scale: 1.35, duration: 0.18, yoyo: true, repeat: 1 }, 11.1);
+  tl.fromTo("#n-dec", { scale: 1.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.25, ease: "power4.in" }, 11.98);
+  tl.to(c, { d: 296, duration: 0.8, ease: "power2.out", onUpdate: function () { document.getElementById("n-dec").textContent = Math.round(c.d); } }, 11.98);
+  tl.fromTo("#b11", { filter: "brightness(1)" }, { filter: "brightness(1.6)", duration: 0.2, yoyo: true, repeat: 1 }, 12.1);
+  tl.fromTo("#chip", { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2.2)" }, 13.2);
+  // out
+  tl.to("#bars .bar", { scaleY: 0, duration: 0.3, stagger: 0.015, ease: "power2.in" }, 13.85);
+  tl.to("#n-jan, #n-dec, #chip, #hdr, #brk", { x: -1100, duration: 0.35, ease: "power3.in" }, 13.85);
+
+  // ---------- scene 3: England, the calendar re-sorts (14.2 - 20.45) ----------
+  tl.fromTo("#eng", { x: 700 }, { x: 0, duration: 0.45, ease: "power3.out" }, 14.25);
+  tl.fromTo("#s3 .axis", { scaleX: 0, transformOrigin: "0 50%" }, { scaleX: 1, duration: 0.3 }, 14.3);
+  tl.fromTo("#emos .mo", { opacity: 0 }, { opacity: 1, duration: 0.2, stagger: 0.02 }, 14.3);
+  // the mini calendar flips to September
+  tl.to("#mp", { rotationX: -90, duration: 0.18, ease: "power2.in" }, 15.55);
+  tl.fromTo("#mp2", { rotationX: 90 }, { rotationX: 0, duration: 0.22, ease: "power2.out" }, 15.73);
+  // re-sort: September moves to the front, the months hop into school-year order
+  // JAN-AUG dip below the axis and travel right; SEP-DEC slide left along it
+  for (var k = 0; k < 12; k++) {
+    var to = (k - 8 + 12) % 12, st = 15.6;
+    if (k >= 8) {
+      tl.to("#em" + k, { x: (to - k) * STEP, duration: 0.55, ease: "power3.inOut" }, st + 0.1);
+    } else {
+      tl.to("#em" + k, { y: 56, opacity: 0.35, duration: 0.16, ease: "power2.in" }, st);
+      tl.to("#em" + k, { x: (to - k) * STEP, duration: 0.45, ease: "power2.inOut" }, st + 0.16);
+      tl.to("#em" + k, { y: 0, opacity: 1, duration: 0.18, ease: "power2.out" }, st + 0.61);
+    }
+  }
+  tl.to("#em8", { color: "#2fe6c4", duration: 0.2 }, 16.3);
+  tl.to("#em7", { color: "#ff6b5a", duration: 0.2 }, 16.3);
+  tl.fromTo("#e-sep", { scaleY: 0 }, { scaleY: 1, duration: 0.6, ease: "power3.out" }, 16.86);
+  tl.fromTo("#n-sep", { scale: 1.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.25, ease: "power4.in" }, 17.75);
+  tl.fromTo("#e-aug", { scaleY: 0 }, { scaleY: 1, duration: 0.6, ease: "power3.out" }, 18.79);
+  tl.fromTo("#n-aug", { scale: 1.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.25, ease: "power4.in" }, 19.4);
+  tl.fromTo("#chip2", { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2.2)" }, 19.75);
+  tl.to("#s3 > *", { x: -1100, duration: 0.35, ease: "power3.in", stagger: 0.01 }, 20.12);
+
+  // ---------- scene 4: the two lines (20.4 - 23.8) ----------
+  tl.fromTo("#l1", { scale: 1.5, opacity: 0, transformOrigin: "0% 50%" }, { scale: 1, opacity: 1, duration: 0.22, ease: "power4.in" }, 20.45);
+  tl.fromTo("#l2", { scale: 1.5, opacity: 0, transformOrigin: "0% 50%" }, { scale: 1, opacity: 1, duration: 0.22, ease: "power4.in" }, 22.15);
+  tl.to("#l1", { y: -12, duration: 1.6, ease: "none" }, 20.7);
+  tl.to("#l1, #l2", { x: -1100, duration: 0.3, ease: "power3.in" }, 22.95);
+
+  // ---------- closing card (23.1 - 29.5) ----------
+  tl.fromTo("#card .k, #card .t, #card .d", { x: 900 }, { x: 0, duration: 0.42, stagger: 0.06, ease: "power3.out" }, 23.15);
+  tl.fromTo("#card .sc span", { scale: 1.6, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, duration: 0.2, ease: "power4.in" }, 24.49);
+  tl.set("#card .sc span:nth-child(2)", { opacity: 0 }, 24.49); tl.set("#card .sc span:nth-child(3)", { opacity: 0 }, 24.49); tl.set("#card .sc span:nth-child(4)", { opacity: 0 }, 24.49);
+  tl.fromTo("#card .sc span:nth-child(2)", { scale: 1.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.2, ease: "power4.in" }, 24.9);
+  tl.fromTo("#card .sc span:nth-child(3)", { scale: 1.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.2, ease: "power4.in" }, 25.81);
+  tl.fromTo("#card .sc span:nth-child(4)", { scale: 1.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.2, ease: "power4.in" }, 26.3);
+  tl.fromTo("#card .q", { x: 1150, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 26.85);
+  tl.fromTo("#card .bio, #card .url", { scale: 0.6, opacity: 0, transformOrigin: "0% 50%" }, { scale: 1, opacity: 1, duration: 0.32, stagger: 0.12, ease: "back.out(2)" }, 23.6);
+  tl.fromTo("#card .q i", { color: "#FFD479" }, { color: "#ffffff", duration: 0.25, yoyo: true, repeat: 1 }, 27.17);
+  tl.fromTo("#card .q", { color: "#c9d6e3" }, { color: "#ffffff", duration: 0.3 }, 27.3);
+  tl.to("#bio", { scale: 1.1, duration: 0.2, yoyo: true, repeat: 1, ease: "sine.inOut" }, 28.69);
+  tl.to("#card", { x: -1100, duration: 0.22, ease: "power3.in" }, 29.25);
+
+  // ---------- seam (29.3 - 30): back to frame 0 ----------
+  // calendar rises from below with the January page on top; the hook slams in on the beat
+  tl.set("#cal", { x: 0, y: 1300 }, 29.3);
+  tl.set("#picked, #ruler", { x: 0 }, 29.3);
+  tl.set("#picked", { opacity: 0 }, 29.3);
+  tl.set("#ruler .line", { scaleX: 0 }, 29.3);
+  tl.set("#ruler .l, #ruler .mid", { opacity: 0 }, 29.3);
+  tl.set("#p1, #p2, #p3, #p4, #p5, #p6, #p7, #p8, #p9, #p10", { rotationX: 0, y: 0, rotation: 0, opacity: 1 }, 29.3);
+  tl.fromTo("#cal", { y: 1300 }, { y: 0, duration: 0.34, ease: "power3.out", immediateRender: false }, 29.42);
+  tl.fromTo("#hook", { x: 0, scale: 1.35, opacity: 0, transformOrigin: "0% 50%" }, { scale: 1, opacity: 1, duration: 0.2, ease: "power4.in", immediateRender: false }, 29.6);
+  tl.set("#hooksub", { x: 0 }, 29.6);
+  tl.to("#cal", { x: 6, duration: 0.05, yoyo: true, repeat: 1 }, 29.8);
+
+  // ---------- running line: one segment width over the whole film ----------
+  var segW = document.getElementById("seg").offsetWidth;
+  tl.fromTo("#run", { x: 0 }, { x: -segW, duration: 30, ease: "none" }, 0);
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines["main"] = tl;
+})();
+</script>
+</body>
+</html>
