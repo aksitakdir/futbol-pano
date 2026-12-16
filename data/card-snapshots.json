@@ -537,8 +537,8 @@
   },
   "44": {
    "slug": "argentina-s-best-young-players-the-wonderkids-carrying-the-next-generation",
-   "frozen_at": "2026-09-29",
-   "dataset": "fc26-kaggle-2025-09",
+   "frozen_at": "2026-12-16",
+   "dataset": "fc27-ea-2026-09-30",
    "cards": {
     "franco mastantuono": {
      "tier": "exact",
@@ -548,104 +548,140 @@
       "pace": 74,
       "shooting": 71,
       "passing": 75,
-      "dribbling": 80,
+      "dribbling": 79,
       "defending": 50,
-      "physical": 63,
-      "position": "CAM",
-      "club": "Real Madrid",
-      "league": "LALIGA EA SPORTS",
-      "age": 18,
-      "photo_url": "https://cdn.sofifa.net/players/279/173/26_120.png"
+      "physical": 65,
+      "position": "RM",
+      "club": "Fiorentina",
+      "league": "Serie A Enilive",
+      "age": 19,
+      "photo_url": "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p279173.png?padding=0.7"
+     }
+    },
+    "gianluca prestianni": {
+     "tier": "exact",
+     "row": {
+      "name": "Gianluca Prestianni",
+      "overall": 75,
+      "pace": 87,
+      "shooting": 64,
+      "passing": 65,
+      "dribbling": 81,
+      "defending": 44,
+      "physical": 53,
+      "position": "RW",
+      "club": "SL Benfica",
+      "league": "Liga Portugal",
+      "age": 20,
+      "photo_url": "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p269292.png?padding=0.7"
+     }
+    },
+    "ignacio ovando": {
+     "tier": "exact",
+     "row": {
+      "name": "Ignacio Ovando",
+      "overall": 68,
+      "pace": 64,
+      "shooting": 27,
+      "passing": 46,
+      "dribbling": 56,
+      "defending": 69,
+      "physical": 69,
+      "position": "CB",
+      "club": "Rosario Central",
+      "league": "LPF",
+      "age": 19,
+      "photo_url": "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p77372.png?padding=0.7"
      }
     },
     "claudio echeverri": {
      "tier": "exact",
      "row": {
       "name": "Claudio Echeverri",
-      "overall": 74,
-      "pace": 84,
-      "shooting": 66,
-      "passing": 71,
-      "dribbling": 80,
+      "overall": 73,
+      "pace": 86,
+      "shooting": 67,
+      "passing": 70,
+      "dribbling": 79,
       "defending": 38,
-      "physical": 47,
+      "physical": 49,
       "position": "CAM",
-      "club": "Leverkusen",
-      "league": "Bundesliga",
+      "club": "Manchester City",
+      "league": "Premier League",
       "age": 20,
-      "photo_url": "https://cdn.sofifa.net/players/276/528/26_120.png"
+      "photo_url": "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p276528.png?padding=0.7"
      }
     },
-    "ian subiabre": {
+    "tobías andrada": {
      "tier": "exact",
      "row": {
-      "name": "Ian Subiabre",
+      "name": "Tobías Andrada",
       "overall": 69,
-      "pace": 85,
-      "shooting": 65,
-      "passing": 58,
-      "dribbling": 75,
-      "defending": 32,
-      "physical": 60,
-      "position": "LW",
+      "pace": 66,
+      "shooting": 57,
+      "passing": 69,
+      "dribbling": 71,
+      "defending": 62,
+      "physical": 62,
+      "position": "CDM",
       "club": "River Plate",
       "league": "LPF",
       "age": 19,
-      "photo_url": "https://cdn.sofifa.net/players/279/934/26_120.png"
+      "photo_url": "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p79246.png?padding=0.7"
      }
     },
-    "alejo sarco": {
+    "milton delgado": {
      "tier": "exact",
      "row": {
-      "name": "Alejo Sarco",
-      "overall": 64,
-      "pace": 72,
-      "shooting": 63,
-      "passing": 51,
-      "dribbling": 63,
-      "defending": 28,
-      "physical": 60,
-      "position": "ST",
-      "club": "Leverkusen",
-      "league": "Bundesliga",
-      "age": 20,
-      "photo_url": "https://cdn.sofifa.net/players/071/101/26_120.png"
-     }
-    },
-    "julio soler": {
-     "tier": "exact",
-     "row": {
-      "name": "Julio Soler",
-      "overall": 68,
-      "pace": 75,
-      "shooting": 46,
-      "passing": 60,
-      "dribbling": 67,
-      "defending": 65,
-      "physical": 60,
-      "position": "LB",
-      "club": "AFC Bournemouth",
-      "league": "Premier League",
-      "age": 21,
-      "photo_url": "https://cdn.sofifa.net/players/269/796/26_120.png"
-     }
-    },
-    "máximo perrone": {
-     "tier": "exact",
-     "row": {
-      "name": "Máximo Perrone",
+      "name": "Milton Delgado",
       "overall": 73,
-      "pace": 72,
-      "shooting": 55,
-      "passing": 70,
-      "dribbling": 76,
+      "pace": 75,
+      "shooting": 56,
+      "passing": 64,
+      "dribbling": 74,
       "defending": 68,
-      "physical": 66,
+      "physical": 72,
+      "position": "CM",
+      "club": "Boca Juniors",
+      "league": "LPF",
+      "age": 21,
+      "photo_url": "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p72006.png?padding=0.7"
+     }
+    },
+    "tomás aranda": {
+     "tier": "exact",
+     "row": {
+      "name": "Tomás Aranda",
+      "overall": 70,
+      "pace": 76,
+      "shooting": 59,
+      "passing": 69,
+      "dribbling": 73,
+      "defending": 53,
+      "physical": 64,
+      "position": "LM",
+      "club": "Boca Juniors",
+      "league": "LPF",
+      "age": 19,
+      "photo_url": "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p83580.png?padding=0.7"
+     }
+    },
+    "luca regiardo": {
+     "tier": "exact",
+     "row": {
+      "name": "Luca Regiardo",
+      "overall": 68,
+      "pace": 47,
+      "shooting": 50,
+      "passing": 59,
+      "dribbling": 63,
+      "defending": 67,
+      "physical": 64,
       "position": "CDM",
-      "club": "Como",
-      "league": "Serie A Enilive",
-      "age": 23,
-      "photo_url": "https://cdn.sofifa.net/players/267/991/26_120.png"
+      "club": "Newell's",
+      "league": "LPF",
+      "age": 19,
+      "photo_url": "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p76070.png?padding=0.7"
      }
     }
    }
@@ -4363,80 +4399,169 @@
   },
   "133": {
    "slug": "germany-s-best-young-footballers-the-next-generation-taking-over",
-   "frozen_at": "2026-09-29",
-   "dataset": "fc26-kaggle-2025-09",
+   "frozen_at": "2026-12-16",
+   "dataset": "fc27-ea-2026-09-30",
    "cards": {
     "florian wirtz": {
      "tier": "exact",
      "row": {
       "name": "Florian Wirtz",
-      "overall": 89,
-      "pace": 80,
-      "shooting": 82,
-      "passing": 88,
-      "dribbling": 90,
+      "overall": 86,
+      "pace": 77,
+      "shooting": 79,
+      "passing": 86,
+      "dribbling": 88,
       "defending": 54,
-      "physical": 67,
+      "physical": 61,
       "position": "CAM",
       "club": "Liverpool",
       "league": "Premier League",
-      "age": 22,
-      "photo_url": "https://cdn.sofifa.net/players/256/630/26_120.png"
+      "age": 23,
+      "photo_url": "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p256630.png?padding=0.7"
      }
     },
-    "jamal musiala": {
+    "elias baum": {
      "tier": "exact",
      "row": {
-      "name": "Jamal Musiala",
-      "overall": 88,
-      "pace": 80,
-      "shooting": 82,
-      "passing": 80,
-      "dribbling": 90,
-      "defending": 66,
-      "physical": 65,
-      "position": "CAM",
-      "club": "FC Bayern München",
+      "name": "Elias Baum",
+      "overall": 71,
+      "pace": 75,
+      "shooting": 50,
+      "passing": 61,
+      "dribbling": 68,
+      "defending": 67,
+      "physical": 68,
+      "position": "RB",
+      "club": "Frankfurt",
       "league": "Bundesliga",
-      "age": 23,
-      "photo_url": "https://cdn.sofifa.net/players/256/790/26_120.png"
+      "age": 20,
+      "photo_url": "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p278228.png?padding=0.7"
      }
     },
     "lennart karl": {
      "tier": "exact",
      "row": {
       "name": "Lennart Karl",
-      "overall": 63,
-      "pace": 69,
-      "shooting": 58,
-      "passing": 60,
-      "dribbling": 69,
+      "overall": 77,
+      "pace": 73,
+      "shooting": 73,
+      "passing": 73,
+      "dribbling": 84,
       "defending": 34,
-      "physical": 37,
-      "position": "CAM",
+      "physical": 43,
+      "position": "RM",
       "club": "FC Bayern München",
       "league": "Bundesliga",
       "age": 18,
-      "photo_url": "https://cdn.sofifa.net/players/078/063/26_120.png"
+      "photo_url": "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p78063.png?padding=0.7"
      }
     },
-    "aleksandar pavlovic": null,
-    "nick woltemade": {
+    "saïd el mala": {
      "tier": "exact",
      "row": {
-      "name": "Nick Woltemade",
-      "overall": 79,
-      "pace": 67,
+      "name": "Saïd El Mala",
+      "overall": 78,
+      "pace": 89,
       "shooting": 78,
-      "passing": 65,
-      "dribbling": 79,
+      "passing": 68,
+      "dribbling": 84,
       "defending": 41,
-      "physical": 74,
-      "position": "ST",
-      "club": "Newcastle Utd",
-      "league": "Premier League",
-      "age": 24,
-      "photo_url": "https://cdn.sofifa.net/players/254/022/26_120.png"
+      "physical": 67,
+      "position": "LM",
+      "club": "1. FC Köln",
+      "league": "Bundesliga",
+      "age": 20,
+      "photo_url": "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p71178.png?padding=0.7"
+     }
+    },
+    "wael mohya": {
+     "tier": "exact",
+     "row": {
+      "name": "Wael Mohya",
+      "overall": 71,
+      "pace": 72,
+      "shooting": 65,
+      "passing": 64,
+      "dribbling": 78,
+      "defending": 38,
+      "physical": 38,
+      "position": "CAM",
+      "club": "M'gladbach",
+      "league": "Bundesliga",
+      "age": 17,
+      "photo_url": "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p80454.png?padding=0.7"
+     }
+    },
+    "karim coulibaly": {
+     "tier": "exact",
+     "row": {
+      "name": "Karim Coulibaly",
+      "overall": 73,
+      "pace": 65,
+      "shooting": 37,
+      "passing": 55,
+      "dribbling": 58,
+      "defending": 75,
+      "physical": 71,
+      "position": "CB",
+      "club": "Strasbourg",
+      "league": "Ligue 1 McDonald's",
+      "age": 19,
+      "photo_url": "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p77636.png?padding=0.7"
+     }
+    },
+    "finn jeltsch": {
+     "tier": "exact",
+     "row": {
+      "name": "Finn Jeltsch",
+      "overall": 75,
+      "pace": 72,
+      "shooting": 38,
+      "passing": 60,
+      "dribbling": 65,
+      "defending": 75,
+      "physical": 73,
+      "position": "CB",
+      "club": "VfB Stuttgart",
+      "league": "Bundesliga",
+      "age": 20,
+      "photo_url": "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p278780.png?padding=0.7"
+     }
+    },
+    "tom bischof": {
+     "tier": "exact",
+     "row": {
+      "name": "Tom Bischof",
+      "overall": 79,
+      "pace": 57,
+      "shooting": 72,
+      "passing": 80,
+      "dribbling": 80,
+      "defending": 67,
+      "physical": 68,
+      "position": "CM",
+      "club": "FC Bayern München",
+      "league": "Bundesliga",
+      "age": 21,
+      "photo_url": "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p263765.png?padding=0.7"
+     }
+    },
+    "arijon ibrahimović": {
+     "tier": "exact",
+     "row": {
+      "name": "Arijon Ibrahimović",
+      "overall": 75,
+      "pace": 85,
+      "shooting": 68,
+      "passing": 71,
+      "dribbling": 77,
+      "defending": 30,
+      "physical": 58,
+      "position": "LM",
+      "club": "FC Bayern München",
+      "league": "Bundesliga",
+      "age": 20,
+      "photo_url": "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p266236.png?padding=0.7"
      }
     }
    }
@@ -5037,14 +5162,14 @@
   },
   "141": {
    "slug": "japan-s-best-young-footballers-the-deepest-generation-yet",
-   "frozen_at": "2026-09-29",
-   "dataset": "fc26-kaggle-2025-09",
+   "frozen_at": "2026-12-16",
+   "dataset": "fc27-ea-2026-09-30",
    "cards": {
     "zion suzuki": {
      "tier": "exact",
      "row": {
       "name": "Zion Suzuki",
-      "overall": 74,
+      "overall": 76,
       "pace": 0,
       "shooting": 0,
       "passing": 0,
@@ -5052,111 +5177,164 @@
       "defending": 0,
       "physical": 0,
       "position": "GK",
-      "club": "Parma",
-      "league": "Serie A Enilive",
-      "age": 23,
-      "photo_url": null
-     }
-    },
-    "sora hiraga": null,
-    "kota takai": {
-     "tier": "exact",
-     "row": {
-      "name": "Kota Takai",
-      "overall": 72,
-      "pace": 66,
-      "shooting": 32,
-      "passing": 55,
-      "dribbling": 62,
-      "defending": 72,
-      "physical": 69,
-      "position": "CB",
-      "club": "Spurs",
+      "club": "Aston Villa",
       "league": "Premier League",
-      "age": 21,
-      "photo_url": "https://cdn.sofifa.net/players/264/702/26_120.png"
+      "age": 24,
+      "photo_url": "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p255981.png?padding=0.7"
      }
     },
-    "taichi fukui": {
+    "yudai shimamoto": null,
+    "shunsuke saito": {
      "tier": "exact",
      "row": {
-      "name": "Taichi Fukui",
-      "overall": 69,
-      "pace": 76,
-      "shooting": 52,
-      "passing": 68,
-      "dribbling": 75,
-      "defending": 55,
-      "physical": 46,
-      "position": "CM",
-      "club": "Arouca",
-      "league": "Liga Portugal",
+      "name": "Shunsuke Saito",
+      "overall": 58,
+      "pace": 73,
+      "shooting": 61,
+      "passing": 51,
+      "dribbling": 61,
+      "defending": 28,
+      "physical": 59,
+      "position": "RW",
+      "club": "KVC Westerlo",
+      "league": "1A Pro League",
       "age": 21,
-      "photo_url": "https://cdn.sofifa.net/players/264/188/26_120.png"
+      "photo_url": "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p83334.png?padding=0.7"
      }
     },
-    "rion ichihara": null,
-    "shunsuke saito": null
+    "nelson ishiwatari": null,
+    "keita kosugi": {
+     "tier": "exact",
+     "row": {
+      "name": "Keita Kosugi",
+      "overall": 69,
+      "pace": 81,
+      "shooting": 40,
+      "passing": 56,
+      "dribbling": 67,
+      "defending": 65,
+      "physical": 61,
+      "position": "LB",
+      "club": "Frankfurt",
+      "league": "Bundesliga",
+      "age": 20,
+      "photo_url": "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p71672.png?padding=0.7"
+     }
+    },
+    "kazunari kita": {
+     "tier": "exact",
+     "row": {
+      "name": "Kazunari Kita",
+      "overall": 68,
+      "pace": 67,
+      "shooting": 41,
+      "passing": 58,
+      "dribbling": 55,
+      "defending": 68,
+      "physical": 70,
+      "position": "CB",
+      "club": "Real Sociedad B",
+      "league": "LALIGA HYPERMOTION",
+      "age": 21,
+      "photo_url": "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p79971.png?padding=0.7"
+     }
+    },
+    "yotaro nakajima": null
    }
   },
   "142": {
    "slug": "france-s-best-young-footballers-the-depth-no-other-nation-has",
-   "frozen_at": "2026-09-29",
-   "dataset": "fc26-kaggle-2025-09",
+   "frozen_at": "2026-12-16",
+   "dataset": "fc27-ea-2026-09-30",
    "cards": {
     "désiré doué": {
      "tier": "exact",
      "row": {
       "name": "Désiré Doué",
-      "overall": 85,
+      "overall": 86,
       "pace": 83,
-      "shooting": 80,
-      "passing": 77,
+      "shooting": 81,
+      "passing": 79,
       "dribbling": 90,
       "defending": 55,
-      "physical": 74,
+      "physical": 80,
       "position": "RW",
       "club": "Paris SG",
       "league": "Ligue 1 McDonald's",
-      "age": 20,
-      "photo_url": "https://cdn.sofifa.net/players/271/421/26_120.png"
+      "age": 21,
+      "photo_url": "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p271421.png?padding=0.7"
      }
     },
-    "quentin ndjantou": null,
+    "jaydee canvot": {
+     "tier": "exact",
+     "row": {
+      "name": "Jaydee Canvot",
+      "overall": 76,
+      "pace": 75,
+      "shooting": 32,
+      "passing": 62,
+      "dribbling": 68,
+      "defending": 76,
+      "physical": 76,
+      "position": "CB",
+      "club": "Crystal Palace",
+      "league": "Premier League",
+      "age": 20,
+      "photo_url": "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p74133.png?padding=0.7"
+     }
+    },
     "warren zaïre-emery": {
      "tier": "exact",
      "row": {
       "name": "Warren Zaïre-Emery",
-      "overall": 80,
+      "overall": 83,
       "pace": 79,
-      "shooting": 68,
-      "passing": 76,
-      "dribbling": 79,
-      "defending": 75,
-      "physical": 79,
+      "shooting": 71,
+      "passing": 78,
+      "dribbling": 81,
+      "defending": 79,
+      "physical": 85,
       "position": "CM",
       "club": "Paris SG",
       "league": "Ligue 1 McDonald's",
       "age": 20,
-      "photo_url": "https://cdn.sofifa.net/players/270/673/26_120.png"
+      "photo_url": "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p270673.png?padding=0.7"
      }
     },
-    "rayan cherki": {
+    "jérémy jacquet": {
      "tier": "exact",
      "row": {
-      "name": "Rayan Cherki",
-      "overall": 81,
+      "name": "Jérémy Jacquet",
+      "overall": 77,
+      "pace": 64,
+      "shooting": 38,
+      "passing": 61,
+      "dribbling": 62,
+      "defending": 77,
+      "physical": 77,
+      "position": "CB",
+      "club": "Liverpool",
+      "league": "Premier League",
+      "age": 21,
+      "photo_url": "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p278903.png?padding=0.7"
+     }
+    },
+    "senny mayulu": {
+     "tier": "exact",
+     "row": {
+      "name": "Senny Mayulu",
+      "overall": 79,
       "pace": 75,
       "shooting": 75,
-      "passing": 80,
-      "dribbling": 88,
-      "defending": 21,
-      "physical": 65,
-      "position": "RW",
-      "club": "Manchester City",
-      "league": "Premier League",
-      "age": 22,
-      "photo_url": "https://cdn.sofifa.net/players/251/570/26_120.png"
+      "passing": 75,
+      "dribbling": 79,
+      "defending": 64,
+      "physical": 62,
+      "position": "CM",
+      "club": "Paris SG",
+      "league": "Ligue 1 McDonald's",
+      "age": 20,
+      "photo_url": "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p70004.png?padding=0.7"
      }
     },
     "leny yoro": {
@@ -5167,336 +5345,335 @@
       "pace": 69,
       "shooting": 41,
       "passing": 60,
-      "dribbling": 64,
+      "dribbling": 65,
       "defending": 79,
       "physical": 73,
       "position": "CB",
       "club": "Man Utd",
       "league": "Premier League",
       "age": 20,
-      "photo_url": "https://cdn.sofifa.net/players/269/087/26_120.png"
+      "photo_url": "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p269087.png?padding=0.7"
      }
     },
-    "senny mayulu": {
+    "ethan mbappé": {
      "tier": "exact",
      "row": {
-      "name": "Senny Mayulu",
-      "overall": 75,
-      "pace": 75,
-      "shooting": 68,
-      "passing": 73,
-      "dribbling": 78,
-      "defending": 57,
+      "name": "Ethan Mbappé",
+      "overall": 74,
+      "pace": 82,
+      "shooting": 67,
+      "passing": 70,
+      "dribbling": 75,
+      "defending": 55,
       "physical": 55,
-      "position": "CM",
-      "club": "Paris SG",
+      "position": "RM",
+      "club": "LOSC Lille",
       "league": "Ligue 1 McDonald's",
       "age": 19,
-      "photo_url": "https://cdn.sofifa.net/players/070/004/26_120.png"
+      "photo_url": "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p278172.png?padding=0.7"
      }
     },
-    "robinio vaz": {
+    "rayan fofana": {
      "tier": "exact",
      "row": {
-      "name": "Robinio Vaz",
-      "overall": 63,
-      "pace": 79,
-      "shooting": 60,
-      "passing": 54,
-      "dribbling": 64,
-      "defending": 28,
-      "physical": 55,
+      "name": "Rayan Fofana",
+      "overall": 73,
+      "pace": 87,
+      "shooting": 71,
+      "passing": 59,
+      "dribbling": 72,
+      "defending": 35,
+      "physical": 63,
       "position": "ST",
-      "club": "OM",
+      "club": "RC Lens",
       "league": "Ligue 1 McDonald's",
-      "age": 19,
-      "photo_url": "https://cdn.sofifa.net/players/076/410/26_120.png"
+      "age": 20,
+      "photo_url": "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p77633.png?padding=0.7"
      }
     }
    }
   },
   "144": {
    "slug": "spain-s-best-young-footballers-the-ones-you-have-not-heard-of-yet",
-   "frozen_at": "2026-09-29",
-   "dataset": "fc26-kaggle-2025-09",
+   "frozen_at": "2026-12-16",
+   "dataset": "fc27-ea-2026-09-30",
    "cards": {
     "samu aghehowa": null,
-    "mella": {
+    "jorge salinas": {
      "tier": "exact",
      "row": {
-      "name": "Mella",
-      "overall": 71,
-      "pace": 92,
-      "shooting": 65,
-      "passing": 63,
-      "dribbling": 72,
-      "defending": 25,
-      "physical": 54,
-      "position": "RM",
-      "club": "RC Deportivo",
-      "league": "LALIGA HYPERMOTION",
-      "age": 20,
-      "photo_url": "https://cdn.sofifa.net/players/278/035/26_120.png"
-     }
-    },
-    "samu": {
-     "tier": "exact",
-     "row": {
-      "name": "Samu",
-      "overall": 79,
-      "pace": 79,
-      "shooting": 79,
-      "passing": 58,
+      "name": "Jorge Salinas",
+      "overall": 72,
+      "pace": 73,
+      "shooting": 49,
+      "passing": 68,
       "dribbling": 68,
-      "defending": 36,
-      "physical": 83,
-      "position": "ST",
-      "club": "FC Porto",
-      "league": "Liga Portugal",
-      "age": 21,
-      "photo_url": "https://cdn.sofifa.net/players/223/302/26_120.png"
+      "defending": 69,
+      "physical": 73,
+      "position": "LB",
+      "club": "R. Racing Club",
+      "league": "LALIGA EA SPORTS",
+      "age": 19,
+      "photo_url": "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p74606.png?padding=0.7"
      }
     },
-    "fer lópez": {
+    "jon martín": {
      "tier": "exact",
      "row": {
-      "name": "Fer López",
-      "overall": 73,
-      "pace": 66,
-      "shooting": 68,
-      "passing": 73,
-      "dribbling": 74,
-      "defending": 39,
-      "physical": 52,
-      "position": "RW",
-      "club": "Wolves",
-      "league": "Premier League",
-      "age": 21,
-      "photo_url": "https://cdn.sofifa.net/players/075/628/26_120.png"
-     }
-    },
-    "jesús rodríguez": {
-     "tier": "exact",
-     "row": {
-      "name": "Jesús Rodríguez",
-      "overall": 74,
-      "pace": 80,
-      "shooting": 68,
-      "passing": 69,
-      "dribbling": 77,
-      "defending": 32,
-      "physical": 54,
-      "position": "LM",
-      "club": "Como",
-      "league": "Serie A Enilive",
+      "name": "Jon Martín",
+      "overall": 78,
+      "pace": 68,
+      "shooting": 31,
+      "passing": 57,
+      "dribbling": 67,
+      "defending": 78,
+      "physical": 77,
+      "position": "CB",
+      "club": "Real Sociedad",
+      "league": "LALIGA EA SPORTS",
       "age": 20,
-      "photo_url": "https://cdn.sofifa.net/players/075/055/26_120.png"
+      "photo_url": "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p277225.png?padding=0.7"
      }
     },
     "marc bernal": {
      "tier": "exact",
      "row": {
       "name": "Marc Bernal",
-      "overall": 73,
-      "pace": 61,
-      "shooting": 53,
-      "passing": 71,
-      "dribbling": 74,
-      "defending": 70,
-      "physical": 63,
+      "overall": 78,
+      "pace": 71,
+      "shooting": 62,
+      "passing": 73,
+      "dribbling": 77,
+      "defending": 73,
+      "physical": 79,
       "position": "CDM",
       "club": "FC Barcelona",
       "league": "LALIGA EA SPORTS",
-      "age": 18,
-      "photo_url": "https://cdn.sofifa.net/players/074/463/26_120.png"
+      "age": 19,
+      "photo_url": "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p74463.png?padding=0.7"
      }
     },
-    "fresneda": {
+    "jesús rodríguez": {
      "tier": "exact",
      "row": {
-      "name": "Fresneda",
-      "overall": 74,
+      "name": "Jesús Rodríguez",
+      "overall": 76,
       "pace": 79,
-      "shooting": 51,
-      "passing": 60,
+      "shooting": 69,
+      "passing": 72,
+      "dribbling": 78,
+      "defending": 35,
+      "physical": 52,
+      "position": "LM",
+      "club": "Como",
+      "league": "Serie A Enilive",
+      "age": 20,
+      "photo_url": "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p75055.png?padding=0.7"
+     }
+    },
+    "jan virgili": {
+     "tier": "exact",
+     "row": {
+      "name": "Jan Virgili",
+      "overall": 76,
+      "pace": 86,
+      "shooting": 67,
+      "passing": 69,
+      "dribbling": 79,
+      "defending": 39,
+      "physical": 51,
+      "position": "LW",
+      "club": "Club Brugge",
+      "league": "1A Pro League",
+      "age": 20,
+      "photo_url": "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p80915.png?padding=0.7"
+     }
+    },
+    "mella": {
+     "tier": "exact",
+     "row": {
+      "name": "Mella",
+      "overall": 73,
+      "pace": 92,
+      "shooting": 67,
+      "passing": 64,
       "dribbling": 74,
-      "defending": 72,
-      "physical": 70,
-      "position": "RB",
-      "club": "Sporting CP",
-      "league": "Liga Portugal",
+      "defending": 25,
+      "physical": 56,
+      "position": "RM",
+      "club": "RC Deportivo",
+      "league": "LALIGA EA SPORTS",
       "age": 21,
-      "photo_url": "https://cdn.sofifa.net/players/266/253/26_120.png"
+      "photo_url": "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p278035.png?padding=0.7"
      }
     },
     "antoñito cordero": {
      "tier": "exact",
      "row": {
       "name": "Antoñito Cordero",
-      "overall": 69,
+      "overall": 67,
       "pace": 78,
       "shooting": 64,
       "passing": 63,
-      "dribbling": 71,
+      "dribbling": 69,
       "defending": 32,
-      "physical": 58,
+      "physical": 57,
       "position": "LW",
-      "club": "KVC Westerlo",
-      "league": "1A Pro League",
+      "club": "Cádiz CF",
+      "league": "LALIGA HYPERMOTION",
       "age": 19,
-      "photo_url": "https://cdn.sofifa.net/players/074/209/26_120.png"
+      "photo_url": "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p74209.png?padding=0.7"
      }
     }
    }
   },
   "145": {
    "slug": "the-best-young-strikers-in-world-football-right-now",
-   "frozen_at": "2026-09-29",
-   "dataset": "fc26-kaggle-2025-09",
+   "frozen_at": "2026-12-16",
+   "dataset": "fc27-ea-2026-09-30",
    "cards": {
-    "samu aghehowa": null,
-    "charalampos kostoulas": {
+    "gustavo varela": {
      "tier": "exact",
      "row": {
-      "name": "Charalampos Kostoulas",
-      "overall": 72,
-      "pace": 86,
-      "shooting": 68,
-      "passing": 61,
-      "dribbling": 71,
-      "defending": 41,
-      "physical": 77,
+      "name": "Gustavo Varela",
+      "overall": 68,
+      "pace": 67,
+      "shooting": 69,
+      "passing": 51,
+      "dribbling": 67,
+      "defending": 23,
+      "physical": 62,
       "position": "ST",
-      "club": "Brighton",
-      "league": "Premier League",
-      "age": 18,
-      "photo_url": "https://cdn.sofifa.net/players/073/885/26_120.png"
-     }
-    },
-    "samu": {
-     "tier": "exact",
-     "row": {
-      "name": "Samu",
-      "overall": 79,
-      "pace": 79,
-      "shooting": 79,
-      "passing": 58,
-      "dribbling": 68,
-      "defending": 36,
-      "physical": 83,
-      "position": "ST",
-      "club": "FC Porto",
-      "league": "Liga Portugal",
+      "club": "Monza",
+      "league": "Serie A Enilive",
       "age": 21,
-      "photo_url": "https://cdn.sofifa.net/players/223/302/26_120.png"
+      "photo_url": "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p72337.png?padding=0.7"
      }
     },
-    "endrick": {
+    "yassir zabiri": {
      "tier": "exact",
      "row": {
-      "name": "Endrick",
-      "overall": 77,
-      "pace": 87,
-      "shooting": 77,
-      "passing": 62,
-      "dribbling": 78,
-      "defending": 30,
-      "physical": 68,
+      "name": "Yassir Zabiri",
+      "overall": 66,
+      "pace": 72,
+      "shooting": 66,
+      "passing": 53,
+      "dribbling": 69,
+      "defending": 26,
+      "physical": 48,
       "position": "ST",
-      "club": "Real Madrid",
+      "club": "R. Racing Club",
       "league": "LALIGA EA SPORTS",
-      "age": 19,
-      "photo_url": "https://cdn.sofifa.net/players/272/505/26_120.png"
+      "age": 21,
+      "photo_url": "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p74698.png?padding=0.7"
      }
     },
     "francesco pio esposito": {
      "tier": "exact",
      "row": {
       "name": "Francesco Pio Esposito",
-      "overall": 71,
-      "pace": 64,
-      "shooting": 71,
-      "passing": 60,
-      "dribbling": 68,
-      "defending": 34,
-      "physical": 68,
+      "overall": 77,
+      "pace": 59,
+      "shooting": 78,
+      "passing": 71,
+      "dribbling": 73,
+      "defending": 38,
+      "physical": 75,
       "position": "ST",
       "club": "Inter",
       "league": "Serie A Enilive",
-      "age": 20,
-      "photo_url": "https://cdn.sofifa.net/players/277/327/26_120.png"
-     }
-    },
-    "santiago castro": {
-     "tier": "exact",
-     "row": {
-      "name": "Santiago Castro",
-      "overall": 76,
-      "pace": 79,
-      "shooting": 75,
-      "passing": 62,
-      "dribbling": 75,
-      "defending": 40,
-      "physical": 68,
-      "position": "ST",
-      "club": "Bologna",
-      "league": "Serie A Enilive",
       "age": 21,
-      "photo_url": "https://cdn.sofifa.net/players/267/861/26_120.png"
+      "photo_url": "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p277327.png?padding=0.7"
      }
     },
-    "mathys tel": {
+    "will lankshear": {
      "tier": "exact",
      "row": {
-      "name": "Mathys Tel",
-      "overall": 77,
-      "pace": 86,
-      "shooting": 80,
-      "passing": 67,
-      "dribbling": 78,
+      "name": "Will Lankshear",
+      "overall": 70,
+      "pace": 66,
+      "shooting": 70,
+      "passing": 53,
+      "dribbling": 66,
       "defending": 29,
-      "physical": 64,
-      "position": "ST",
-      "club": "Spurs",
-      "league": "Premier League",
-      "age": 20,
-      "photo_url": "https://cdn.sofifa.net/players/268/421/26_120.png"
-     }
-    },
-    "conrad harder": {
-     "tier": "exact",
-     "row": {
-      "name": "Conrad Harder",
-      "overall": 74,
-      "pace": 75,
-      "shooting": 76,
-      "passing": 66,
-      "dribbling": 71,
-      "defending": 28,
-      "physical": 76,
-      "position": "ST",
-      "club": "RB Leipzig",
-      "league": "Bundesliga",
-      "age": 20,
-      "photo_url": "https://cdn.sofifa.net/players/277/689/26_120.png"
-     }
-    },
-    "kauã elias": {
-     "tier": "exact",
-     "row": {
-      "name": "Kauã Elias",
-      "overall": 71,
-      "pace": 80,
-      "shooting": 67,
-      "passing": 63,
-      "dribbling": 74,
-      "defending": 39,
       "physical": 72,
       "position": "ST",
-      "club": "Shakhtar Donetsk",
-      "league": "Ukrayina Liha",
+      "club": "Middlesbrough",
+      "league": "EFL Championship",
+      "age": 21,
+      "photo_url": "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p75272.png?padding=0.7"
+     }
+    },
+    "amin chiakha": {
+     "tier": "exact",
+     "row": {
+      "name": "Amin Chiakha",
+      "overall": 67,
+      "pace": 75,
+      "shooting": 65,
+      "passing": 60,
+      "dribbling": 68,
+      "defending": 29,
+      "physical": 77,
+      "position": "ST",
+      "club": "Rosenborg BK",
+      "league": "Eliteserien",
+      "age": 20,
+      "photo_url": "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p73447.png?padding=0.7"
+     }
+    },
+    "charalampos kostoulas": {
+     "tier": "exact",
+     "row": {
+      "name": "Charalampos Kostoulas",
+      "overall": 73,
+      "pace": 79,
+      "shooting": 72,
+      "passing": 61,
+      "dribbling": 74,
+      "defending": 41,
+      "physical": 72,
+      "position": "ST",
+      "club": "Brighton",
+      "league": "Premier League",
       "age": 19,
-      "photo_url": "https://cdn.sofifa.net/players/077/760/26_120.png"
+      "photo_url": "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p73885.png?padding=0.7"
+     }
+    },
+    "julian hall": {
+     "tier": "exact",
+     "row": {
+      "name": "Julian Hall",
+      "overall": 68,
+      "pace": 77,
+      "shooting": 64,
+      "passing": 52,
+      "dribbling": 69,
+      "defending": 27,
+      "physical": 70,
+      "position": "ST",
+      "club": "Red Bulls",
+      "league": "MLS",
+      "age": 18,
+      "photo_url": "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p278174.png?padding=0.7"
+     }
+    },
+    "artem stepanov": {
+     "tier": "exact",
+     "row": {
+      "name": "Artem Stepanov",
+      "overall": 68,
+      "pace": 69,
+      "shooting": 67,
+      "passing": 51,
+      "dribbling": 64,
+      "defending": 26,
+      "physical": 71,
+      "position": "ST",
+      "club": "FC Utrecht",
+      "league": "Eredivisie",
+      "age": 19,
+      "photo_url": "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p74749.png?padding=0.7"
      }
     }
    }

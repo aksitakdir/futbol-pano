@@ -1,0 +1,116 @@
+{
+  "article_id": 145,
+  "slug": "the-best-young-strikers-in-world-football-right-now",
+  "title": "The Best Young Strikers in World Football Right Now",
+  "date": "2026-12-16",
+  "taken_at": "2026-12-16T13:37:08.307Z",
+  "verified_as_of": "2026-12-16",
+  "seasons": [
+    "26/27",
+    "2026"
+  ],
+  "players": [
+    {
+      "name": "Gustavo Varela",
+      "from": "brief",
+      "id": 54828221,
+      "hl_name": "Gustavo Miguel Pereira de Sousa Varela",
+      "birth_date": "2005-01-30",
+      "profile_club": "AC Monza",
+      "club": "AC Monza",
+      "rows": [
+        { "season": "26/27", "club": "AC Monza", "league": "Serie A", "type": "national league", "apps": 14, "starts": 14, "minutes": 1209, "goals": 12, "assists": 1 },
+        { "season": "26/27", "club": "AC Monza", "league": "Italy Cup", "type": "national cup", "apps": 1, "starts": 1, "minutes": 81, "goals": 2, "assists": 0 }
+      ]
+    },
+    {
+      "name": "Yassir Zabiri",
+      "from": "brief",
+      "id": 73593415,
+      "hl_name": "Mohamed Yassir Zabiri",
+      "birth_date": "2005-02-23",
+      "profile_club": "Racing Santander",
+      "club": "Racing Santander",
+      "rows": [
+        { "season": "26/27", "club": "Racing Santander", "league": "LaLiga", "type": "national league", "apps": 15, "starts": 12, "minutes": 1016, "goals": 12, "assists": 1 },
+        { "season": "26/27", "club": "Racing Santander", "league": "Copa del Rey", "type": "national cup", "apps": 0, "starts": 0, "minutes": 0, "goals": 0, "assists": 0 }
+      ]
+    },
+    {
+      "name": "Francesco Pio Esposito",
+      "from": "brief",
+      "id": 55675242,
+      "hl_name": "Francesco Pio Esposito",
+      "birth_date": "2005-06-28",
+      "profile_club": "Inter Milan",
+      "club": "Inter Milan",
+      "rows": [
+        { "season": "26/27", "club": "Inter Milan", "league": "Serie A", "type": "national league", "apps": 15, "starts": 10, "minutes": 812, "goals": 8, "assists": 2 },
+        { "season": "26/27", "club": "Inter Milan", "league": "Italy Cup", "type": "national cup", "apps": 1, "starts": 1, "minutes": 90, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "Inter Milan", "league": "UEFA Champions League", "type": "international competition", "apps": 4, "starts": 2, "minutes": 225, "goals": 1, "assists": 0 }
+      ]
+    },
+    {
+      "name": "Will Lankshear",
+      "from": "brief",
+      "id": 63304549,
+      "hl_name": "William Lankshear",
+      "birth_date": "2005-04-20",
+      "profile_club": "Middlesbrough FC",
+      "club": "Middlesbrough FC",
+      "rows": [
+        { "season": "26/27", "club": "Middlesbrough FC", "league": "Championship", "type": "national league", "apps": 18, "starts": 16, "minutes": 1366, "goals": 16, "assists": 0 },
+        { "season": "26/27", "club": "Middlesbrough FC", "league": "EFL Cup", "type": "national cup", "apps": 3, "starts": 1, "minutes": 121, "goals": 2, "assists": 0 }
+      ]
+    },
+    {
+      "name": "Amin Chiakha",
+      "from": "brief",
+      "id": 63284907,
+      "hl_name": "Amin Chiakha",
+      "birth_date": "2006-03-12",
+      "profile_club": "Rosenborg BK",
+      "club": "Rosenborg BK",
+      "rows": [
+        { "season": "2026", "club": "Rosenborg BK", "league": "Eliteserien", "type": "national league", "apps": 29, "starts": 28, "minutes": 2489, "goals": 23, "assists": 4 },
+        { "season": "26/27", "club": "Rosenborg BK", "league": "NM-Cup", "type": "national cup", "apps": 2, "starts": 2, "minutes": 105, "goals": 0, "assists": 0 }
+      ]
+    },
+    {
+      "name": "Charalampos Kostoulas",
+      "from": "brief",
+      "id": 63189756,
+      "hl_name": "Charalampos Kostoulas",
+      "birth_date": null,
+      "profile_club": null,
+      "club": "",
+      "rows": []
+    },
+    {
+      "name": "Julian Hall",
+      "from": "brief",
+      "id": 67397652,
+      "hl_name": "Julian Hall",
+      "birth_date": "2008-03-24",
+      "profile_club": "Red Bull New York",
+      "club": "Red Bull New York",
+      "rows": [
+        { "season": "2026", "club": "Red Bull New York", "league": "Major League Soccer", "type": "national league", "apps": 33, "starts": 32, "minutes": 2823, "goals": 13, "assists": 4 },
+        { "season": "2026", "club": "Red Bull New York", "league": "US Open Cup", "type": "national cup", "apps": 2, "starts": 2, "minutes": 135, "goals": 3, "assists": 0 }
+      ]
+    },
+    {
+      "name": "Artem Stepanov",
+      "from": "brief",
+      "id": 71641129,
+      "hl_name": "Artem Stepanov",
+      "birth_date": "2007-08-10",
+      "profile_club": "FC Utrecht",
+      "club": "FC Utrecht",
+      "rows": [
+        { "season": "26/27", "club": "FC Utrecht", "league": "Eredivisie", "type": "national league", "apps": 12, "starts": 10, "minutes": 766, "goals": 8, "assists": 0 },
+        { "season": "26/27", "club": "FC Utrecht", "league": "KNVB Beker", "type": "national cup", "apps": 2, "starts": 1, "minutes": 74, "goals": 1, "assists": 0 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "article_id": 44,
+  "slug": "argentina-s-best-young-players-the-wonderkids-carrying-the-next-generation",
+  "title": "Argentina's Best Young Players: The Wonderkids Carrying the Next Generation",
+  "date": "2026-12-15",
+  "taken_at": "2026-12-15T20:25:21.169Z",
+  "verified_as_of": "2026-12-15",
+  "seasons": [
+    "26/27",
+    "2026"
+  ],
+  "players": [
+    {
+      "name": "Gianluca Prestianni",
+      "from": "brief",
+      "id": 58403709,
+      "hl_name": "Gianluca Prestianni Gross",
+      "birth_date": "2006-01-31",
+      "profile_club": "SL Benfica",
+      "club": "SL Benfica",
+      "rows": [
+        { "season": "26/27", "club": "SL Benfica", "league": "Liga Portugal", "type": "national league", "apps": 14, "starts": 14, "minutes": 1187, "goals": 8, "assists": 4 },
+        { "season": "26/27", "club": "SL Benfica", "league": "Taça de Portugal", "type": "national cup", "apps": 1, "starts": 1, "minutes": 84, "goals": 1, "assists": 0 },
+        { "season": "26/27", "club": "SL Benfica", "league": "Allianz Cup", "type": "national cup", "apps": 1, "starts": 0, "minutes": 18, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "SL Benfica", "league": "UEFA Europa League", "type": "international competition", "apps": 5, "starts": 2, "minutes": 220, "goals": 2, "assists": 3 },
+        { "season": "26/27", "club": "SL Benfica", "league": "UEFA Europa League Qualifying", "type": "international competition", "apps": 4, "starts": 3, "minutes": 257, "goals": 3, "assists": 0 }
+      ]
+    },
+    {
+      "name": "Ignacio Ovando",
+      "from": "brief",
+      "id": 82124805,
+      "hl_name": "Ignacio Ovando",
+      "birth_date": "2007-06-29",
+      "profile_club": "CA Rosario Central",
+      "club": "CA Rosario Central",
+      "rows": [
+        { "season": "2026", "club": "CA Rosario Central", "league": "Playoff Torneo Clausura", "type": "national league", "apps": 2, "starts": 2, "minutes": 147, "goals": 0, "assists": 0 },
+        { "season": "2026", "club": "CA Rosario Central", "league": "Torneo Clausura", "type": "national league", "apps": 14, "starts": 14, "minutes": 1215, "goals": 1, "assists": 2 },
+        { "season": "2026", "club": "CA Rosario Central", "league": "Playoff Torneo Apertura", "type": "national league", "apps": 3, "starts": 3, "minutes": 281, "goals": 0, "assists": 0 },
+        { "season": "2026", "club": "CA Rosario Central", "league": "Torneo Apertura ", "type": "national league", "apps": 13, "starts": 13, "minutes": 1170, "goals": 1, "assists": 0 },
+        { "season": "2026", "club": "CA Rosario Central", "league": "Supercopa Internacional", "type": "national cup", "apps": 1, "starts": 1, "minutes": 90, "goals": 0, "assists": 0 },
+        { "season": "2026", "club": "CA Rosario Central", "league": "Copa Argentina", "type": "national cup", "apps": 2, "starts": 2, "minutes": 180, "goals": 0, "assists": 0 },
+        { "season": "2026", "club": "CA Rosario Central", "league": "Copa Libertadores", "type": "international competition", "apps": 8, "starts": 7, "minutes": 667, "goals": 2, "assists": 0 }
+      ]
+    },
+    {
+      "name": "Franco Mastantuono",
+      "from": "brief",
+      "id": 72329243,
+      "hl_name": "Franco Mastantuono",
+      "birth_date": "2007-08-14",
+      "profile_club": "ACF Fiorentina",
+      "club": "ACF Fiorentina",
+      "rows": [
+        { "season": "26/27", "club": "ACF Fiorentina", "league": "Serie A", "type": "national league", "apps": 15, "starts": 15, "minutes": 1175, "goals": 4, "assists": 0 },
+        { "season": "26/27", "club": "ACF Fiorentina", "league": "Italy Cup", "type": "national cup", "apps": 2, "starts": 1, "minutes": 92, "goals": 0, "assists": 0 }
+      ]
+    },
+    {
+      "name": "Claudio Echeverri",
+      "from": "brief",
+      "id": 66716139,
+      "hl_name": "Claudio Jeremías Echeverri",
+      "birth_date": "2006-01-02",
+      "profile_club": "SL Benfica",
+      "club": "SL Benfica",
+      "rows": [
+        { "season": "26/27", "club": "SL Benfica", "league": "Liga Portugal", "type": "national league", "apps": 7, "starts": 4, "minutes": 364, "goals": 2, "assists": 4 },
+        { "season": "26/27", "club": "Manchester City", "league": "Premier League", "type": "national league", "apps": 0, "starts": 0, "minutes": 0, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "SL Benfica", "league": "Taça de Portugal", "type": "national cup", "apps": 1, "starts": 1, "minutes": 68, "goals": 0, "assists": 1 },
+        { "season": "26/27", "club": "SL Benfica", "league": "Allianz Cup", "type": "national cup", "apps": 1, "starts": 1, "minutes": 78, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "Manchester City", "league": "Community Shield", "type": "national cup", "apps": 0, "starts": 0, "minutes": 0, "goals": 0, "assists": 0 },
+        { "season": "26/27", "club": "SL Benfica", "league": "UEFA Europa League", "type": "international competition", "apps": 5, "starts": 3, "minutes": 248, "goals": 1, "assists": 0 }
+      ]
+    },
+    {
+      "name": "Tobías Andrada",
+      "from": "brief",
+      "id": 83200285,
+      "hl_name": "Tobías Andrada",
+      "birth_date": "2007-02-02",
+      "profile_club": "CA River Plate",
+      "club": "CA Vélez Sarsfield",
+      "rows": [
+        { "season": "2026", "club": "CA River Plate", "league": "Playoff Torneo Clausura", "type": "national league", "apps": 3, "starts": 3, "minutes": 236, "goals": 1, "assists": 2 },
+        { "season": "2026", "club": "CA River Plate", "league": "Torneo Clausura", "type": "national league", "apps": 13, "starts": 13, "minutes": 1016, "goals": 1, "assists": 0 },
+        { "season": "2026", "club": "CA Vélez Sarsfield", "league": "Torneo Clausura", "type": "national league", "apps": 1, "starts": 1, "minutes": 88, "goals": 0, "assists": 1 },
+        { "season": "2026", "club": "CA Vélez Sarsfield", "league": "Playoff Torneo Apertura", "type": "national league", "apps": 1, "starts": 1, "minutes": 90, "goals": 0, "assists": 0 },
+        { "season": "2026", "club": "CA Vélez Sarsfield", "league": "Torneo Apertura ", "type": "national league", "apps": 15, "starts": 15, "minutes": 1350, "goals": 1, "assists": 0 },
+        { "season": "2026", "club": "CA Vélez Sarsfield", "league": "Copa Argentina", "type": "national cup", "apps": 2, "starts": 2, "minutes": 180, "goals": 2, "assists": 0 },
+        { "season": "2026", "club": "CA River Plate", "league": "Copa Sudamericana", "type": "international competition", "apps": 2, "starts": 2, "minutes": 154, "goals": 0, "assists": 0 }
+      ]
+    },
+    {
+      "name": "Milton Delgado",
+      "from": "brief",
+      "id": 74040190,
+      "hl_name": "Milton Delgado",
+      "birth_date": "2005-06-16",
+      "profile_club": "CA Boca Juniors",
+      "club": "CA Boca Juniors",
+      "rows": [
+        { "season": "2026", "club": "CA Boca Juniors", "league": "Playoff Torneo Clausura", "type": "national league", "apps": 2, "starts": 2, "minutes": 127, "goals": 0, "assists": 0 },
+        { "season": "2026", "club": "CA Boca Juniors", "league": "Torneo Clausura", "type": "national league", "apps": 13, "starts": 13, "minutes": 1074, "goals": 0, "assists": 1 },
+        { "season": "2026", "club": "CA Boca Juniors", "league": "Playoff Torneo Apertura", "type": "national league", "apps": 1, "starts": 1, "minutes": 120, "goals": 0, "assists": 0 },
+        { "season": "2026", "club": "CA Boca Juniors", "league": "Torneo Apertura ", "type": "national league", "apps": 15, "starts": 10, "minutes": 901, "goals": 0, "assists": 1 },
+        { "season": "2026", "club": "CA Boca Juniors", "league": "Copa Argentina", "type": "national cup", "apps": 5, "starts": 5, "minutes": 406, "goals": 0, "assists": 2 },
+        { "season": "2026", "club": "CA Boca Juniors", "league": "Copa Sudamericana", "type": "international competition", "apps": 8, "starts": 8, "minutes": 674, "goals": 1, "assists": 2 },
+        { "season": "2026", "club": "CA Boca Juniors", "league": "Copa Libertadores", "type": "international competition", "apps": 6, "starts": 6, "minutes": 539, "goals": 0, "assists": 0 }
+      ]
+    },
+    {
+      "name": "Tomás Aranda",
+      "from": "brief",
+      "id": 82204661,
+      "hl_name": "Tomás Aranda",
+      "birth_date": "2007-05-09",
+      "profile_club": "CA Boca Juniors",
+      "club": "CA Boca Juniors",
+      "rows": [
+        { "season": "2026", "club": "CA Boca Juniors", "league": "Playoff Torneo Clausura", "type": "national league", "apps": 3, "starts": 3, "minutes": 204, "goals": 0, "assists": 0 },
+        { "season": "2026", "club": "CA Boca Juniors", "league": "Torneo Clausura", "type": "national league", "apps": 7, "starts": 5, "minutes": 464, "goals": 0, "assists": 1 },
+        { "season": "2026", "club": "CA Boca Juniors", "league": "Playoff Torneo Apertura", "type": "national league", "apps": 1, "starts": 1, "minutes": 120, "goals": 0, "assists": 0 },
+        { "season": "2026", "club": "CA Boca Juniors", "league": "Torneo Apertura ", "type": "national league", "apps": 13, "starts": 6, "minutes": 644, "goals": 1, "assists": 2 },
+        { "season": "2026", "club": "CA Boca Juniors II", "league": "Copa LPF Proyección Apertura", "type": "national league", "apps": 1, "starts": 1, "minutes": 82, "goals": 1, "assists": 0 },
+        { "season": "2026", "club": "CA Boca Juniors", "league": "Copa Argentina", "type": "national cup", "apps": 4, "starts": 2, "minutes": 201, "goals": 0, "assists": 0 },
+        { "season": "2026", "club": "CA Boca Juniors", "league": "Copa Sudamericana", "type": "international competition", "apps": 5, "starts": 5, "minutes": 349, "goals": 0, "assists": 0 },
+        { "season": "2026", "club": "CA Boca Juniors", "league": "Copa Libertadores", "type": "international competition", "apps": 6, "starts": 6, "minutes": 479, "goals": 0, "assists": 0 }
+      ]
+    },
+    {
+      "name": "Luca Regiardo",
+      "from": "brief",
+      "id": 81106641,
+      "hl_name": "Luca Regiardo",
+      "birth_date": "2006-10-23",
+      "profile_club": "CA Newell's Old Boys",
+      "club": "CA Newell's Old Boys",
+      "rows": [
+        { "season": "2026", "club": "CA Newell's Old Boys", "league": "Playoff Torneo Clausura", "type": "national league", "apps": 1, "starts": 1, "minutes": 105, "goals": 0, "assists": 0 },
+        { "season": "2026", "club": "CA Newell's Old Boys", "league": "Torneo Clausura", "type": "national league", "apps": 15, "starts": 15, "minutes": 1314, "goals": 1, "assists": 0 },
+        { "season": "2026", "club": "CA Newell's Old Boys", "league": "Torneo Apertura ", "type": "national league", "apps": 11, "starts": 11, "minutes": 965, "goals": 0, "assists": 0 },
+        { "season": "2026", "club": "CA Newell's Old Boys", "league": "Copa Argentina", "type": "national cup", "apps": 1, "starts": 1, "minutes": 85, "goals": 0, "assists": 0 }
+      ]
+    }
+  ]
+}
