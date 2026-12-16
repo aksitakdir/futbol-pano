@@ -10,7 +10,7 @@ const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
  * POST /api/content-check
  *
  * Validates a content brief against available data:
- * - Resolves mentioned players (fc_players + player_cache + BSD)
+ * - Resolves mentioned players (fc_players)
  * - Fetches API-Football stats for found players
  * - Returns a data availability summary for editorial confirmation
  *

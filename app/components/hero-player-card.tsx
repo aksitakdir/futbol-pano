@@ -7,8 +7,8 @@ import PlayerCard, { type PlayerCardData } from "./player-card";
 import { useCardSnapshot } from "./card-snapshot-context";
 
 /**
- * Self-contained hero player card — resolves player data using the
- * multi-tier fallback chain (fc_players → player_cache → BSD → API-Football)
+ * Self-contained hero player card — resolves the
+ * player's EA FC rating (lib/player-resolver.ts), nothing when EA has none,
  * and renders a compact PlayerCard. Used in the hero area when
  * heroVariant === "player-cards" across all article categories.
  */
@@ -28,18 +28,9 @@ export default function HeroPlayerCard({ playerName }: { playerName: string }) {
         if (!cancelled) setCard(frozenToCard(frozen));
         return;
       }
-      const skipFc = frozen === null;
-      // Client-side: checks fc_players + player_cache (tiers 1-2)
-      let result = await resolvePlayer(playerName.trim(), false, skipFc);
-      // If not in local tables, call server-side resolve (BSD + API-Football). Not for a
-      // name frozen as "no card": that tier derives a rating from match stats and caches
-      // it, a number the article was written without (same rule as ArticlePlayerEmbed).
-      if (!result && !skipFc) {
-        try {
-          const res = await fetch(`/api/players/resolve?name=${encodeURIComponent(playerName.trim())}`);
-          if (res.ok) result = await res.json();
-        } catch { /* ignore */ }
-      }
+      // Frozen as "no EA card": the article was written without one, so show none.
+      if (frozen === null) return;
+      const result = await resolvePlayer(playerName);
       if (!cancelled && result) setCard(result);
     })();
 

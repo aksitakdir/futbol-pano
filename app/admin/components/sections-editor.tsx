@@ -598,7 +598,7 @@ function PlayerBlockSearch({ name, onChange }: { name: string; onChange: (name: 
     timeout.current = setTimeout(async () => {
       setSearching(true);
       let found = await searchPlayers(query, { select: "name,overall,position,club", limit: 8 });
-      // If no local results, try server-side BSD/API-Football resolve
+      // Nothing matched: try the same name written another way
       if (found.length === 0 && query.trim().length >= 3) {
         const resolved = await resolveAndSearch(query);
         if (resolved) found = [resolved];
@@ -623,7 +623,7 @@ function PlayerBlockSearch({ name, onChange }: { name: string; onChange: (name: 
           type="text"
           value={query}
           onChange={(e) => { setQuery(e.target.value); setMatched(null); onChange(e.target.value); }}
-          placeholder="Type to search players (EA FC + BSD)..."
+          placeholder="Type to search players (EA FC)..."
           className="w-full rounded-lg border border-slate-700/80 bg-slate-800/70 px-3 py-2 text-sm text-slate-100 placeholder-slate-500 outline-none focus:border-cyan-500/60"
         />
         {searching && (

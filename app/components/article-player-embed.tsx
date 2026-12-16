@@ -19,57 +19,29 @@ function statColor(val?: number) {
 }
 
 const FC_COLS = "name,overall,pace,shooting,passing,dribbling,defending,physical,position,club,league,age,photo_url";
-const CACHE_COLS = "name,overall,pace,shooting,passing,dribbling,defending,physical,position,club,league,age";
-
 /**
- * One table, one written name, through the shared matcher (lib/fc-name-match.mjs):
- * the same name, or the only row that is clearly the same person. Never a substring
- * namesake: "%Mora%" used to give "Gilberto Mora" the card of Morata.
+ * EA's rating or nothing. A name frozen as null had no EA card when the article was
+ * written (lib/card-snapshot.ts), often said so in the text, and stays without one.
+ * There is no fallback to a derived rating on purpose: see lib/player-resolver.ts.
+ *
+ * The name goes through the shared matcher (lib/fc-name-match.mjs): the same name, or the
+ * only row that is clearly the same person. Never a substring namesake: "%Mora%" used to
+ * give "Gilberto Mora" the card of Morata.
  */
-async function lookupCard(name: string, table: "fc_players" | "player_cache"): Promise<Partial<PlayerCardData> | null> {
-  try {
-    const hit = await lookupFcByName(supabase, name, { table, cols: table === "fc_players" ? FC_COLS : CACHE_COLS });
-    return hit?.row?.overall ? (hit.row as Partial<PlayerCardData>) : null;
-  } catch (err) {
-    // A failed request is not "no card": say so, then try the next source.
-    console.warn(`[player-embed] ${table} lookup failed for "${name}":`, err);
-    return null;
-  }
-}
-
 async function fetchPlayerStats(
   name: string,
   snapshot: ArticleCardSnapshot | null,
 ): Promise<Partial<PlayerCardData> | null> {
-  // A frozen card is what this article showed when it was frozen
-  // (lib/card-snapshot.ts). Null means "no fc_players card then" — skip tier 1.
   const frozen = frozenRow(snapshot, name);
-  if (frozen) return frozen as Partial<PlayerCardData>;
-  if (frozen === undefined) {
-    // Tier 1: fc_players
-    const fc = await lookupCard(name, "fc_players");
-    if (fc) return fc;
-  }
-
-  // Tier 2: player_cache
-  const cached = await lookupCard(name, "player_cache");
-  if (cached) return cached;
-
-  // Frozen as "no card" (null): the article was written without one, often saying so
-  // ("Not in EA FC 27"). Do not mint one now: tier 3 builds a rating out of BSD match
-  // stats and caches it, so the card would show a number the text says does not exist.
-  if (frozen === null) return null;
-
-  // Tier 3: server-side resolve (BSD + API-Football) via API
+  if (frozen !== undefined) return frozen as Partial<PlayerCardData> | null;
   try {
-    const res = await fetch(`/api/players/resolve?name=${encodeURIComponent(name)}`);
-    if (res.ok) {
-      const data = await res.json();
-      if (data?.overall) return data;
-    }
-  } catch { /* ignore */ }
-
-  return null;
+    const hit = await lookupFcByName(supabase, name, { cols: FC_COLS });
+    return hit?.row?.overall ? (hit.row as Partial<PlayerCardData>) : null;
+  } catch (err) {
+    // A failed request is not "no card": say so.
+    console.warn(`[player-embed] fc_players lookup failed for "${name}":`, err);
+    return null;
+  }
 }
 
 export default function ArticlePlayerEmbed({
@@ -125,9 +97,9 @@ export default function ArticlePlayerEmbed({
   }
 
   if (!card) {
-    // No data in any source (fc_players / cache / BSD / API-Football). For a
-    // genuine deep cut this is expected — the prospect is too early to be
-    // mapped. Render an on-brand "One to Watch" placeholder instead of an error.
+    // EA has not rated this player: a deep cut, a retired great, a league the game
+    // leaves out, or a player EA rated only later. The wording has to be true for all
+    // of them, so it makes no promise about the player; the article does that.
     const nm = playerName.trim();
     const initials = nm.split(/\s+/).map((w) => w[0]).filter(Boolean).slice(0, 2).join("").toUpperCase();
     const accent = "var(--accent, var(--emerald, #00d4aa))";
@@ -136,15 +108,15 @@ export default function ArticlePlayerEmbed({
     return (
       <div className="article-player-embed" style={{ clear: "both", position: "relative", overflow: "hidden", borderTop: "1px solid var(--sg-border)", padding: "48px 0 56px" }} data-scout-embed={nm}>
         <div className="article-player-panel" style={{ display: "grid", gridTemplateColumns: "minmax(0, 200px) 1fr", gap: 40, alignItems: "center" }}>
-          <div style={{ aspectRatio: "3 / 4", borderRadius: 12, border: `1px dashed color-mix(in oklch, ${accent} 45%, var(--sg-border))`, background: `linear-gradient(160deg, var(--sg-surface) 0%, color-mix(in oklch, ${accent} 8%, var(--sg-surface-low)) 100%)`, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 12 }}>
-            <span className="display" style={{ fontSize: 64, fontWeight: 800, color: accent, opacity: 0.28, letterSpacing: "-0.04em", lineHeight: 1 }}>{initials || "?"}</span>
-            <span className="mono" style={{ fontSize: 9, letterSpacing: "0.16em", color: accent, opacity: 0.85 }}>NO RATING YET</span>
+          <div style={{ width: "100%", minWidth: 150, maxWidth: 200, aspectRatio: "3 / 4", borderRadius: 12, border: `1px dashed color-mix(in oklch, ${accent} 45%, var(--sg-border))`, background: `linear-gradient(160deg, var(--sg-surface) 0%, color-mix(in oklch, ${accent} 8%, var(--sg-surface-low)) 100%)`, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 12 }}>
+            <span className="display" style={{ fontSize: 56, fontWeight: 800, color: accent, opacity: 0.28, letterSpacing: "-0.04em", lineHeight: 1 }}>{initials || "?"}</span>
+            <span className="mono" style={{ fontSize: 9, letterSpacing: "0.16em", color: accent, opacity: 0.85 }}>NO RATING</span>
           </div>
           <div>
-            <span className="mono" style={{ display: "inline-block", fontSize: 9, letterSpacing: "0.16em", padding: "4px 10px", borderRadius: 999, border: `1px solid color-mix(in oklch, ${accent} 45%, transparent)`, color: accent, marginBottom: 14 }}>UNCHARTED · ONE TO WATCH</span>
+            <span className="mono" style={{ display: "inline-block", fontSize: 9, letterSpacing: "0.16em", padding: "4px 10px", borderRadius: 999, border: `1px solid color-mix(in oklch, ${accent} 45%, transparent)`, color: accent, marginBottom: 14 }}>NO EA FC RATING</span>
             <h3 className="display" style={{ fontSize: "clamp(22px, 3vw, 30px)", fontWeight: 700, letterSpacing: "-0.02em", margin: "0 0 10px", color: "var(--sg-text-primary)" }}>{nm}</h3>
             <p style={{ margin: "0 0 18px", fontSize: 15, lineHeight: 1.6, color: "var(--sg-text-secondary)", maxWidth: "52ch" }}>
-              Too early for a rating — and that is the point. The game and the stat databases haven&apos;t mapped this prospect yet. By the time they do, you&apos;ll already know the name. Consider this card one to watch appreciate.
+              This player had no EA FC rating when this article was written, so there is no number to show.
             </p>
             <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
               <a href={tmLink} target="_blank" rel="noopener noreferrer" className="mono" style={{ fontSize: 10, letterSpacing: "0.08em", padding: "6px 12px", borderRadius: 999, border: "1px solid var(--sg-border)", color: "var(--sg-text-muted)", textDecoration: "none" }}>TRANSFERMARKT ↗</a>

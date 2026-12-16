@@ -4,25 +4,20 @@ import { resolvePlayer } from "@/lib/player-resolver";
 /**
  * GET /api/players/resolve?name=Erling+Haaland
  *
- * Server-side player resolver — runs the full 4-tier fallback chain:
- * fc_players → player_cache → BSD API → API-Football.
- *
- * Returns PlayerCardData or 404. Auto-caches results from API tiers.
+ * The player's EA FC card (lib/player-resolver.ts), or 404 when EA has not rated him.
  */
 export async function GET(req: Request) {
   const params = new URL(req.url).searchParams;
   const name = params.get("name");
-  // skipFc=1: the article froze this player as "no EA FC card" (lib/card-snapshot.ts)
-  const skipFc = params.get("skipFc") === "1";
   if (!name?.trim()) {
     return NextResponse.json({ error: "Missing 'name' parameter" }, { status: 400 });
   }
 
   try {
-    const card = await resolvePlayer(name.trim(), true, skipFc);
+    const card = await resolvePlayer(name);
     if (!card) {
       return NextResponse.json(
-        { error: "Player not found in any source", name: name.trim() },
+        { error: "No EA FC rating for this player", name: name.trim() },
         { status: 404 },
       );
     }

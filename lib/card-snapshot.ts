@@ -21,10 +21,8 @@
  *   2026-11-28 (see the matcher's header for why). The two legacy fuzzy rows
  *   left are the right person (Junior Kroupi, Christ Inao Oulaï).
  * - `null` — fc_players had no match when frozen (or only another person's).
- *   Renderers skip fc_players, so a player the old game did not carry does not
- *   suddenly gain a card his article says he does not have. They still show a
- *   player_cache row that already exists, but never ask /api/players/resolve to
- *   build a new one from BSD match stats.
+ *   Renderers show no number, so a player the old game did not carry does not
+ *   suddenly gain a card his article says he does not have.
  * - missing — the article was not frozen; render live, as before.
  */
 

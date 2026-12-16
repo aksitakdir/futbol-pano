@@ -2887,7 +2887,24 @@
    "frozen_at": "2026-09-29",
    "dataset": "fc26-kaggle-2025-09",
    "cards": {
-    "hamza abdelkarim": null
+    "hamza abdelkarim": {
+     "tier": "exact",
+     "row": {
+      "name": "Hamza Abdelkarim",
+      "overall": 65,
+      "pace": 75,
+      "shooting": 62,
+      "passing": 52,
+      "dribbling": 63,
+      "defending": 23,
+      "physical": 69,
+      "position": "ST",
+      "club": "FC Barcelona",
+      "league": "LALIGA EA SPORTS",
+      "age": 18,
+      "photo_url": "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p86106.png?padding=0.7"
+     }
+    }
    }
   },
   "99": {
@@ -2931,7 +2948,24 @@
       "photo_url": "https://cdn.sofifa.net/players/241/637/26_120.png"
      }
     },
-    "vinícius jr.": null,
+    "vinícius jr.": {
+     "tier": "exact",
+     "row": {
+      "name": "Vini Jr.",
+      "overall": 89,
+      "pace": 93,
+      "shooting": 85,
+      "passing": 80,
+      "dribbling": 91,
+      "defending": 31,
+      "physical": 71,
+      "position": "LW",
+      "club": "Real Madrid",
+      "league": "LALIGA EA SPORTS",
+      "age": 26,
+      "photo_url": "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p238794.png?padding=0.7"
+     }
+    },
     "jude bellingham": {
      "tier": "exact",
      "row": {
@@ -4089,7 +4123,24 @@
       "photo_url": "https://cdn.sofifa.net/players/268/896/26_120.png"
      }
     },
-    "gilberto mora": null
+    "gilberto mora": {
+     "tier": "exact",
+     "row": {
+      "name": "Gilberto Mora",
+      "overall": 74,
+      "pace": 71,
+      "shooting": 66,
+      "passing": 74,
+      "dribbling": 76,
+      "defending": 42,
+      "physical": 49,
+      "position": "CAM",
+      "club": "Club Tijuana",
+      "league": "Liga BBVA MX",
+      "age": 17,
+      "photo_url": "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p79399.png?padding=0.7"
+     }
+    }
    }
   },
   "125": {
@@ -5067,7 +5118,24 @@
       "photo_url": "https://cdn.sofifa.net/players/277/643/26_120.png"
      }
     },
-    "gilberto mora": null,
+    "gilberto mora": {
+     "tier": "exact",
+     "row": {
+      "name": "Gilberto Mora",
+      "overall": 74,
+      "pace": 71,
+      "shooting": 66,
+      "passing": 74,
+      "dribbling": 76,
+      "defending": 42,
+      "physical": 49,
+      "position": "CAM",
+      "club": "Club Tijuana",
+      "league": "Liga BBVA MX",
+      "age": 17,
+      "photo_url": "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p79399.png?padding=0.7"
+     }
+    },
     "pau cubarsí": {
      "tier": "exact",
      "row": {
